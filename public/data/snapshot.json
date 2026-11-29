@@ -1,6 +1,6 @@
 {
-  "as_of_vienna": "29 Nov 2026, 00:49",
-  "as_of_iso": "2026-11-29T00:49:54+01:00",
+  "as_of_vienna": "29 Nov 2026, 01:49",
+  "as_of_iso": "2026-11-29T01:49:46+01:00",
   "zone": "Europe/Vienna (CET, UTC+1)",
   "paper": {
     "start_bankroll_sol": 10.0,
@@ -43,9 +43,9 @@
         "verdict": "PASS",
         "entry_reason": "PASS admitted by v5.1 override; age 1267.77h liq291784; bent: 1h volume $3,902 (standard $5,000, floor $3,000). compensated by: score 75.8 (>= 65); buy pressure BSR 1.26 (>= 1.05). 3% size; rules_version=v6.6; volat1h 0.50%",
         "entry_buy_impact_pct": 1.0,
-        "last_price_usd": 0.007291008604578444,
-        "last_gross_pct": 9.5898,
-        "last_checked_at": "2026-11-28T23:49:53.835818+00:00",
+        "last_price_usd": 0.007231057031229066,
+        "last_gross_pct": 8.6887,
+        "last_checked_at": "2026-11-29T00:49:46.219043+00:00",
         "rules_version": "v6.6",
         "override_reason": "bent: 1h volume $3,902 (standard $5,000, floor $3,000). compensated by: score 75.8 (>= 65); buy pressure BSR 1.26 (>= 1.05). 3% size",
         "entry_source": "scan",
@@ -120,7 +120,7 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-11-28T13:42:07.111558+00:00",
-          "bucket": 121,
+          "bucket": 133,
           "state": {
             "rem": 1.0,
             "realized": 0.0,
@@ -156,9 +156,13 @@
               8.022414415025825,
               9.485495340084938,
               9.485495340084938,
-              9.589788134352073
+              9.589788134352073,
+              9.93004479977615,
+              10.889081969575232,
+              10.88842786656361,
+              8.688667236270353
             ],
-            "last": 9.589788134352073
+            "last": 8.688667236270353
           },
           "signal": "hold (virtual stop +2.0%, rem 1.00)",
           "params_status": "candidate_not_validated"
@@ -195,9 +199,9 @@
         "verdict": "WARN",
         "entry_reason": "WARN passed all entry filters; age 819.15h liq309704; rules_version=v6.6; volat1h 1.42%",
         "entry_buy_impact_pct": 1.0,
-        "last_price_usd": 0.006700811697486533,
-        "last_gross_pct": 9.2227,
-        "last_checked_at": "2026-11-28T23:49:53.835818+00:00",
+        "last_price_usd": 0.006327305388716905,
+        "last_gross_pct": 3.1346,
+        "last_checked_at": "2026-11-29T00:49:46.219043+00:00",
         "rules_version": "v6.6",
         "override_reason": "",
         "entry_source": "scan",
@@ -272,17 +276,24 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-11-28T19:14:58.486320+00:00",
-          "bucket": 54,
+          "bucket": 59,
           "state": {
-            "rem": 1.0,
-            "realized": 0.0,
+            "rem": 0.0,
+            "realized": 5.7444505292044035,
             "stop": 5.847004978046333,
             "peak": 17.607783308940373,
             "tp0": false,
             "tp1": false,
-            "closed": false,
-            "reason": null,
-            "legs": [],
+            "closed": true,
+            "reason": "TRAIL",
+            "legs": [
+              {
+                "kind": "TRAIL",
+                "frac": 1.0,
+                "gross_pct": 5.744,
+                "h": 4.976
+              }
+            ],
             "closes": [
               0.0,
               -2.400588156869232,
@@ -294,12 +305,15 @@
               11.37506053676085,
               11.220638622970913,
               11.256520630109467,
-              9.222684555607707
+              9.222684555607707,
+              8.522137565722465,
+              7.035111987930365
             ],
-            "last": 9.222684555607707
+            "last": 6.231709112492401
           },
-          "signal": "hold (virtual stop +5.8%, rem 1.00)",
-          "params_status": "candidate_not_validated"
+          "signal": "would exit TRAIL +5.7% @ 5.0h",
+          "params_status": "candidate_not_validated",
+          "closed_at": "2026-11-29T00:13:32.278015+00:00"
         }
       },
       {
@@ -329,13 +343,13 @@
           "fade_below_pct": 0.0,
           "evidence": "learning/experiments/sl_sweep/sl_sweep_wf.json (25 Nov 2026 v6.6): 11 live SL exits since v6.4 averaged -11.15% gross (-13.6% net) due to DexScreener 10-30s price lag, subprocess re-pricing delay, 10-30m container pauses, and 2-4.4% RT slippage/impact. v6.6 adds Jupiter-first fast-poll (tokens/v2 batch at 4s + real-time swap/v1/quote mid at 1s within 3pp of stop), immediate --price-overrides exit execution, and parallel exit quoting, plus SL -7.0% for NEW trades. Walk-forward sl_7 beats sl_8 on ALL 6 datasets + exec_sim_split: live_coh_v3 OOS -4.437% vs -4.790% (p=0.041, DD 12.57 vs 13.43), live_dense_v3 -6.542% vs -6.969% (4/4 blks, p=0.000), bf_coh_v3_1m +0.955% vs +0.732% (DD 9.51 vs 10.38), bf_dense_v3_1m +4.642% vs +4.381% (p=0.049), comb_coh_v3_5m -1.930% vs -2.251%, exec_sim hold_trad -6.245% vs -6.406%; sl_6 failed walk-forward on live_coh_v3 (-5.122% vs -4.790%) and hold_trad (-6.862% vs -6.406%). With 1s Jupiter fast-poll (sl_slip~0.5-1.0%), -7.0% trigger targets ~-7.5% to -8.0% realized gross fills."
         },
-        "peak_gross_pct": 1.2346,
+        "peak_gross_pct": 10.2616,
         "verdict": "WARN",
         "entry_reason": "WARN passed all entry filters; age 217.95h liq100789; rules_version=v6.6; volat1h 1.31%",
         "entry_buy_impact_pct": 1.0,
-        "last_price_usd": 0.0008037013660979437,
-        "last_gross_pct": 1.2346,
-        "last_checked_at": "2026-11-28T23:49:53.835818+00:00",
+        "last_price_usd": 0.0008753668403302249,
+        "last_gross_pct": 10.2616,
+        "last_checked_at": "2026-11-29T00:49:46.219043+00:00",
         "rules_version": "v6.6",
         "override_reason": "",
         "entry_source": "scan",
@@ -410,12 +424,12 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-11-28T21:43:25.645644+00:00",
-          "bucket": 25,
+          "bucket": 37,
           "state": {
             "rem": 1.0,
             "realized": 0.0,
             "stop": -7.0,
-            "peak": 1.234584468817701,
+            "peak": 10.261599739290194,
             "tp0": false,
             "tp1": false,
             "closed": false,
@@ -424,9 +438,12 @@
             "closes": [
               -2.9866124651096504,
               -2.9866124651096504,
-              1.234584468817701
+              1.234584468817701,
+              -1.5284563523869643,
+              -0.7452704568413182,
+              10.261599739290194
             ],
-            "last": 1.234584468817701
+            "last": 10.261599739290194
           },
           "signal": "hold (virtual stop -7.0%, rem 1.00)",
           "params_status": "candidate_not_validated"
@@ -1592,8 +1609,8 @@
       },
       {
         "label": "now",
-        "value": 8.282234,
-        "t": "2026-11-29T00:49:54+01:00",
+        "value": 8.284727,
+        "t": "2026-11-29T01:49:46+01:00",
         "kind": "now"
       }
     ],
@@ -6469,8 +6486,8 @@
     ],
     "activity": [
       {
-        "time_vienna": "29 Nov 2026, 00:49",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +9.6%, mihao +9.2%, FIONA +1.2% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 01:49",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +8.7%, mihao +3.1%, FIONA +10.3% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -6478,8 +6495,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "29 Nov 2026, 00:14",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +11.0%, mihao +17.6%, FIONA -3.0% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 01:17",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +10.9%, mihao +4.9%, FIONA -1.2% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -6487,8 +6504,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "29 Nov 2026, 00:13",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +11.0%, mihao +16.3%, FIONA -3.0% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 01:15",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +10.9%, mihao +4.6%, FIONA -2.4% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -6496,8 +6513,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "29 Nov 2026, 00:13",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +9.5%, mihao +13.0%, FIONA -3.0% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 01:14",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +10.9%, mihao +4.1%, FIONA -2.4% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -6505,8 +6522,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "29 Nov 2026, 00:13",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +9.5%, mihao +11.3%, FIONA -3.0% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 01:14",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +10.9%, mihao +6.0%, FIONA -2.4% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -6514,17 +6531,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "28 Nov 2026, 22:43",
-        "raw": "scanned 35 | PASS 1 WARN 12 FAIL 22 | entries 1 (FIONA 60.2) | exits 0 | open CBUCKS +9.1%, mihao +4.9%, FIONA +0.0% | MoonBoy 70.6 qualified but blocked: volat gate: 5m-bar vol 3.84% >= 3% | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive",
-        "scanned": "35",
-        "verdicts": "1 / 12 / 22",
-        "entries": "FIONA 60.2",
-        "miss": "\u2014",
-        "kind": "scan"
-      },
-      {
-        "time_vienna": "29 Nov 2026, 00:12",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +9.5%, mihao +11.2% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 01:14",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +10.9%, mihao +5.8%, FIONA -1.5% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -6532,8 +6540,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "28 Nov 2026, 23:51",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +9.6%, mihao +10.4% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 01:14",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +10.9%, mihao +5.7%, FIONA -0.7% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -6541,8 +6549,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "28 Nov 2026, 23:50",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +8.0%, mihao +11.4% | closest STONK 59.9 (age,BSR), MoonBoy 55.9 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 01:13",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +10.9%, mihao +5.7%, FIONA -0.7% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -6550,8 +6558,17 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "28 Nov 2026, 23:20",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +7.5%, mihao +5.6% | closest STONK 59.9 (age,BSR), MoonBoy 55.9 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 01:13",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +10.9%, mihao +5.7%, FIONA -0.7% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "scanned": "monitor",
+        "verdicts": "\u2014",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "monitor"
+      },
+      {
+        "time_vienna": "29 Nov 2026, 01:13",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +10.9%, mihao +6.2%, FIONA -0.2% | closest CBUCKS 75.3 (VOL1H), STEADY 66.1 (overextended) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
