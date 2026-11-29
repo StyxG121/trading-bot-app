@@ -1,6 +1,6 @@
 {
-  "as_of_vienna": "29 Nov 2026, 23:18",
-  "as_of_iso": "2026-11-29T23:18:58+01:00",
+  "as_of_vienna": "30 Nov 2026, 00:16",
+  "as_of_iso": "2026-11-30T00:16:48+01:00",
   "zone": "Europe/Vienna (CET, UTC+1)",
   "paper": {
     "start_bankroll_sol": 10.0,
@@ -43,9 +43,9 @@
         "verdict": "PASS",
         "entry_reason": "PASS passed all entry filters; age 1297.23h liq302043; rules_version=v6.6; volat1h 0.54%",
         "entry_buy_impact_pct": 1.496906,
-        "last_price_usd": 0.0071936574659894155,
-        "last_gross_pct": 1.1766,
-        "last_checked_at": "2026-11-29T22:18:57.907244+00:00",
+        "last_price_usd": 0.0070027385885371735,
+        "last_gross_pct": -1.5086,
+        "last_checked_at": "2026-11-29T23:16:47.839830+00:00",
         "rules_version": "v6.6",
         "override_reason": "",
         "entry_source": "scan",
@@ -120,7 +120,7 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-11-29T19:21:01.796186+00:00",
-          "bucket": 35,
+          "bucket": 47,
           "state": {
             "rem": 1.0,
             "realized": 0.0,
@@ -138,9 +138,12 @@
               5.461516073859163,
               1.280237942085205,
               1.280237942085205,
-              1.5079368314516284
+              1.5079368314516284,
+              0.12407198859265556,
+              0.12407198859265556,
+              -1.508599317339332
             ],
-            "last": 1.1766169618764533
+            "last": -1.508599317339332
           },
           "signal": "hold (virtual stop -7.0%, rem 1.00)",
           "params_status": "candidate_not_validated"
@@ -173,13 +176,13 @@
           "fade_below_pct": 0.0,
           "evidence": "learning/experiments/sl_sweep/sl_sweep_wf.json (25 Nov 2026 v6.6): 11 live SL exits since v6.4 averaged -11.15% gross (-13.6% net) due to DexScreener 10-30s price lag, subprocess re-pricing delay, 10-30m container pauses, and 2-4.4% RT slippage/impact. v6.6 adds Jupiter-first fast-poll (tokens/v2 batch at 4s + real-time swap/v1/quote mid at 1s within 3pp of stop), immediate --price-overrides exit execution, and parallel exit quoting, plus SL -7.0% for NEW trades. Walk-forward sl_7 beats sl_8 on ALL 6 datasets + exec_sim_split: live_coh_v3 OOS -4.437% vs -4.790% (p=0.041, DD 12.57 vs 13.43), live_dense_v3 -6.542% vs -6.969% (4/4 blks, p=0.000), bf_coh_v3_1m +0.955% vs +0.732% (DD 9.51 vs 10.38), bf_dense_v3_1m +4.642% vs +4.381% (p=0.049), comb_coh_v3_5m -1.930% vs -2.251%, exec_sim hold_trad -6.245% vs -6.406%; sl_6 failed walk-forward on live_coh_v3 (-5.122% vs -4.790%) and hold_trad (-6.862% vs -6.406%). With 1s Jupiter fast-poll (sl_slip~0.5-1.0%), -7.0% trigger targets ~-7.5% to -8.0% realized gross fills."
         },
-        "peak_gross_pct": 52.9935,
+        "peak_gross_pct": 94.9358,
         "verdict": "WARN",
         "entry_reason": "WARN copy entry; age 22.01h liq39430; copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+644%), LOW_ORGANIC_VOL (3.0%), SCORE<50 (45.5); size 3%; rules_version=v6.6; volat1h 5.23%",
         "entry_buy_impact_pct": 1.0,
-        "last_price_usd": 0.0003582346024466718,
-        "last_gross_pct": 51.3454,
-        "last_checked_at": "2026-11-29T22:18:57.907244+00:00",
+        "last_price_usd": 0.0004614130546120677,
+        "last_gross_pct": 94.9358,
+        "last_checked_at": "2026-11-29T23:16:47.839830+00:00",
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+644%), LOW_ORGANIC_VOL (3.0%), SCORE<50 (45.5); size 3%",
         "entry_source": "copy",
@@ -263,12 +266,12 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-11-29T20:47:58.887680+00:00",
-          "bucket": 18,
+          "bucket": 29,
           "state": {
             "rem": 0.16999999999999993,
             "realized": 43.984589986874866,
-            "stop": 37.69413372070769,
-            "peak": 52.99348191189743,
+            "stop": 63.925091327905804,
+            "peak": 94.93580676470962,
             "tp0": true,
             "tp1": true,
             "closed": false,
@@ -290,11 +293,14 @@
             "closes": [
               0.0,
               51.403483713158174,
-              48.700636442969845
+              48.700636442969845,
+              77.0560852831053,
+              72.45458386142796,
+              94.93580676470962
             ],
-            "last": 51.34541717223142
+            "last": 94.93580676470962
           },
-          "signal": "hold (virtual stop +37.7%, rem 0.17)",
+          "signal": "hold (virtual stop +63.9%, rem 0.17)",
           "params_status": "candidate_not_validated"
         }
       }
@@ -1703,8 +1709,8 @@
       },
       {
         "label": "now",
-        "value": 8.523458,
-        "t": "2026-11-29T23:18:58+01:00",
+        "value": 8.591871,
+        "t": "2026-11-30T00:16:48+01:00",
         "kind": "now"
       }
     ],
@@ -7605,8 +7611,8 @@
     ],
     "activity": [
       {
-        "time_vienna": "29 Nov 2026, 23:18",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +1.2%, Fortnite2 +51.3% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "30 Nov 2026, 00:16",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS -1.5%, Fortnite2 +94.9% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -7614,8 +7620,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "29 Nov 2026, 23:18",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +0.7%, Fortnite2 +51.7% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 23:48",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +0.2%, Fortnite2 +82.1% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -7623,8 +7629,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "29 Nov 2026, 23:18",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +1.1%, Fortnite2 +49.7% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 23:48",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +0.2%, Fortnite2 +72.5% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -7632,17 +7638,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "29 Nov 2026, 23:18",
-        "raw": "monitor | entries 0 | exits 1 (STEADY TRAIL +13.88%) | open CBUCKS +1.1%, Fortnite2 +45.4% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
-        "scanned": "monitor",
-        "verdicts": "\u2014",
-        "entries": "0; out 1 (STEADY TRAIL +13.88%)",
-        "miss": "\u2014",
-        "kind": "monitor"
-      },
-      {
-        "time_vienna": "29 Nov 2026, 23:18",
-        "raw": "monitor | entries 0 | exits 0 | open STEADY +14.6%, CBUCKS +1.5%, Fortnite2 +48.7% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 23:47",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +0.2%, Fortnite2 +72.4% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -7650,8 +7647,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "29 Nov 2026, 23:17",
-        "raw": "monitor | entries 0 | exits 0 | open STEADY +19.8%, CBUCKS +1.5%, Fortnite2 +49.0% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 23:47",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +0.2%, Fortnite2 +74.7% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -7659,8 +7656,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "29 Nov 2026, 23:17",
-        "raw": "monitor | entries 0 | exits 0 | open STEADY +21.6%, CBUCKS +1.5%, Fortnite2 +49.1% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 23:47",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +0.2%, Fortnite2 +73.9% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -7668,8 +7665,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "29 Nov 2026, 23:17",
-        "raw": "monitor | entries 0 | exits 0 | open STEADY +19.1%, CBUCKS +1.5%, Fortnite2 +48.7% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 23:47",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +0.2%, Fortnite2 +76.1% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -7677,8 +7674,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "29 Nov 2026, 23:17",
-        "raw": "monitor | entries 0 | exits 0 | open STEADY +20.5%, CBUCKS +1.5%, Fortnite2 +50.3% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 23:46",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +0.2%, Fortnite2 +75.9% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -7686,8 +7683,17 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "29 Nov 2026, 23:16",
-        "raw": "monitor | entries 0 | exits 0 | open STEADY +20.5%, CBUCKS +1.5%, Fortnite2 +51.4% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "29 Nov 2026, 23:46",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +0.2%, Fortnite2 +71.7% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "scanned": "monitor",
+        "verdicts": "\u2014",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "monitor"
+      },
+      {
+        "time_vienna": "29 Nov 2026, 23:46",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +0.1%, Fortnite2 +75.3% | closest STEADY 71 (dumping), CBUCKS 70.6 (VOL1H) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
