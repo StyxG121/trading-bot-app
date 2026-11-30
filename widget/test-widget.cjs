@@ -48,7 +48,8 @@ function makeSandbox({ snapshot, family = 'large', runsInWidget = true, fetchFai
   class Request {
     constructor(url) { this.url = url; this.timeoutInterval = 0 }
     async loadString() {
-      assert.equal(this.url, 'https://styxg121.github.io/trading-bot-app/data/widget.json')
+      // v2.1 adds a cache-buster query (?t=<minute>) against the ~10 min GitHub Pages CDN cache
+      assert.ok(this.url.startsWith('https://styxg121.github.io/trading-bot-app/data/widget.json'), 'snapshot url ' + this.url)
       if (fetchFails) throw new Error('The request timed out.')
       return JSON.stringify(snapshot)
     }
@@ -227,7 +228,10 @@ function serialize(node) {
       open: [{ token: 'C', entry_ts: '2026-11-23T10:00:00Z', size_sol_remaining: 0.3, last_gross_pct: 5 }],
     },
   }, Date.parse('2026-11-23T12:30:00Z'), 'large')
-  assert.equal(wr.winRate, 50)
+  // v2.1: win rate is per POSITION. A's TP1 partial has no final exit yet (position still open),
+  // so only B counts -> 0%. (v1 counted legs and reported 50%.)
+  assert.equal(wr.winRate, 0)
+  assert.equal(wr.winSample, 1)
   assert.equal(wr.openCount, 1)
   assert.ok(Math.abs(wr.net24h - (0.1 - 0.05 + 0.015)) < 1e-9)
   assert.equal(wr.trades[0].token, 'A')
@@ -330,6 +334,57 @@ function serialize(node) {
   assert.equal(W.REQUEST_TIMEOUT_S, 12)
   assert.equal(W.SNAPSHOT_URL, 'https://styxg121.github.io/trading-bot-app/data/widget.json')
   ok('in-app run previews large')
+
+  // --- v2.1 regression tests for the fixes ---
+  // 1) 24h P/L comes from the equity curve when closed_trades is capped
+  const capped = W.buildModel({
+    as_of_iso: '2026-11-26T12:00:00+01:00',
+    paper: {
+      bankroll_sol: 9.9, start_bankroll_sol: 10,
+      equity: [
+        { t: '2026-11-25T10:00:00+01:00', value: 10.2, kind: 'close' },  // before the window
+        { t: '2026-11-25T13:00:00+01:00', value: 10.4, kind: 'close' },  // in window, NOT in closed_trades (capped)
+        { t: '2026-11-26T11:00:00+01:00', value: 9.9, kind: 'close' },
+        { t: '2026-11-26T12:00:00+01:00', value: 9.9, kind: 'now' },
+      ],
+      closed_trades: [{ token: 'X', exit_vienna: '26 Nov 2026, 11:00', net_sol: -0.5, net_pct: -10, exit_code: 'SL' }],
+      open: [],
+    },
+  }, Date.parse('2026-11-26T11:00:00Z'), 'large')
+  assert.ok(Math.abs(capped.realized24h - (9.9 - 10.2)) < 1e-9, 'realized from equity, got ' + capped.realized24h)
+  assert.equal(capped.closes24h, 2)
+  assert.equal(capped.listTruncated, true)
+  assert.equal(capped.statsSource, 'equity')
+  ok('24h P/L uses the equity curve when the trade list is capped')
+
+  // 2) TP0 partial + runner = ONE winning position
+  const legs = W.buildModel({
+    paper: { bankroll_sol: 10, start_bankroll_sol: 10, open: [], closed_trades: [
+      { token: 'R', exit_vienna: '23 Nov 2026, 11:00', net_sol: 0.02, net_pct: 18, exit_code: 'TP0', kind: 'partial' },
+      { token: 'R', exit_vienna: '23 Nov 2026, 12:00', net_sol: -0.005, net_pct: -2, exit_code: 'trail' },
+      { token: 'S', exit_vienna: '23 Nov 2026, 12:10', net_sol: -0.03, net_pct: -9, exit_code: 'SL' },
+    ] },
+  }, Date.parse('2026-11-23T12:30:00Z'), 'large')
+  assert.equal(legs.winRate, 50)
+  assert.equal(legs.winSample, 2)
+  assert.equal(W.subline(legs.trades.find((t) => t.exitCode === 'TP0')), '11:00 · TP0 · 1/3')
+  ok('win rate per position; TP0 partial labelled 1/3')
+
+  // 3) open positions are not pushed off by many closes
+  const busy = { paper: { bankroll_sol: 10, start_bankroll_sol: 10, open: [
+    { token: 'OPEN1', entry_ts: '2026-11-23T01:00:00Z', size_sol_remaining: 0.3, last_gross_pct: 25 },
+  ], closed_trades: [] } }
+  for (let i = 0; i < 10; i++) busy.paper.closed_trades.push({ token: 'C' + i, exit_vienna: `23 Nov 2026, ${String(3 + i).padStart(2, '0')}:00`, net_sol: -0.01, net_pct: -3 })
+  const bz = W.buildModel(busy, Date.parse('2026-11-23T12:30:00Z'), 'large')
+  assert.ok(bz.trades.some((t) => t.token === 'OPEN1'), 'open position hidden: ' + bz.trades.map((t) => t.token))
+  for (let i = 1; i < bz.trades.length; i++) assert.ok((bz.trades[i - 1].at || 0) >= (bz.trades[i].at || 0))
+  ok('open positions stay visible (rows still newest first)')
+
+  // 4) stale snapshot is flagged in the footer
+  const st = W.buildModel(liveSnapshot, Date.parse(liveSnapshot.as_of_iso) + 3 * 3600e3, 'large')
+  assert.equal(st.stale, true)
+  assert.ok(W.footerText(st, Date.parse(liveSnapshot.as_of_iso) + 3 * 3600e3).includes('STALE'))
+  ok('stale snapshot shows STALE in the footer')
 
   if (treeOut) {
     fs.writeFileSync(treeOut, JSON.stringify({ family: 'large', tree: serialize(widget) }, null, 2))

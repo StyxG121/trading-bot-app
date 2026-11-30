@@ -1,3 +1,6 @@
+// Variables used by Scriptable.
+// These must be at the very top of the file. Do not edit.
+// icon-color: light-gray; icon-glyph: magic;
 // Trading Bot — Scriptable home screen widget
 // Large (or medium) widget: 24h trades + open positions, dark, green/red P/L.
 // Readable in iOS 18+ Tinted mode: trade rows use a thin border, not a filled
@@ -16,12 +19,27 @@
 //    the home screen widget can use if LTE is slow.
 //
 // iOS widgets cannot scroll. Extra trades show as “+N more”.
+//
+// v2.1 (26 Nov 2026) fixes:
+// - 24h P/L now comes from the equity curve + bankroll, so it stays right when
+//   closed_trades is capped (it was showing −0.21 SOL while the real 24h was green).
+// - Win rate is per position (TP0 partial + runner = one trade), with sample size.
+// - Open positions are always listed first (they were being pushed off the widget).
+// - "STALE" / "cached" warning when the snapshot is old or the fetch failed.
+// - Cache-busting fetch (GitHub Pages CDN caches widget.json for ~10 min).
+// - All-time P/L vs start bankroll on the top row; "helpers OFF" warning.
+// - Card widths shrink on narrow phones (mini/SE) instead of clipping.
+// - Optional: reads paper.stats_24h if the bot exports it (preferred source).
+// Note for node tests: the top-level `await` below means require() fails;
+// load the file through vm (strip the last block) as before.
 
 const APP_URL = "https://styxg121.github.io/trading-bot-app/"
 const SNAPSHOT_URL = APP_URL + "data/widget.json"
 const CACHE_NAME = "trading-bot-widget.json"
 const REQUEST_TIMEOUT_S = 12
 const REFRESH_MINUTES = 15
+const STALE_MINUTES = 45
+const DAY_MS = 24 * 60 * 60 * 1000
 const TZ = "Europe/Vienna"
 
 const BG = "#050605"
@@ -123,9 +141,27 @@ function formatViennaClock(ms) {
       hourCycle: "h23",
     }).format(date)
   } catch (err) {
-    const shifted = new Date(ms + 60 * 60 * 1000)
+    // DST-aware fallback (the old one was always UTC+1, wrong in summer).
+    const shifted = new Date(ms + viennaOffsetMs(ms))
     return pad(shifted.getUTCHours()) + ":" + pad(shifted.getUTCMinutes())
   }
+}
+
+function viennaOffsetMs(ms) {
+  const year = new Date(ms).getUTCFullYear()
+  const start = Date.UTC(year, 2, lastSunday(year, 2), 1, 0, 0)
+  const end = Date.UTC(year, 9, lastSunday(year, 9), 1, 0, 0)
+  return (ms >= start && ms < end ? 2 : 1) * 60 * 60 * 1000
+}
+
+function formatViennaDay(ms) {
+  const shifted = new Date(ms + viennaOffsetMs(ms))
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+  return shifted.getUTCDate() + " " + months[shifted.getUTCMonth()]
+}
+
+function sameViennaDay(a, b) {
+  return formatViennaDay(a) === formatViennaDay(b)
 }
 
 function formatSol(value, digits) {
@@ -182,7 +218,9 @@ function paperOf(snapshot) {
 
 function openPnl(position) {
   const size = num(position.size_sol_remaining) ?? num(position.size_sol_original) ?? num(position.size_sol)
-  let pct = num(position.last_gross_pct)
+  // Closed trades are net of costs; prefer a net figure for open ones too if the
+  // bot exports it, otherwise fall back to gross (overstates open P/L a bit).
+  let pct = num(position.last_net_pct) ?? num(position.last_gross_pct)
   if (pct == null) {
     const last = num(position.last_price_usd) ?? num(position.last_price)
     const entry = num(position.entry_price_usd) ?? num(position.entry_price)
@@ -243,24 +281,75 @@ function sortNewest(a, b) {
 }
 
 function packVisible(trades, limit) {
-  const sorted = trades.slice().sort(sortNewest)
-  if (sorted.length <= limit) return { visible: sorted, hidden: 0 }
-  const visible = sorted.slice(0, limit)
-  const overflow = sorted.slice(limit)
-  // Don't drop a 24h close behind a long open list: swap it in for the oldest visible open.
-  for (let i = 0; i < overflow.length; i++) {
-    const row = overflow[i]
-    if (row.status !== "closed") continue
-    let replace = -1
-    for (let j = visible.length - 1; j >= 0; j--) {
-      if (visible[j].status === "open") { replace = j; break }
-    }
-    if (replace < 0) break
-    overflow[i] = visible[replace]
-    visible[replace] = row
-  }
+  // Open positions are live risk, so they always come first. The old version
+  // swapped every visible open row out for an older close, so with >limit
+  // closes the open positions vanished from the widget entirely.
+  // If there are closes, keep at least one slot for the newest close (limit >= 3).
+  const opens = trades.filter(function (t) { return t.status === "open" }).sort(sortNewest)
+  const closes = trades.filter(function (t) { return t.status !== "open" }).sort(sortNewest)
+  if (limit <= 0) return { visible: [], hidden: trades.length }
+  const reserve = closes.length && limit >= 3 ? 1 : 0
+  const openSlots = Math.min(opens.length, limit - reserve)
+  const visible = opens.slice(0, openSlots).concat(closes.slice(0, limit - openSlots))
   visible.sort(sortNewest)
-  return { visible: visible, hidden: overflow.length }
+  return { visible: visible, hidden: trades.length - visible.length }
+}
+
+function equityPoints(paper) {
+  const list = Array.isArray(paper.equity) ? paper.equity : []
+  return list.map(function (pt) {
+    return { t: parseTime(pt && pt.t), value: num(pt && pt.value), kind: pt && pt.kind ? String(pt.kind) : "" }
+  }).filter(function (pt) { return pt.t != null && pt.value != null && pt.kind !== "now" })
+    .sort(function (a, b) { return a.t - b.t })
+}
+
+// Realized P/L over the last 24h from the equity curve: bankroll now minus the
+// last equity point before the window. Works even when closed_trades is capped.
+function realizedFromEquity(paper, now, bankroll) {
+  const pts = equityPoints(paper)
+  if (!pts.length) return null
+  const windowStart = now - DAY_MS
+  let base = null
+  for (let i = 0; i < pts.length; i++) {
+    if (pts[i].t < windowStart) base = pts[i]
+    else break
+  }
+  if (!base) return null
+  const latest = bankroll != null ? bankroll : pts[pts.length - 1].value
+  const closes = pts.filter(function (pt) { return pt.kind === "close" && inLast24h(pt.t, now) }).length
+  return { realized: latest - base.value, base: base.value, closes: closes }
+}
+
+// Group legs into positions: a TP0 partial plus the later full exit of the same
+// token is ONE trade. Counting legs made a +3% runner after TP0 look like 2 wins.
+function positionsFrom(closed) {
+  const asc = closed.slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0) })
+  const pending = {}
+  const done = []
+  for (let i = 0; i < asc.length; i++) {
+    const leg = asc[i]
+    const legs = pending[leg.token] || []
+    legs.push(leg)
+    if (leg.kind === "partial") { pending[leg.token] = legs; continue }
+    delete pending[leg.token]
+    const sol = legs.reduce(function (s, l) { return s + (l.sol || 0) }, 0)
+    const anySol = legs.some(function (l) { return l.sol != null })
+    const pct = legs.reduce(function (s, l) { return s + (l.pct || 0) }, 0)
+    done.push({ token: leg.token, at: leg.at, result: anySol ? sol : pct, legs: legs.length })
+  }
+  return done
+}
+
+function stats24hFromServer(paper) {
+  const s = paper && paper.stats_24h
+  if (!s || typeof s !== "object") return null
+  return {
+    realized: num(s.realized_sol),
+    closes: num(s.closes),
+    wins: num(s.wins),
+    losses: num(s.losses),
+    base: num(s.equity_24h_ago_sol),
+  }
 }
 
 function maxRowsFor(family) {
@@ -283,33 +372,79 @@ function buildModel(snapshot, nowMs, family) {
   const closed24h = allClosed.filter(function (row) { return inLast24h(row.at, now) })
   // All live positions, plus closes from the last 24 hours, newest first.
   const trades = opens.concat(closed24h).sort(sortNewest)
-  const realized = closed24h.reduce(function (sum, row) { return sum + (row.sol || 0) }, 0)
+  const listRealized = closed24h.reduce(function (sum, row) { return sum + (row.sol || 0) }, 0)
   const unrealized = opens.reduce(function (sum, row) { return sum + (row.sol || 0) }, 0)
-  const net24h = (closed24h.length || opens.length) ? realized + unrealized : null
-  const closedWins = closed24h.filter(function (row) { return (row.sol == null ? row.pct : row.sol) > 0 }).length
-  const closedLosses = closed24h.filter(function (row) { return (row.sol == null ? row.pct : row.sol) < 0 }).length
-  const rated = closedWins + closedLosses
-  const winRate = rated ? (closedWins / rated) * 100 : null
-  const denom = start || bankroll
+
+  // Source of truth for 24h realized P/L: bot stats > equity curve > trade list.
+  const server = stats24hFromServer(paper)
+  const fromEquity = realizedFromEquity(paper, now, bankroll)
+  let realized = listRealized
+  let closedCount = closed24h.length
+  let base = null
+  let source = "list"
+  if (server && server.realized != null) {
+    realized = server.realized
+    closedCount = server.closes != null ? server.closes : closedCount
+    base = server.base
+    source = "bot"
+  } else if (fromEquity) {
+    realized = fromEquity.realized
+    closedCount = Math.max(fromEquity.closes, closedCount)
+    base = fromEquity.base
+    source = "equity"
+  }
+  // closed_trades is capped by the bot; flag when it doesn't cover the window.
+  const listTruncated = closedCount > closed24h.length
+  const net24h = (closedCount || opens.length) ? realized + unrealized : null
+
+  // Win rate per position, from whatever part of the window the list covers.
+  const positions = positionsFrom(allClosed).filter(function (p) { return inLast24h(p.at, now) })
+  let wins = positions.filter(function (p) { return p.result > 0 }).length
+  let losses = positions.filter(function (p) { return p.result < 0 }).length
+  if (server && server.wins != null && server.losses != null) {
+    wins = server.wins
+    losses = server.losses
+  }
+  const rated = wins + losses
+  const winRate = rated ? (wins / rated) * 100 : null
+
+  const denom = base || start || bankroll
   const netPct = net24h != null && denom ? (net24h / denom) * 100 : null
+  const equityNow = bankroll != null ? bankroll + unrealized : null
+  const totalPct = equityNow != null && start ? ((equityNow - start) / start) * 100 : null
+
   const packed = packVisible(trades, maxRowsFor(size))
   const visible = packed.visible
   const hidden = packed.hidden
   const updatedAt = snapshotUpdatedMs(snapshot) || now
+  const ageMin = Math.max(0, (now - updatedAt) / 60000)
+  const helpers = snapshot && typeof snapshot.helpers_status === "string" ? snapshot.helpers_status : null
   return {
     ok: !!(snapshot && (paper.bankroll_sol != null || trades.length || paper.closed_trades)),
     family: size,
     bankroll: bankroll,
+    equityNow: equityNow,
+    totalPct: totalPct,
     net24h: net24h,
     netPct: netPct,
+    realized24h: realized,
+    unrealized: unrealized,
+    statsSource: source,
+    listTruncated: listTruncated,
     tradeCount: trades.length,
-    closedCount: closed24h.length,
+    closedCount: closedCount,
+    closes24h: closedCount,
     openCount: opens.length,
     winRate: winRate,
+    winSample: rated,
     trades: visible,
     hidden: hidden,
     empty: trades.length === 0,
     updatedAt: updatedAt,
+    ageMin: ageMin,
+    stale: ageMin > STALE_MINUTES,
+    fromCache: !!(snapshot && snapshot.__fromCache),
+    helpersOff: !!(helpers && /off/i.test(helpers)),
     error: null,
   }
 }
@@ -325,7 +460,8 @@ function subline(trade) {
   const bits = []
   if (clock) bits.push(clock)
   if (trade.exitCode && trade.exitCode !== "exit") bits.push(trade.exitCode)
-  if (trade.kind === "partial") bits.push("half")
+  // TP0 sells a third (e.g. CBUCKS 0.5 → 0.335 SOL left), TP1 sells half.
+  if (trade.kind === "partial") bits.push(trade.exitCode === "TP0" ? "1/3" : trade.exitCode === "TP1" ? "half" : "partial")
   if (trade.rulesVersion) bits.push(trade.rulesVersion)
   return bits.join(" · ") || "closed"
 }
@@ -367,8 +503,10 @@ function readCache() {
 }
 
 async function fetchSnapshot() {
-  const request = new Request(SNAPSHOT_URL)
+  // Cache-buster: GitHub Pages serves widget.json with a ~10 min CDN cache.
+  const request = new Request(SNAPSHOT_URL + "?t=" + Math.floor(Date.now() / 60000))
   request.timeoutInterval = REQUEST_TIMEOUT_S
+  request.headers = { "Cache-Control": "no-cache" }
   const body = await request.loadString()
   let json
   try {
@@ -387,7 +525,11 @@ async function loadSnapshot() {
     return await fetchSnapshot()
   } catch (err) {
     const cached = readCache()
-    if (cached) return cached
+    if (cached) {
+      // Tell the UI this is old data so it can say "cached" instead of looking live.
+      cached.__fromCache = true
+      return cached
+    }
     throw err
   }
 }
@@ -427,6 +569,34 @@ function addFittedText(parent, text, width, height, size, weight, hex, options) 
   return line
 }
 
+// Approximate medium/large widget width in points from the screen width, so
+// fixed-size boxes don't clip on a mini/SE (old code assumed ~338pt).
+function widgetWidth() {
+  try {
+    const w = Device.screenSize().width
+    const narrow = Math.min(w, Device.screenSize().height)
+    if (narrow <= 375) return 321
+    if (narrow <= 402) return 338
+    return 360
+  } catch (err) {
+    return 338
+  }
+}
+
+function innerWidth() {
+  return widgetWidth() - 2 * LAYOUT.paddingX
+}
+
+// 1.0 on the ~338pt widget the layout was designed on (and when Device is
+// unavailable); < 1 only on narrower phones (mini/SE) so boxes don't clip.
+function widthScale() {
+  return Math.min(1, (widgetWidth() - 2 * LAYOUT.paddingX - 25) / 289)
+}
+
+function px(value) {
+  return Math.round(value * widthScale())
+}
+
 function renderWidget(model) {
   const widget = new ListWidget()
   widget.backgroundColor = color(BG)
@@ -449,21 +619,29 @@ function renderWidget(model) {
   const bankrollRow = header.addStack()
   bankrollRow.layoutHorizontally()
   bankrollRow.bottomAlignContent()
-  addFittedText(bankrollRow, formatSol(model.bankroll, 3) + " SOL", 200, LAYOUT.headerBankroll, 16, "bold", TEXT)
+  const inner = innerWidth()
+  const leftW = px(200)
+  addFittedText(bankrollRow, formatSol(model.bankroll, 3) + " SOL", leftW, LAYOUT.headerBankroll, 16, "bold", TEXT)
   bankrollRow.addSpacer()
+  if (model.totalPct != null) {
+    // All-time vs start bankroll: the number that matters most for a paper test.
+    addFittedText(bankrollRow, directionMark(model.totalPct) + formatPct(model.totalPct) + " total", inner - leftW, LAYOUT.headerBankroll, 10, "semibold", tone(model.totalPct), { right: true })
+  }
 
   const netValue = model.net24h != null ? model.net24h : model.netPct
   const netColor = tone(netValue)
   const netRow = header.addStack()
   netRow.layoutHorizontally()
-  const netText = directionMark(netValue) + formatSignedSol(model.net24h, 3) + " SOL  " + formatPct(model.netPct)
-  addFittedText(netRow, netText, 300, LAYOUT.headerNet, 12, "semibold", netColor)
+  const netText = directionMark(netValue) + formatSignedSol(model.net24h, 3) + " SOL  " + formatPct(model.netPct) + "  24h"
+  addFittedText(netRow, netText, px(300), LAYOUT.headerNet, 12, "semibold", netColor)
 
   const meta = []
-  meta.push((model.tradeCount || 0) + (model.tradeCount === 1 ? " trade" : " trades") + " 24h")
-  if (model.winRate != null) meta.push(formatPct(model.winRate).replace("+", "") + " win")
+  meta.push((model.closedCount || 0) + (model.closedCount === 1 ? " close" : " closes") + " 24h")
+  if (model.winRate != null) meta.push(formatPct(model.winRate).replace("+", "") + " win (" + model.winSample + ")")
   meta.push((model.openCount || 0) + " open")
-  addLabel(header, meta.join("  ·  "), 9, "regular", MUTED, { minScale: 0.7 })
+  if (model.helpersOff) meta.push("helpers OFF")
+  const metaWarn = model.helpersOff
+  addLabel(header, meta.join("  ·  "), 9, "regular", metaWarn ? RED : MUTED, { minScale: 0.7 })
 
   if (model.empty) {
     widget.addSpacer(8)
@@ -488,8 +666,19 @@ function renderWidget(model) {
     }
   }
 
-  addLabel(widget, "updated " + formatViennaClock(model.updatedAt), 9, "regular", DIM)
+  addLabel(widget, footerText(model, Date.now()), 9, model.stale || model.fromCache ? "semibold" : "regular", model.stale ? RED : DIM)
   return widget
+}
+
+function footerText(model, nowMs) {
+  // Show the date when the snapshot isn't from today, so a dead bot can't look live.
+  const when = sameViennaDay(model.updatedAt, nowMs)
+    ? formatViennaClock(model.updatedAt)
+    : formatViennaDay(model.updatedAt) + " " + formatViennaClock(model.updatedAt)
+  const bits = ["updated " + when]
+  if (model.stale) bits.push("STALE " + Math.round(model.ageMin) + " min")
+  if (model.fromCache) bits.push("cached")
+  return bits.join(" · ")
 }
 
 function addTradeCard(parent, trade) {
@@ -513,14 +702,16 @@ function addTradeCard(parent, trade) {
   const body = card.addStack()
   body.layoutVertically()
   body.spacing = 0
-  body.size = new Size(292, 26)
+  // 292pt on the standard widget; scaled down on narrow phones
+  const bodyW = px(292)
+  body.size = new Size(bodyW, 26)
 
   const top = body.addStack()
   top.layoutHorizontally()
   top.centerAlignContent()
-  addFittedText(top, trade.token, 130, 14, 11, "semibold", TEXT)
+  addFittedText(top, trade.token, px(130), 14, 11, "semibold", TEXT)
   top.addSpacer()
-  addFittedText(top, formatPnl(trade.sol, trade.pct), 150, 14, 11, "bold", tone(value), { right: true })
+  addFittedText(top, formatPnl(trade.sol, trade.pct), px(150), 14, 11, "bold", tone(value), { right: true })
 
   addLabel(body, subline(trade), 9, "regular", MUTED, { minScale: 0.7 })
 }
@@ -591,6 +782,13 @@ const TradingBotWidget = {
   runScriptable: runScriptable,
   estimateHeight: estimateHeight,
   LAYOUT: LAYOUT,
+  packVisible: packVisible,
+  positionsFrom: positionsFrom,
+  realizedFromEquity: realizedFromEquity,
+  footerText: footerText,
+  formatViennaDay: formatViennaDay,
+  viennaOffsetMs: viennaOffsetMs,
+  STALE_MINUTES: STALE_MINUTES,
 }
 
 try {

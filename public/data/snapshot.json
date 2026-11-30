@@ -1,16 +1,16 @@
 {
-  "as_of_vienna": "30 Nov 2026, 11:34",
-  "as_of_iso": "2026-11-30T11:34:01+01:00",
+  "as_of_vienna": "30 Nov 2026, 11:48",
+  "as_of_iso": "2026-11-30T11:48:26+01:00",
   "zone": "Europe/Vienna (CET, UTC+1)",
   "paper": {
     "start_bankroll_sol": 10.0,
-    "bankroll_sol": 8.375447,
-    "gross_pnl_sol": -0.229352,
-    "net_pnl_sol": -1.624553,
+    "bankroll_sol": 8.344699,
+    "gross_pnl_sol": -0.254887,
+    "net_pnl_sol": -1.655301,
     "wins": 48,
-    "losses": 109,
-    "win_rate_pct": 30.573248407643312,
-    "open_count": 5,
+    "losses": 110,
+    "win_rate_pct": 30.38,
+    "open_count": 4,
     "open": [
       {
         "token": "mihao",
@@ -43,9 +43,9 @@
         "verdict": "WARN",
         "entry_reason": "WARN passed all entry filters; age 847.49h liq282474; rules_version=v6.6; volat1h 1.17%",
         "entry_buy_impact_pct": 1.0,
-        "last_price_usd": 0.005249,
-        "last_gross_pct": 5.1061,
-        "last_checked_at": "2026-11-30T10:32:12.086254+00:00",
+        "last_price_usd": 0.005259145831572826,
+        "last_gross_pct": 5.3093,
+        "last_checked_at": "2026-11-30T10:48:25.758163+00:00",
         "rules_version": "v6.6",
         "override_reason": "",
         "entry_source": "scan",
@@ -120,7 +120,7 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-11-29T23:49:43.144126+00:00",
-          "bucket": 128,
+          "bucket": 131,
           "state": {
             "rem": 1.0,
             "realized": 0.0,
@@ -173,9 +173,12 @@
               2.5849329828870227,
               3.3440128153784388,
               4.738312956735236,
-              5.363719129372502
+              5.363719129372502,
+              5.300060085945191,
+              5.094070029449149,
+              5.740619978985251
             ],
-            "last": 5.106127352823386
+            "last": 5.309287776788674
           },
           "signal": "hold (virtual stop -7.0%, rem 1.00)",
           "params_status": "candidate_not_validated"
@@ -212,9 +215,9 @@
         "verdict": "PASS",
         "entry_reason": "PASS passed all entry filters; age 56.21h liq111415; rules_version=v6.6; volat1h 2.99%",
         "entry_buy_impact_pct": 2.486455,
-        "last_price_usd": 0.0006234,
-        "last_gross_pct": 2.9562,
-        "last_checked_at": "2026-11-30T10:32:12.086254+00:00",
+        "last_price_usd": 0.0006228378136975119,
+        "last_gross_pct": 2.8634,
+        "last_checked_at": "2026-11-30T10:48:25.758163+00:00",
         "rules_version": "v6.6",
         "override_reason": "",
         "entry_source": "scout_auto",
@@ -289,17 +292,24 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-11-30T08:16:10.719039+00:00",
-          "bucket": 27,
+          "bucket": 28,
           "state": {
-            "rem": 1.0,
-            "realized": 0.0,
+            "rem": 0.0,
+            "realized": 0.39684835357181036,
             "stop": 0.458461550597411,
             "peak": 11.620512833997122,
             "tp0": false,
             "tp1": false,
-            "closed": false,
-            "reason": null,
-            "legs": [],
+            "closed": true,
+            "reason": "TRAIL",
+            "legs": [
+              {
+                "kind": "TRAIL",
+                "frac": 1.0,
+                "gross_pct": 0.397,
+                "h": 2.341
+              }
+            ],
             "closes": [
               0.0,
               -1.4737358531029976,
@@ -307,138 +317,14 @@
               1.3532556087026748,
               7.3988439306358345,
               5.898148716385965,
-              1.5056262332878712
+              1.5056262332878712,
+              2.223327530266772
             ],
-            "last": 2.9562345169281468
+            "last": 2.223327530266772
           },
-          "signal": "hold (virtual stop +0.5%, rem 1.00)",
-          "params_status": "candidate_not_validated"
-        }
-      },
-      {
-        "token": "SOLBRO",
-        "mint": "FsptCEtQKEefuPXt78Pe7L2xXLdeB2YuCeiJxWh3pump",
-        "entry_ts": "2026-11-30T10:32:12.086254+00:00",
-        "entry_price_usd": 8.278e-05,
-        "size_sol_original": 0.2513,
-        "size_sol_remaining": 0.2513,
-        "score": 64.4,
-        "score_pre_bonus": 64.4,
-        "copy_bonus": 0,
-        "copy_wallets": [],
-        "stop_pct": -7.0,
-        "tp1_done": false,
-        "exit_rules": "v5.2",
-        "exit_params": {
-          "enabled": true,
-          "applies_to": "NEW positions opened after v6.6 (25 Nov 2026 ~22:20 Vienna). Open positions keep their baked stop_pct / exit_params (v6.4/v6.5 opens keep SL -8%; older v5.2 opens -15%; pre-v5.2 -25%). TP0 +20% sells 33%, 15% trail after +20%, TP1 +40% half + BE, TP2 +100%, 4h fade, 48h time stop are unchanged.",
-          "sl_pct": -7.0,
-          "tp0_pct": 20.0,
-          "tp0_frac": 0.33,
-          "trail_activate_pct": 20.0,
-          "trail_pct": 15.0,
-          "tp1_frac": 0.5,
-          "fade_after_h": 4.0,
-          "fade_below_pct": 0.0,
-          "evidence": "learning/experiments/sl_sweep/sl_sweep_wf.json (25 Nov 2026 v6.6): 11 live SL exits since v6.4 averaged -11.15% gross (-13.6% net) due to DexScreener 10-30s price lag, subprocess re-pricing delay, 10-30m container pauses, and 2-4.4% RT slippage/impact. v6.6 adds Jupiter-first fast-poll (tokens/v2 batch at 4s + real-time swap/v1/quote mid at 1s within 3pp of stop), immediate --price-overrides exit execution, and parallel exit quoting, plus SL -7.0% for NEW trades. Walk-forward sl_7 beats sl_8 on ALL 6 datasets + exec_sim_split: live_coh_v3 OOS -4.437% vs -4.790% (p=0.041, DD 12.57 vs 13.43), live_dense_v3 -6.542% vs -6.969% (4/4 blks, p=0.000), bf_coh_v3_1m +0.955% vs +0.732% (DD 9.51 vs 10.38), bf_dense_v3_1m +4.642% vs +4.381% (p=0.049), comb_coh_v3_5m -1.930% vs -2.251%, exec_sim hold_trad -6.245% vs -6.406%; sl_6 failed walk-forward on live_coh_v3 (-5.122% vs -4.790%) and hold_trad (-6.862% vs -6.406%). With 1s Jupiter fast-poll (sl_slip~0.5-1.0%), -7.0% trigger targets ~-7.5% to -8.0% realized gross fills."
-        },
-        "peak_gross_pct": 0.0,
-        "verdict": "WARN",
-        "entry_reason": "WARN passed all entry filters; age 13.93h liq21917; rules_version=v6.6; volat1h 2.94%",
-        "entry_buy_impact_pct": 1.317964,
-        "last_price_usd": 8.278e-05,
-        "last_gross_pct": 0.0,
-        "last_checked_at": "2026-11-30T10:32:12.086254+00:00",
-        "rules_version": "v6.6",
-        "override_reason": "",
-        "entry_source": "scan",
-        "copy_trigger": null,
-        "scout_pick": null,
-        "rm_size": 0.2513,
-        "rm_size_pct": 3.0,
-        "rm_tier": "base",
-        "would_shrink": "0.06% (0.0050 SOL; vol=0.25, iv=0.96, dd=0.45, liq=0.67, corr=1.00)",
-        "rm_checks": [
-          "safety_WARN:+0.0",
-          "score_64>=58:+0.6",
-          "liq_$22k<30k:+0.0",
-          "vol_avg:+0.0",
-          "bsr_1.03:+0.0",
-          "news_+0.17:+0.5"
-        ],
-        "rm_reason": "Up-only 0.2513 SOL (3.00% of 8.3754 SOL; tier=base, pts=1.1). Base 3% floor, cap 6%; checks=[safety_WARN:+0.0, score_64>=58:+0.6, liq_$22k<30k:+0.0, vol_avg:+0.0, bsr_1.03:+0.0, news_+0.17:+0.5]; would_shrink=0.06%.",
-        "news": {
-          "news_signal": "+0.170 (neutral)",
-          "news_reason": "CLONE_TICKER_SATURATION(-0.10); JUP_BUYER_INFLOW(+0.12); NO_DS_PROFILE(-0.04); WEBSITE(+0.07)"
-        },
-        "pattern": {
-          "module": "pattern_checker",
-          "mode": "shadow",
-          "live_allowed": false,
-          "model_status": "wf_selected_not_gate_passed",
-          "pattern_score": 0.1501,
-          "pattern_p": 0.1501,
-          "pattern_p_dex": 0.1501,
-          "pattern_ev": null,
-          "pattern_pass": true,
-          "pattern_thr": -0.1689,
-          "pattern_model": "ens_full@2026-11-26T02:58",
-          "pattern_used": "fallback_logit_dex",
-          "signal": "pass",
-          "rm_shadow_points": 0.0,
-          "why": "walk-forward model, held-out gate not passed (scores are informational)",
-          "elapsed_ms": 1.9,
-          "pattern_mode": "shadow"
-        },
-        "volat_1h": 2.9439,
-        "entry_timer": {
-          "signal": "enter_now",
-          "why": "off_high_1h ok",
-          "policy": "skip_offhigh1h_10",
-          "spec": null,
-          "deadline": null,
-          "ref_price": 8.278e-05,
-          "status": "done",
-          "result": "enter_now (same as actual) px +0.00%"
-        },
-        "exit_mgr": {
-          "policy": "trail_10_10",
-          "pol": {
-            "name": "trail_10_10",
-            "sl": -7.0,
-            "tp0": 20.0,
-            "tp0_frac": 0.33,
-            "tp1": 40.0,
-            "tp1_frac": 0.5,
-            "tp2": 100.0,
-            "trail_act": 10.0,
-            "trail_pct": 10.0,
-            "fade_h": 4.0,
-            "fade_thr": 0.0,
-            "time_stop_h": 48.0,
-            "sl_slip": 2.0,
-            "dynamic": true
-          },
-          "sl_eff": -7.0,
-          "trail_eff": 10.0,
-          "late_init": false,
-          "init_at": "2026-11-30T10:32:12.086254+00:00",
-          "bucket": 0,
-          "state": {
-            "rem": 1.0,
-            "realized": 0.0,
-            "stop": -7.0,
-            "peak": 0.0,
-            "tp0": false,
-            "tp1": false,
-            "closed": false,
-            "reason": null,
-            "legs": [],
-            "closes": [],
-            "last": 0.0
-          },
-          "signal": "hold",
-          "params_status": "candidate_not_validated"
+          "signal": "would exit TRAIL +0.4% @ 2.3h",
+          "params_status": "candidate_not_validated",
+          "closed_at": "2026-11-30T10:36:39.994151+00:00"
         }
       },
       {
@@ -468,13 +354,13 @@
           "fade_below_pct": 0.0,
           "evidence": "learning/experiments/sl_sweep/sl_sweep_wf.json (25 Nov 2026 v6.6): 11 live SL exits since v6.4 averaged -11.15% gross (-13.6% net) due to DexScreener 10-30s price lag, subprocess re-pricing delay, 10-30m container pauses, and 2-4.4% RT slippage/impact. v6.6 adds Jupiter-first fast-poll (tokens/v2 batch at 4s + real-time swap/v1/quote mid at 1s within 3pp of stop), immediate --price-overrides exit execution, and parallel exit quoting, plus SL -7.0% for NEW trades. Walk-forward sl_7 beats sl_8 on ALL 6 datasets + exec_sim_split: live_coh_v3 OOS -4.437% vs -4.790% (p=0.041, DD 12.57 vs 13.43), live_dense_v3 -6.542% vs -6.969% (4/4 blks, p=0.000), bf_coh_v3_1m +0.955% vs +0.732% (DD 9.51 vs 10.38), bf_dense_v3_1m +4.642% vs +4.381% (p=0.049), comb_coh_v3_5m -1.930% vs -2.251%, exec_sim hold_trad -6.245% vs -6.406%; sl_6 failed walk-forward on live_coh_v3 (-5.122% vs -4.790%) and hold_trad (-6.862% vs -6.406%). With 1s Jupiter fast-poll (sl_slip~0.5-1.0%), -7.0% trigger targets ~-7.5% to -8.0% realized gross fills."
         },
-        "peak_gross_pct": 0.0,
+        "peak_gross_pct": 2.6806,
         "verdict": "WARN",
         "entry_reason": "WARN passed all entry filters; age 253.66h liq72639; rules_version=v6.6; volat1h 2.01%",
         "entry_buy_impact_pct": 1.014879,
-        "last_price_usd": 0.0003965,
-        "last_gross_pct": 0.0,
-        "last_checked_at": "2026-11-30T10:32:12.086254+00:00",
+        "last_price_usd": 0.0003928626832823147,
+        "last_gross_pct": -0.9174,
+        "last_checked_at": "2026-11-30T10:48:25.758163+00:00",
         "rules_version": "v6.6",
         "override_reason": "",
         "entry_source": "scan",
@@ -549,21 +435,25 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-11-30T10:32:12.086254+00:00",
-          "bucket": 0,
+          "bucket": 3,
           "state": {
             "rem": 1.0,
             "realized": 0.0,
             "stop": -7.0,
-            "peak": 0.0,
+            "peak": 2.680594034166739,
             "tp0": false,
             "tp1": false,
             "closed": false,
             "reason": null,
             "legs": [],
-            "closes": [],
-            "last": 0.0
+            "closes": [
+              -0.8189833060135543,
+              0.18591329256558708,
+              0.9020902590620938
+            ],
+            "last": -0.9173560448134443
           },
-          "signal": "hold",
+          "signal": "hold (virtual stop -7.0%, rem 1.00)",
           "params_status": "candidate_not_validated"
         }
       },
@@ -594,13 +484,13 @@
           "fade_below_pct": 0.0,
           "evidence": "learning/experiments/sl_sweep/sl_sweep_wf.json (25 Nov 2026 v6.6): 11 live SL exits since v6.4 averaged -11.15% gross (-13.6% net) due to DexScreener 10-30s price lag, subprocess re-pricing delay, 10-30m container pauses, and 2-4.4% RT slippage/impact. v6.6 adds Jupiter-first fast-poll (tokens/v2 batch at 4s + real-time swap/v1/quote mid at 1s within 3pp of stop), immediate --price-overrides exit execution, and parallel exit quoting, plus SL -7.0% for NEW trades. Walk-forward sl_7 beats sl_8 on ALL 6 datasets + exec_sim_split: live_coh_v3 OOS -4.437% vs -4.790% (p=0.041, DD 12.57 vs 13.43), live_dense_v3 -6.542% vs -6.969% (4/4 blks, p=0.000), bf_coh_v3_1m +0.955% vs +0.732% (DD 9.51 vs 10.38), bf_dense_v3_1m +4.642% vs +4.381% (p=0.049), comb_coh_v3_5m -1.930% vs -2.251%, exec_sim hold_trad -6.245% vs -6.406%; sl_6 failed walk-forward on live_coh_v3 (-5.122% vs -4.790%) and hold_trad (-6.862% vs -6.406%). With 1s Jupiter fast-poll (sl_slip~0.5-1.0%), -7.0% trigger targets ~-7.5% to -8.0% realized gross fills."
         },
-        "peak_gross_pct": 0.0,
+        "peak_gross_pct": 6.9223,
         "verdict": "PASS",
         "entry_reason": "PASS copy entry; age 85.15h liq29870; copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_kEFiAX; v5 gates bypassed by copy: NO_SOCIALS_UNDER_7D, VOL1H<5000, BSR_1H (0.78); size 3%; rules_version=v6.6; volat1h 1.86%",
         "entry_buy_impact_pct": 1.0,
-        "last_price_usd": 0.0001487,
-        "last_gross_pct": 0.0,
-        "last_checked_at": "2026-11-30T10:32:12.086254+00:00",
+        "last_price_usd": 0.00015585738923079513,
+        "last_gross_pct": 4.8133,
+        "last_checked_at": "2026-11-30T10:48:25.758163+00:00",
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_kEFiAX; v5 gates bypassed by copy: NO_SOCIALS_UNDER_7D, VOL1H<5000, BSR_1H (0.78); size 3%",
         "entry_source": "copy",
@@ -684,27 +574,32 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-11-30T10:32:12.086254+00:00",
-          "bucket": 0,
+          "bucket": 3,
           "state": {
             "rem": 1.0,
             "realized": 0.0,
             "stop": -7.0,
-            "peak": 0.0,
+            "peak": 6.92232704559963,
             "tp0": false,
             "tp1": false,
             "closed": false,
             "reason": null,
             "legs": [],
-            "closes": [],
-            "last": 0.0
+            "closes": [
+              -0.2637645349860662,
+              -4.202630054649692,
+              4.813308157898533
+            ],
+            "last": 4.813308157898533
           },
-          "signal": "hold",
+          "signal": "hold (virtual stop -7.0%, rem 1.00)",
           "params_status": "candidate_not_validated"
         }
       }
     ],
-    "days_left": 0.9,
-    "week_end": "Sun 29 Nov 2026, 20:00",
+    "days_left": null,
+    "week_end": null,
+    "paper_end": "none (runs until go-live)",
     "equity": [
       {
         "label": "22 Nov start",
@@ -2261,19 +2156,49 @@
       },
       {
         "label": "30 Nov 11:32",
-        "value": 8.375447,
+        "value": 8.3748,
         "t": "2026-11-30T11:32:10+01:00",
         "kind": "close",
         "token": "fuck"
       },
       {
+        "label": "30 Nov 11:41",
+        "value": 8.344699,
+        "t": "2026-11-30T11:41:25+01:00",
+        "kind": "close",
+        "token": "SOLBRO"
+      },
+      {
         "label": "now",
-        "value": 8.40596,
-        "t": "2026-11-30T11:34:01+01:00",
+        "value": 8.385684,
+        "t": "2026-11-30T11:48:26+01:00",
         "kind": "now"
       }
     ],
     "closed_trades": [
+      {
+        "token": "SOLBRO",
+        "entry_price": 8.278e-05,
+        "exit_price": 7.43686099822549e-05,
+        "entry_vienna": "30 Nov 2026, 11:32",
+        "exit_vienna": "30 Nov 2026, 11:41",
+        "exit_iso": "2026-11-30T11:41:25+01:00",
+        "size_sol": 0.2513,
+        "score": "64.4",
+        "gross_pct": -10.16,
+        "net_pct": -12.24,
+        "net_sol": -0.0307,
+        "reason": "SL -7.0% hit (price -10.16%, peak +1.8%",
+        "entry_reason": "WARN passed all entry filters; age 13.93h liq21917; rules_version=v6.6; volat1h 2.94%",
+        "rules_version": "v6.6",
+        "override_reason": null,
+        "exit_code": "SL",
+        "kind": "full",
+        "entry_iso": "2026-11-30T11:32:12+01:00",
+        "entry_source": "scan",
+        "mint": "FsptCEtQKEefuPXt78Pe7L2xXLdeB2YuCeiJxWh3pump",
+        "size_rule": null
+      },
       {
         "token": "fuck",
         "entry_price": 0.0001463,
@@ -2291,7 +2216,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+411%); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T10:41:52+01:00",
+        "entry_source": "copy",
+        "mint": "4tE4fQb2C4pFRG4H3SrfjKY3kUkEWUqN5GETbrrLpump",
+        "size_rule": null
       },
       {
         "token": "XRP1000",
@@ -2310,7 +2239,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T08:17:50+01:00",
+        "entry_source": "scout_auto",
+        "mint": "BeE2fepAq5JrovCruxGXQd5aHfbPFtk1JKS4a1M9pump",
+        "size_rule": null
       },
       {
         "token": "DUCK",
@@ -2329,7 +2262,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (convergence): 2 watched wallets bought <6h ago and still hold: disc_3vKC1m, disc_72tAZj; v5 gates bypassed by copy: DUMPING_1H (-44.2%), LOW_ORGANIC_VOL (2.9%); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T08:17:50+01:00",
+        "entry_source": "copy",
+        "mint": "7jx6yAoM1EpShvFTeS6YsVAq9Myr3LWGapQERQgHpump",
+        "size_rule": null
       },
       {
         "token": "DUCK",
@@ -2348,7 +2285,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (convergence): 2 watched wallets bought <6h ago and still hold: disc_3vKC1m, disc_72tAZj; v5 gates bypassed by copy: DUMPING_1H (-44.2%), LOW_ORGANIC_VOL (2.9%); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-30T08:17:50+01:00",
+        "entry_source": "copy",
+        "mint": "7jx6yAoM1EpShvFTeS6YsVAq9Myr3LWGapQERQgHpump",
+        "size_rule": null
       },
       {
         "token": "CEO",
@@ -2367,7 +2308,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T07:47:42+01:00",
+        "entry_source": "scout_auto",
+        "mint": "FfpFYBVWHHHmAvh67A1xrQxZNGvURSvMzUjyFNPfLoat",
+        "size_rule": null
       },
       {
         "token": "MoonBoy",
@@ -2386,7 +2331,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T04:47:57+01:00",
+        "entry_source": "scout_auto",
+        "mint": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
+        "size_rule": null
       },
       {
         "token": "WLFI",
@@ -2405,7 +2354,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: VOL1H<5000, BSR_1H (0.78); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T07:47:42+01:00",
+        "entry_source": "copy",
+        "mint": "HmGQsYJyeiWrV6jABUY2Cb3bEmVxwk6LzVxCchsCpump",
+        "size_rule": null
       },
       {
         "token": "Bully",
@@ -2424,7 +2377,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP2",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T02:50:36+01:00",
+        "entry_source": "scout_auto",
+        "mint": "MkjKUZCmynUhoULY9GfHedvv55UCVV4hb26Pskqpump",
+        "size_rule": null
       },
       {
         "token": "STEADY",
@@ -2443,7 +2400,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T06:18:41+01:00",
+        "entry_source": "scout_auto",
+        "mint": "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT",
+        "size_rule": null
       },
       {
         "token": "STEADY",
@@ -2462,7 +2423,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-30T06:18:41+01:00",
+        "entry_source": "scout_auto",
+        "mint": "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT",
+        "size_rule": null
       },
       {
         "token": "Fortnite2",
@@ -2481,7 +2446,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+322%), LOW_ORGANIC_VOL (2.7%), NO_SOCIALS_UNDER_7D; size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T06:18:41+01:00",
+        "entry_source": "copy",
+        "mint": "Ht6NzHQ2fhsbV8DFBEGuQcWRoTroNcuLrhY8JdNU4wvw",
+        "size_rule": null
       },
       {
         "token": "XRP1000",
@@ -2500,7 +2469,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T04:47:57+01:00",
+        "entry_source": "scan",
+        "mint": "BeE2fepAq5JrovCruxGXQd5aHfbPFtk1JKS4a1M9pump",
+        "size_rule": null
       },
       {
         "token": "Bully",
@@ -2519,7 +2492,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-30T02:50:36+01:00",
+        "entry_source": "scout_auto",
+        "mint": "MkjKUZCmynUhoULY9GfHedvv55UCVV4hb26Pskqpump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -2538,7 +2515,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T00:49:43+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "Bully",
@@ -2557,7 +2538,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-30T02:50:36+01:00",
+        "entry_source": "scout_auto",
+        "mint": "MkjKUZCmynUhoULY9GfHedvv55UCVV4hb26Pskqpump",
+        "size_rule": null
       },
       {
         "token": "CEO",
@@ -2576,7 +2561,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T00:49:43+01:00",
+        "entry_source": "scan",
+        "mint": "FfpFYBVWHHHmAvh67A1xrQxZNGvURSvMzUjyFNPfLoat",
+        "size_rule": null
       },
       {
         "token": "Solve",
@@ -2595,7 +2584,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (convergence): 2 watched wallets bought <6h ago and still hold: disc_3vKC1m, disc_72tAZj; v5 gates bypassed by copy: OVEREXTENDED_24H (+325%), SCORE<50 (39.8); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T01:42:19+01:00",
+        "entry_source": "copy",
+        "mint": "22xfCgu2A8mp8q7YjppsiChfHuvSJZPtSDEJbnWxpump",
+        "size_rule": null
       },
       {
         "token": "fuck",
@@ -2614,7 +2607,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+871%), SCORE<50 (44.1); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T01:42:19+01:00",
+        "entry_source": "copy",
+        "mint": "4tE4fQb2C4pFRG4H3SrfjKY3kUkEWUqN5GETbrrLpump",
+        "size_rule": null
       },
       {
         "token": "CEO",
@@ -2633,7 +2630,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-30T00:49:43+01:00",
+        "entry_source": "scan",
+        "mint": "FfpFYBVWHHHmAvh67A1xrQxZNGvURSvMzUjyFNPfLoat",
+        "size_rule": null
       },
       {
         "token": "fuck",
@@ -2652,7 +2653,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+871%), SCORE<50 (44.1); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-30T01:42:19+01:00",
+        "entry_source": "copy",
+        "mint": "4tE4fQb2C4pFRG4H3SrfjKY3kUkEWUqN5GETbrrLpump",
+        "size_rule": null
       },
       {
         "token": "MoonBoy",
@@ -2671,7 +2676,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-30T00:49:43+01:00",
+        "entry_source": "scan",
+        "mint": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
+        "size_rule": null
       },
       {
         "token": "CBUCKS",
@@ -2690,7 +2699,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T20:21:01+01:00",
+        "entry_source": "scan",
+        "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+        "size_rule": null
       },
       {
         "token": "Fortnite2",
@@ -2709,7 +2722,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+644%), LOW_ORGANIC_VOL (3.0%), SCORE<50 (45.5); size 3%",
         "exit_code": "TP2",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T21:47:58+01:00",
+        "entry_source": "copy",
+        "mint": "Ht6NzHQ2fhsbV8DFBEGuQcWRoTroNcuLrhY8JdNU4wvw",
+        "size_rule": null
       },
       {
         "token": "STEADY",
@@ -2728,7 +2745,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T18:20:08+01:00",
+        "entry_source": "scout_auto",
+        "mint": "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -2747,7 +2768,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T21:47:58+01:00",
+        "entry_source": "scan",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "Fortnite2",
@@ -2766,7 +2791,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+644%), LOW_ORGANIC_VOL (3.0%), SCORE<50 (45.5); size 3%",
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-29T21:47:58+01:00",
+        "entry_source": "copy",
+        "mint": "Ht6NzHQ2fhsbV8DFBEGuQcWRoTroNcuLrhY8JdNU4wvw",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -2785,7 +2814,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T20:21:01+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "Bully",
@@ -2804,7 +2837,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+331%), SCORE<50 (43.3); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T18:20:08+01:00",
+        "entry_source": "copy",
+        "mint": "MkjKUZCmynUhoULY9GfHedvv55UCVV4hb26Pskqpump",
+        "size_rule": null
       },
       {
         "token": "STEADY",
@@ -2823,7 +2860,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-29T18:20:08+01:00",
+        "entry_source": "scout_auto",
+        "mint": "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT",
+        "size_rule": null
       },
       {
         "token": "Bully",
@@ -2842,7 +2883,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+331%), SCORE<50 (43.3); size 3%",
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-29T18:20:08+01:00",
+        "entry_source": "copy",
+        "mint": "MkjKUZCmynUhoULY9GfHedvv55UCVV4hb26Pskqpump",
+        "size_rule": null
       },
       {
         "token": "MoonBoy",
@@ -2861,7 +2906,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T18:20:08+01:00",
+        "entry_source": "scout_auto",
+        "mint": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
+        "size_rule": null
       },
       {
         "token": "CBUCKS",
@@ -2880,7 +2929,11 @@
         "rules_version": "v6.6",
         "override_reason": "bent: 1h volume $3,902 (standard $5,000, floor $3,000). compensated by: score 75.8 (>= 65); buy pressure BSR 1.26 (>= 1.05). 3% size",
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T14:42:07+01:00",
+        "entry_source": "scan",
+        "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+        "size_rule": null
       },
       {
         "token": "Artcoin",
@@ -2899,7 +2952,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: DUMPING_1H (-29.8%); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T08:15:32+01:00",
+        "entry_source": "copy",
+        "mint": "HnRPNwcYZFhsuRg5ChqdBEUR7DLx1XrGXdYkuSBqpump",
+        "size_rule": null
       },
       {
         "token": "STEADY",
@@ -2918,7 +2975,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP2",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T10:18:02+01:00",
+        "entry_source": "scan",
+        "mint": "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT",
+        "size_rule": null
       },
       {
         "token": "mihao",
@@ -2937,7 +2998,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T09:15:56+01:00",
+        "entry_source": "scan",
+        "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+        "size_rule": null
       },
       {
         "token": "STEADY",
@@ -2956,7 +3021,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-29T10:18:02+01:00",
+        "entry_source": "scan",
+        "mint": "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT",
+        "size_rule": null
       },
       {
         "token": "nelson",
@@ -2975,7 +3044,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: SCORE<50 (44.7); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T10:18:02+01:00",
+        "entry_source": "copy",
+        "mint": "ChMSoitxHt2cYCqqJzQ3S5ZzFmNVtkZ4HW5qqDRupump",
+        "size_rule": null
       },
       {
         "token": "Artcoin",
@@ -2994,7 +3067,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: DUMPING_1H (-29.8%); size 3%",
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-29T08:15:32+01:00",
+        "entry_source": "copy",
+        "mint": "HnRPNwcYZFhsuRg5ChqdBEUR7DLx1XrGXdYkuSBqpump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -3013,7 +3090,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T07:20:57+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "STEADY",
@@ -3032,7 +3113,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-29T10:18:02+01:00",
+        "entry_source": "scan",
+        "mint": "AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT",
+        "size_rule": null
       },
       {
         "token": "MoonBoy",
@@ -3051,7 +3136,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T10:18:02+01:00",
+        "entry_source": "scout_auto",
+        "mint": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
+        "size_rule": null
       },
       {
         "token": "nelson",
@@ -3070,7 +3159,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: SCORE<50 (44.7); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-29T10:18:02+01:00",
+        "entry_source": "copy",
+        "mint": "ChMSoitxHt2cYCqqJzQ3S5ZzFmNVtkZ4HW5qqDRupump",
+        "size_rule": null
       },
       {
         "token": "XRP1000",
@@ -3089,7 +3182,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T07:42:34+01:00",
+        "entry_source": "scout_auto",
+        "mint": "BeE2fepAq5JrovCruxGXQd5aHfbPFtk1JKS4a1M9pump",
+        "size_rule": null
       },
       {
         "token": "Artcoin",
@@ -3108,7 +3205,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: DUMPING_1H (-29.8%); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-29T08:15:32+01:00",
+        "entry_source": "copy",
+        "mint": "HnRPNwcYZFhsuRg5ChqdBEUR7DLx1XrGXdYkuSBqpump",
+        "size_rule": null
       },
       {
         "token": "hello",
@@ -3127,7 +3228,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (convergence): 2 watched wallets bought <6h ago and still hold: disc_3vKC1m, disc_93mHHY; v5 gates bypassed by copy: SCORE<50 (49.2); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T08:15:32+01:00",
+        "entry_source": "copy",
+        "mint": "2Lw9FQA1iAwg5Wo1NTh8GTs3zmVQc7XHGBbexqZgqtWJ",
+        "size_rule": null
       },
       {
         "token": "XRP1000",
@@ -3146,7 +3251,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-29T07:42:34+01:00",
+        "entry_source": "scout_auto",
+        "mint": "BeE2fepAq5JrovCruxGXQd5aHfbPFtk1JKS4a1M9pump",
+        "size_rule": null
       },
       {
         "token": "SIDOOR",
@@ -3165,7 +3274,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T05:18:46+01:00",
+        "entry_source": "scan",
+        "mint": "zcRvzm7gAfYGde8gRwaSYxNryL47SjLVUQLAf1bdoor",
+        "size_rule": null
       },
       {
         "token": "MoonBoy",
@@ -3184,7 +3297,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T07:20:57+01:00",
+        "entry_source": "scout_auto",
+        "mint": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
+        "size_rule": null
       },
       {
         "token": "SPSC",
@@ -3203,7 +3320,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+358%), DUMPING_1H (-28.4%), SCORE<50 (36.3); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T05:41:05+01:00",
+        "entry_source": "copy",
+        "mint": "EjdrRG2si1FQ3Bme5g6WSYNHJDrsKUrbGB4Z5xaopump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -3222,7 +3343,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T05:41:05+01:00",
+        "entry_source": "scan",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "SIDOOR",
@@ -3241,7 +3366,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-29T05:18:46+01:00",
+        "entry_source": "scan",
+        "mint": "zcRvzm7gAfYGde8gRwaSYxNryL47SjLVUQLAf1bdoor",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -3260,7 +3389,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T22:43:25+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "Fortnite2",
@@ -3279,7 +3412,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (convergence): 2 watched wallets bought <6h ago and still hold: disc_3vKC1m, disc_72tAZj; v5 gates bypassed by copy: OVEREXTENDED_24H (+804%); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T04:14:47+01:00",
+        "entry_source": "copy",
+        "mint": "Ht6NzHQ2fhsbV8DFBEGuQcWRoTroNcuLrhY8JdNU4wvw",
+        "size_rule": null
       },
       {
         "token": "MoonBoy",
@@ -3298,7 +3435,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T02:44:26+01:00",
+        "entry_source": "scout_auto",
+        "mint": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
+        "size_rule": null
       },
       {
         "token": "mihao",
@@ -3317,7 +3458,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T20:14:58+01:00",
+        "entry_source": "scan",
+        "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+        "size_rule": null
       },
       {
         "token": "MoonBoy",
@@ -3336,7 +3481,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-29T02:44:26+01:00",
+        "entry_source": "scout_auto",
+        "mint": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
+        "size_rule": null
       },
       {
         "token": "MoonBoy",
@@ -3355,7 +3504,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-29T02:44:26+01:00",
+        "entry_source": "scout_auto",
+        "mint": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
+        "size_rule": null
       },
       {
         "token": "Artcoin",
@@ -3374,7 +3527,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+310%), DUMPING_1H (-17.8%), SCORE<50 (42.3); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-29T00:50:04+01:00",
+        "entry_source": "copy",
+        "mint": "HnRPNwcYZFhsuRg5ChqdBEUR7DLx1XrGXdYkuSBqpump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -3393,7 +3550,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T20:14:58+01:00",
+        "entry_source": "scan",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -3412,7 +3573,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T18:13:05+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -3431,7 +3596,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T13:19:59+01:00",
+        "entry_source": "scan",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "mihao",
@@ -3450,7 +3619,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "time",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-26T13:57:25+01:00",
+        "entry_source": "scan",
+        "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -3469,7 +3642,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T13:19:59+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "SPSC",
@@ -3488,7 +3665,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.6%), SCORE<50 (48.4); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T10:49:06+01:00",
+        "entry_source": "copy",
+        "mint": "EjdrRG2si1FQ3Bme5g6WSYNHJDrsKUrbGB4Z5xaopump",
+        "size_rule": null
       },
       {
         "token": "Zhaki",
@@ -3507,7 +3688,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+734%), SCORE<50 (46.0); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T10:49:06+01:00",
+        "entry_source": "copy",
+        "mint": "2YAfPhCrGSW82Ra33sWgurXt4dQ29SwXusvUXdJGpump",
+        "size_rule": null
       },
       {
         "token": "SPSC",
@@ -3526,7 +3711,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.6%), SCORE<50 (48.4); size 3%",
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-28T10:49:06+01:00",
+        "entry_source": "copy",
+        "mint": "EjdrRG2si1FQ3Bme5g6WSYNHJDrsKUrbGB4Z5xaopump",
+        "size_rule": null
       },
       {
         "token": "SPSC",
@@ -3545,7 +3734,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.6%), SCORE<50 (48.4); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-28T10:49:06+01:00",
+        "entry_source": "copy",
+        "mint": "EjdrRG2si1FQ3Bme5g6WSYNHJDrsKUrbGB4Z5xaopump",
+        "size_rule": null
       },
       {
         "token": "Snowball",
@@ -3564,7 +3757,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T04:15:29+01:00",
+        "entry_source": "scout_auto",
+        "mint": "9TKbd3VFaMSXsEAicD9JVQWpWwAoLi4fSgWmZL2cpump",
+        "size_rule": null
       },
       {
         "token": "Snowball",
@@ -3583,7 +3780,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-28T04:15:29+01:00",
+        "entry_source": "scout_auto",
+        "mint": "9TKbd3VFaMSXsEAicD9JVQWpWwAoLi4fSgWmZL2cpump",
+        "size_rule": null
       },
       {
         "token": "Elonmas",
@@ -3602,7 +3803,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: BSR_1H (0.68), SCORE<50 (44.6); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-27T23:15:28+01:00",
+        "entry_source": "copy",
+        "mint": "6B5X3keXJ4J8LLvswa2mbqMhrRDbt85Jo88sbB6apump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -3621,7 +3826,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T04:15:29+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "semigenius",
@@ -3640,7 +3849,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.0%), NO_SOCIALS_UNDER_7D; size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T04:15:29+01:00",
+        "entry_source": "copy",
+        "mint": "BPzJyLJZyFZaYqiQsTgYCUj1GCPY2ZY5JNDg5LgwVsGN",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -3659,7 +3872,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T04:15:29+01:00",
+        "entry_source": "scan",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "Zero",
@@ -3678,7 +3895,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.8%), SCORE<50 (41.6); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-28T01:42:44+01:00",
+        "entry_source": "copy",
+        "mint": "DTSkmo3sCCKLCh91dJLiWCpwcKtK3yDBZMqZGSV1pump",
+        "size_rule": null
       },
       {
         "token": "Elonmas",
@@ -3697,7 +3918,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: BSR_1H (0.68), SCORE<50 (44.6); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-27T23:15:28+01:00",
+        "entry_source": "copy",
+        "mint": "6B5X3keXJ4J8LLvswa2mbqMhrRDbt85Jo88sbB6apump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -3716,7 +3941,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-27T23:15:28+01:00",
+        "entry_source": "scan",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -3735,7 +3964,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-27T17:43:52+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "CBUCKS",
@@ -3754,7 +3987,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-27T17:43:52+01:00",
+        "entry_source": "scan",
+        "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -3773,7 +4010,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-27T17:43:52+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -3792,7 +4033,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-27T17:43:52+01:00",
+        "entry_source": "scan",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "Slingoor",
@@ -3811,7 +4056,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: BSR_1H (0.73); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-27T17:43:52+01:00",
+        "entry_source": "copy",
+        "mint": "ANvsL4A6tJKAXJsPg7XVSHQA7KYmFcpW42jPuhVtpump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -3830,7 +4079,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-27T17:43:52+01:00",
+        "entry_source": "scan",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "Slingoor",
@@ -3849,7 +4102,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: BSR_1H (0.73); size 3%",
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-27T17:43:52+01:00",
+        "entry_source": "copy",
+        "mint": "ANvsL4A6tJKAXJsPg7XVSHQA7KYmFcpW42jPuhVtpump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -3868,7 +4125,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-27T17:43:52+01:00",
+        "entry_source": "scan",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "Slingoor",
@@ -3887,7 +4148,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: BSR_1H (0.73); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-27T17:43:52+01:00",
+        "entry_source": "copy",
+        "mint": "ANvsL4A6tJKAXJsPg7XVSHQA7KYmFcpW42jPuhVtpump",
+        "size_rule": null
       },
       {
         "token": "Santa",
@@ -3906,7 +4171,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-26T17:26:24+01:00",
+        "entry_source": "scout_auto",
+        "mint": "CcpN5RXTEjbRqbtuHoxyiMZorzsghbfpeyYQjSvTgS27",
+        "size_rule": null
       },
       {
         "token": "Santa",
@@ -3925,7 +4194,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-26T17:26:24+01:00",
+        "entry_source": "scout_auto",
+        "mint": "CcpN5RXTEjbRqbtuHoxyiMZorzsghbfpeyYQjSvTgS27",
+        "size_rule": null
       },
       {
         "token": "CLAUDIA",
@@ -3944,7 +4217,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-26T13:57:25+01:00",
+        "entry_source": "scan",
+        "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -3963,7 +4240,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-26T17:26:24+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "BASKET",
@@ -3982,7 +4263,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-26T17:26:24+01:00",
+        "entry_source": "scan",
+        "mint": "3Tg6YnNrfPdFfsY14MaNsDMWLseAyrUDS3myJtbaJN6f",
+        "size_rule": null
       },
       {
         "token": "CBUCKS",
@@ -4001,7 +4286,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T16:33:17+01:00",
+        "entry_source": "scan",
+        "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+        "size_rule": null
       },
       {
         "token": "mihao",
@@ -4020,7 +4309,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-26T13:57:25+01:00",
+        "entry_source": "scan",
+        "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+        "size_rule": null
       },
       {
         "token": "CBUCKS",
@@ -4039,7 +4332,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T16:33:17+01:00",
+        "entry_source": "scan",
+        "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -4058,7 +4355,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-26T12:16:28+01:00",
+        "entry_source": "scan",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -4077,7 +4378,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-26T12:16:28+01:00",
+        "entry_source": "scan",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "BASKET",
@@ -4096,7 +4401,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-26T12:16:28+01:00",
+        "entry_source": "scan",
+        "mint": "3Tg6YnNrfPdFfsY14MaNsDMWLseAyrUDS3myJtbaJN6f",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -4115,7 +4424,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-26T01:35:21+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "WASTED",
@@ -4134,7 +4447,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-26T00:04:12+01:00",
+        "entry_source": "scan",
+        "mint": "GexThZHgaswpAQ7Fi8QrHFubjPimUNSYhJiAA7XZpump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -4153,7 +4470,11 @@
         "rules_version": "v6.6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-26T02:32:49+01:00",
+        "entry_source": "scan",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "mihao",
@@ -4172,7 +4493,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T15:35:21+01:00",
+        "entry_source": "scan",
+        "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+        "size_rule": null
       },
       {
         "token": "HOGE",
@@ -4191,7 +4516,11 @@
         "rules_version": "v6.5",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T22:04:17+01:00",
+        "entry_source": "scan",
+        "mint": "FVzqGqRmr4UH1Fif6dewmwbJ1p4YUZCu8dcw4Efopump",
+        "size_rule": null
       },
       {
         "token": "Pompom",
@@ -4210,7 +4539,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+514%), DUMPING_1H (-15.2%), SCORE<50 (40.9); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-26T01:35:21+01:00",
+        "entry_source": "copy",
+        "mint": "5EmvWDizkpjAXbcfCcVq69w1id8GaLzi4LLwtuSgpump",
+        "size_rule": null
       },
       {
         "token": "4CHAN",
@@ -4229,7 +4562,11 @@
         "rules_version": "v6.6",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+503%), DUMPING_1H (-34.5%), SCORE<50 (41.1); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T23:04:16+01:00",
+        "entry_source": "copy",
+        "mint": "DVdWuNK8ncn79B6z8nCiwcNAiwyFcmBPfChgxJGTpump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -4248,7 +4585,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T17:34:47+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "DCTY",
@@ -4267,7 +4608,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T15:35:21+01:00",
+        "entry_source": "scan",
+        "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+        "size_rule": null
       },
       {
         "token": "WASTED",
@@ -4286,7 +4631,11 @@
         "rules_version": "v6.5",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T20:07:21+01:00",
+        "entry_source": "scan",
+        "mint": "GexThZHgaswpAQ7Fi8QrHFubjPimUNSYhJiAA7XZpump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -4305,7 +4654,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T19:32:52+01:00",
+        "entry_source": "scout_auto",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -4324,7 +4677,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T17:34:47+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "Jupiter",
@@ -4343,7 +4700,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: DUMPING_1H (-23.5%), LIQ<20000, SCORE<50 (44.4); size 2%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T14:36:25+01:00",
+        "entry_source": "copy",
+        "mint": "9WLkGszniwQjErPAYgwso71SbnJdz4p7HvEoWjNCpump",
+        "size_rule": null
       },
       {
         "token": "Pompom",
@@ -4362,7 +4723,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+1689%); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T19:32:52+01:00",
+        "entry_source": "copy",
+        "mint": "5EmvWDizkpjAXbcfCcVq69w1id8GaLzi4LLwtuSgpump",
+        "size_rule": null
       },
       {
         "token": "CBUCKS",
@@ -4381,7 +4746,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T16:33:17+01:00",
+        "entry_source": "scan",
+        "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+        "size_rule": null
       },
       {
         "token": "Christmax",
@@ -4400,7 +4769,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T15:05:10+01:00",
+        "entry_source": "scan",
+        "mint": "D7MyAD7k3AqJpg4uxjUcmL51EDHrEsJxkjUynsxcpump",
+        "size_rule": null
       },
       {
         "token": "Investor",
@@ -4419,7 +4792,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.1%), NO_SOCIALS_UNDER_7D, LIQ<20000; size 2%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T19:32:52+01:00",
+        "entry_source": "copy",
+        "mint": "J9eBkCb4UtquAMQqB6duwBmR99fFSMoTnDcaMB9Wpump",
+        "size_rule": null
       },
       {
         "token": "DCTY",
@@ -4438,7 +4815,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T15:35:21+01:00",
+        "entry_source": "scan",
+        "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+        "size_rule": null
       },
       {
         "token": "Jupiter",
@@ -4457,7 +4838,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: DUMPING_1H (-23.5%), LIQ<20000, SCORE<50 (44.4); size 2%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T14:36:25+01:00",
+        "entry_source": "copy",
+        "mint": "9WLkGszniwQjErPAYgwso71SbnJdz4p7HvEoWjNCpump",
+        "size_rule": null
       },
       {
         "token": "Pompom",
@@ -4476,7 +4861,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (convergence): 2 watched wallets bought <6h ago and still hold: disc_3vKC1m, disc_72tAZj; v5 gates bypassed by copy: OVEREXTENDED_24H (+1131%), LOW_ORGANIC_VOL (3.0%), SCORE<50 (47.6); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T16:33:17+01:00",
+        "entry_source": "copy",
+        "mint": "5EmvWDizkpjAXbcfCcVq69w1id8GaLzi4LLwtuSgpump",
+        "size_rule": null
       },
       {
         "token": "WASTED",
@@ -4495,7 +4884,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T16:04:25+01:00",
+        "entry_source": "scan",
+        "mint": "GexThZHgaswpAQ7Fi8QrHFubjPimUNSYhJiAA7XZpump",
+        "size_rule": null
       },
       {
         "token": "OpenIndex",
@@ -4514,7 +4907,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: DUMPING_1H (-26.9%), SCORE<50 (41.9); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T16:33:17+01:00",
+        "entry_source": "copy",
+        "mint": "FuKY3dk7QmpbDdQRjzbjB3G6PiCuqKNvN4dAWDpwpump",
+        "size_rule": null
       },
       {
         "token": "Pompom",
@@ -4533,7 +4930,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (convergence): 2 watched wallets bought <6h ago and still hold: disc_3vKC1m, disc_72tAZj; v5 gates bypassed by copy: OVEREXTENDED_24H (+1131%), LOW_ORGANIC_VOL (3.0%), SCORE<50 (47.6); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T16:33:17+01:00",
+        "entry_source": "copy",
+        "mint": "5EmvWDizkpjAXbcfCcVq69w1id8GaLzi4LLwtuSgpump",
+        "size_rule": null
       },
       {
         "token": "Mogmas",
@@ -4552,7 +4953,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: DUMPING_1H (-19.6%), LOW_ORGANIC_VOL (3.0%), SCORE<50 (45.2); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T15:05:10+01:00",
+        "entry_source": "copy",
+        "mint": "Cocrz7BR2xE2sgKn3VbmaTXH6HTVgCiVFWTVWmyTpump",
+        "size_rule": null
       },
       {
         "token": "Mogmas",
@@ -4571,7 +4976,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: DUMPING_1H (-19.6%), LOW_ORGANIC_VOL (3.0%), SCORE<50 (45.2); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T15:05:10+01:00",
+        "entry_source": "copy",
+        "mint": "Cocrz7BR2xE2sgKn3VbmaTXH6HTVgCiVFWTVWmyTpump",
+        "size_rule": null
       },
       {
         "token": "PERRO",
@@ -4590,7 +4999,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+656%), LOW_ORGANIC_VOL (2.7%), SCORE<50 (47.1); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T15:05:10+01:00",
+        "entry_source": "copy",
+        "mint": "4Di56UJzpnb7E4D7aLXFf7aLF5TrpJYv9Q3mR398pump",
+        "size_rule": null
       },
       {
         "token": "PERRO",
@@ -4609,7 +5022,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+656%), LOW_ORGANIC_VOL (2.7%), SCORE<50 (47.1); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T15:05:10+01:00",
+        "entry_source": "copy",
+        "mint": "4Di56UJzpnb7E4D7aLXFf7aLF5TrpJYv9Q3mR398pump",
+        "size_rule": null
       },
       {
         "token": "HOGE",
@@ -4628,7 +5045,11 @@
         "rules_version": "v5",
         "override_reason": null,
         "exit_code": "exit",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-23T20:36:10+01:00",
+        "entry_source": null,
+        "mint": "FVzqGqRmr4UH1Fif6dewmwbJ1p4YUZCu8dcw4Efopump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -4647,7 +5068,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T14:36:25+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "CUNTS",
@@ -4666,7 +5091,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: VOL1H<5000, BSR_1H (0.66), SCORE<50 (36.8); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T14:36:25+01:00",
+        "entry_source": "copy",
+        "mint": "7CvW68FD9KjNYGByfykhaNps7VNPLN8dFwMRfmgQpump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -4685,7 +5114,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T09:36:48+01:00",
+        "entry_source": "scout_auto",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "CHRISTMAS",
@@ -4704,7 +5137,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.0%); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T12:09:33+01:00",
+        "entry_source": "copy",
+        "mint": "6jmhyHEy1rDyYHyRkr1rbVVQnckKpMYWh3zoX7zLpump",
+        "size_rule": null
       },
       {
         "token": "CBUCKS",
@@ -4723,7 +5160,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T10:05:26+01:00",
+        "entry_source": "scan",
+        "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -4742,7 +5183,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T09:36:48+01:00",
+        "entry_source": "scout_auto",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "CHRISTMAS",
@@ -4761,7 +5206,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.0%); size 3%",
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T12:09:33+01:00",
+        "entry_source": "copy",
+        "mint": "6jmhyHEy1rDyYHyRkr1rbVVQnckKpMYWh3zoX7zLpump",
+        "size_rule": null
       },
       {
         "token": "ANSEM",
@@ -4780,7 +5229,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: DUMPING_1H (-65.9%), LIQ<20000, BSR_1H (0.6), SCORE<50 (37.9); size 2%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T13:30:26+01:00",
+        "entry_source": "copy",
+        "mint": "DD23R2DJFKxUCB2CUvogviVhHA7D9RTsjbrFKWBzpump",
+        "size_rule": null
       },
       {
         "token": "CHRISTMAS",
@@ -4799,7 +5252,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.0%); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T12:09:33+01:00",
+        "entry_source": "copy",
+        "mint": "6jmhyHEy1rDyYHyRkr1rbVVQnckKpMYWh3zoX7zLpump",
+        "size_rule": null
       },
       {
         "token": "JIMMY",
@@ -4818,7 +5275,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T09:36:48+01:00",
+        "entry_source": "scout_auto",
+        "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+        "size_rule": null
       },
       {
         "token": "Pompom",
@@ -4837,7 +5298,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.5%), LIQ<20000, AGE_OUT_OF_WINDOW (0.79h), SCORE<50 (44.4); size 2%",
         "exit_code": "TP2",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T13:03:00+01:00",
+        "entry_source": "copy",
+        "mint": "5EmvWDizkpjAXbcfCcVq69w1id8GaLzi4LLwtuSgpump",
+        "size_rule": null
       },
       {
         "token": "mihao",
@@ -4856,7 +5321,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T09:12:22+01:00",
+        "entry_source": "scan",
+        "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+        "size_rule": null
       },
       {
         "token": "Pompom",
@@ -4875,7 +5344,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.5%), LIQ<20000, AGE_OUT_OF_WINDOW (0.79h), SCORE<50 (44.4); size 2%",
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T13:03:00+01:00",
+        "entry_source": "copy",
+        "mint": "5EmvWDizkpjAXbcfCcVq69w1id8GaLzi4LLwtuSgpump",
+        "size_rule": null
       },
       {
         "token": "Pompom",
@@ -4894,7 +5367,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.5%), LIQ<20000, AGE_OUT_OF_WINDOW (0.79h), SCORE<50 (44.4); size 2%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T13:03:00+01:00",
+        "entry_source": "copy",
+        "mint": "5EmvWDizkpjAXbcfCcVq69w1id8GaLzi4LLwtuSgpump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -4913,7 +5390,11 @@
         "rules_version": "v6.4",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T09:12:22+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "JaoJiu",
@@ -4932,7 +5413,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (convergence): 2 watched wallets bought <6h ago and still hold: disc_3vKC1m, disc_72tAZj; v5 gates bypassed by copy: OVEREXTENDED_24H (+364%), DUMPING_1H (-40.9%), LOW_ORGANIC_VOL (2.3%), SCORE<50 (38.5); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T10:30:43+01:00",
+        "entry_source": "copy",
+        "mint": "2UyrvgCRXiEwiKRVk96gs6B4myrBHZAfcLyMVLE8vSCy",
+        "size_rule": null
       },
       {
         "token": "FLOAT",
@@ -4951,7 +5436,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T07:09:55+01:00",
+        "entry_source": "scan",
+        "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+        "size_rule": null
       },
       {
         "token": "JaoJiu",
@@ -4970,7 +5459,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (convergence): 2 watched wallets bought <6h ago and still hold: disc_3vKC1m, disc_72tAZj; v5 gates bypassed by copy: OVEREXTENDED_24H (+364%), DUMPING_1H (-40.9%), LOW_ORGANIC_VOL (2.3%), SCORE<50 (38.5); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T10:30:43+01:00",
+        "entry_source": "copy",
+        "mint": "2UyrvgCRXiEwiKRVk96gs6B4myrBHZAfcLyMVLE8vSCy",
+        "size_rule": null
       },
       {
         "token": "HELIORA",
@@ -4989,7 +5482,11 @@
         "rules_version": "v6.4",
         "override_reason": "copy (convergence): 2 watched wallets bought <6h ago and still hold: disc_3vKC1m, disc_72tAZj; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.4%), AGE_OUT_OF_WINDOW (0.59h); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T10:05:26+01:00",
+        "entry_source": "copy",
+        "mint": "96qfge1RkUWhSsv8i9V4QZFANGypKEe1u7pzCDGGpump",
+        "size_rule": null
       },
       {
         "token": "DCTY",
@@ -5008,7 +5505,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T05:38:53+01:00",
+        "entry_source": "scan",
+        "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+        "size_rule": null
       },
       {
         "token": "P",
@@ -5027,7 +5528,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+725%), DUMPING_1H (-23.5%), SCORE<50 (41.2); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T04:38:25+01:00",
+        "entry_source": "copy",
+        "mint": "7Kn92xBncvzp8FUrmZKFnEDd7wS3iLAugr5A8vWBpump",
+        "size_rule": null
       },
       {
         "token": "ROCKET",
@@ -5046,7 +5551,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T04:05:48+01:00",
+        "entry_source": "scan",
+        "mint": "6C9r2gzu8Pr54hTevHo3x5gSj9JqtpApj7obJnrtpump",
+        "size_rule": null
       },
       {
         "token": "P",
@@ -5065,7 +5574,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+725%), DUMPING_1H (-23.5%), SCORE<50 (41.2); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T04:38:25+01:00",
+        "entry_source": "copy",
+        "mint": "7Kn92xBncvzp8FUrmZKFnEDd7wS3iLAugr5A8vWBpump",
+        "size_rule": null
       },
       {
         "token": "Holders",
@@ -5084,7 +5597,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.4%), LIQ<20000, BSR_1H (0.83), SCORE<50 (44.5); size 2%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T05:38:53+01:00",
+        "entry_source": "copy",
+        "mint": "55RwtHpoNB81SgfiNvogeZTMfik2SfMGa5FaxKcXpump",
+        "size_rule": null
       },
       {
         "token": "CBUCKS",
@@ -5103,7 +5620,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T01:02:02+01:00",
+        "entry_source": "scan",
+        "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -5122,7 +5643,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T03:03:39+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "mihao",
@@ -5141,7 +5666,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T01:30:20+01:00",
+        "entry_source": "scan",
+        "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+        "size_rule": null
       },
       {
         "token": "4CHAN",
@@ -5160,7 +5689,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+3023%), LOW_ORGANIC_VOL (2.4%), SCORE<50 (45.6); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T06:01:56+01:00",
+        "entry_source": "copy",
+        "mint": "DVdWuNK8ncn79B6z8nCiwcNAiwyFcmBPfChgxJGTpump",
+        "size_rule": null
       },
       {
         "token": "Holders",
@@ -5179,7 +5712,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.4%), LIQ<20000, BSR_1H (0.83), SCORE<50 (44.5); size 2%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T05:38:53+01:00",
+        "entry_source": "copy",
+        "mint": "55RwtHpoNB81SgfiNvogeZTMfik2SfMGa5FaxKcXpump",
+        "size_rule": null
       },
       {
         "token": "HELIA",
@@ -5198,7 +5735,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: NO_SOCIALS_UNDER_7D, LIQ<20000; size 2%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T04:05:48+01:00",
+        "entry_source": "copy",
+        "mint": "3YSqqkv7By2zrrAinrDPoakbqjzjfwZewoWcUDzFpump",
+        "size_rule": null
       },
       {
         "token": "CBUCKS",
@@ -5217,7 +5758,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T01:02:02+01:00",
+        "entry_source": "scan",
+        "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+        "size_rule": null
       },
       {
         "token": "DUVAL",
@@ -5236,7 +5781,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (convergence): 2 watched wallets bought <6h ago and still hold: disc_3vKC1m, disc_72tAZj; v5 gates bypassed by copy: OVEREXTENDED_24H (+584%); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T04:05:48+01:00",
+        "entry_source": "copy",
+        "mint": "7fmD1p3jzva28EPP9bPqbDoxZGj5j398yJoE3EVypump",
+        "size_rule": null
       },
       {
         "token": "TOUCAN",
@@ -5255,7 +5804,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.8%), LIQ<20000, SCORE<50 (49.1); size 2%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T03:38:35+01:00",
+        "entry_source": "copy",
+        "mint": "5Xd2vr3oY2YDhBeozvsZQto3rLiMzWDDBLadkgQspump",
+        "size_rule": null
       },
       {
         "token": "HUSS",
@@ -5274,7 +5827,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: DUMPING_1H (-27.1%); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T23:30:38+01:00",
+        "entry_source": "copy",
+        "mint": "3umHFkiMHyphCkLxtbf8Aabie8r5hxn86QeBAovTpump",
+        "size_rule": null
       },
       {
         "token": "DCTY",
@@ -5293,7 +5850,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T00:40:03+01:00",
+        "entry_source": "scan",
+        "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+        "size_rule": null
       },
       {
         "token": "CHRISTMAS",
@@ -5312,7 +5873,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (1.9%); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T01:02:02+01:00",
+        "entry_source": "copy",
+        "mint": "6jmhyHEy1rDyYHyRkr1rbVVQnckKpMYWh3zoX7zLpump",
+        "size_rule": null
       },
       {
         "token": "CLAUDIA",
@@ -5331,7 +5896,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T22:31:04+01:00",
+        "entry_source": "scan",
+        "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+        "size_rule": null
       },
       {
         "token": "4CHAN",
@@ -5350,7 +5919,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+818%), LOW_ORGANIC_VOL (1.9%), SCORE<50 (39.2); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T01:30:20+01:00",
+        "entry_source": "copy",
+        "mint": "DVdWuNK8ncn79B6z8nCiwcNAiwyFcmBPfChgxJGTpump",
+        "size_rule": null
       },
       {
         "token": "Rings",
@@ -5369,7 +5942,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "bent: 1h volume $4,304 (standard $5,000, floor $3,000). compensated by: score 70.1 (>= 65); buy pressure BSR 1.59 (>= 1.05). 3% size",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T22:31:04+01:00",
+        "entry_source": "scan",
+        "mint": "65iH8k736QNhuUHm1tt8X7yJXpJ517HPPq8BrVdwring",
+        "size_rule": null
       },
       {
         "token": "4CHAN",
@@ -5388,7 +5965,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+818%), LOW_ORGANIC_VOL (1.9%), SCORE<50 (39.2); size 3%",
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T01:30:20+01:00",
+        "entry_source": "copy",
+        "mint": "DVdWuNK8ncn79B6z8nCiwcNAiwyFcmBPfChgxJGTpump",
+        "size_rule": null
       },
       {
         "token": "Mogmas",
@@ -5407,7 +5988,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+393%), DUMPING_1H (-15.2%), LOW_ORGANIC_VOL (2.8%), SCORE<50 (48.0); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T01:30:20+01:00",
+        "entry_source": "copy",
+        "mint": "Cocrz7BR2xE2sgKn3VbmaTXH6HTVgCiVFWTVWmyTpump",
+        "size_rule": null
       },
       {
         "token": "4CHAN",
@@ -5426,7 +6011,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+818%), LOW_ORGANIC_VOL (1.9%), SCORE<50 (39.2); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-25T01:30:20+01:00",
+        "entry_source": "copy",
+        "mint": "DVdWuNK8ncn79B6z8nCiwcNAiwyFcmBPfChgxJGTpump",
+        "size_rule": null
       },
       {
         "token": "P",
@@ -5445,7 +6034,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+435%), SCORE<50 (49.0); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T01:02:02+01:00",
+        "entry_source": "copy",
+        "mint": "7Kn92xBncvzp8FUrmZKFnEDd7wS3iLAugr5A8vWBpump",
+        "size_rule": null
       },
       {
         "token": "Rings",
@@ -5464,7 +6057,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "bent: 1h volume $4,304 (standard $5,000, floor $3,000). compensated by: score 70.1 (>= 65); buy pressure BSR 1.59 (>= 1.05). 3% size",
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-24T22:31:04+01:00",
+        "entry_source": "scan",
+        "mint": "65iH8k736QNhuUHm1tt8X7yJXpJ517HPPq8BrVdwring",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -5483,7 +6080,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T20:38:19+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "Slingoor",
@@ -5502,7 +6103,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.8%), LIQ<20000, SCORE<50 (39.1); size 2%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-25T00:02:34+01:00",
+        "entry_source": "copy",
+        "mint": "ANvsL4A6tJKAXJsPg7XVSHQA7KYmFcpW42jPuhVtpump",
+        "size_rule": null
       },
       {
         "token": "MCAT",
@@ -5521,7 +6126,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T20:38:19+01:00",
+        "entry_source": "scout_auto",
+        "mint": "BzPyyYCTmQNq2BcfQ4ANAvCYk54rnmQEXMFvFT8RhWMi",
+        "size_rule": null
       },
       {
         "token": "Rings",
@@ -5540,7 +6149,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "bent: 1h volume $4,304 (standard $5,000, floor $3,000). compensated by: score 70.1 (>= 65); buy pressure BSR 1.59 (>= 1.05). 3% size",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-24T22:31:04+01:00",
+        "entry_source": "scan",
+        "mint": "65iH8k736QNhuUHm1tt8X7yJXpJ517HPPq8BrVdwring",
+        "size_rule": null
       },
       {
         "token": "mihao",
@@ -5559,7 +6172,11 @@
         "rules_version": "v6.2",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T19:06:59+01:00",
+        "entry_source": "scan",
+        "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+        "size_rule": null
       },
       {
         "token": "DUVAL",
@@ -5578,7 +6195,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+316%), DUMPING_1H (-17.7%), NO_SOCIALS_UNDER_7D, SCORE<50 (40.2); size 3%",
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T21:17:46+01:00",
+        "entry_source": "copy",
+        "mint": "7fmD1p3jzva28EPP9bPqbDoxZGj5j398yJoE3EVypump",
+        "size_rule": null
       },
       {
         "token": "NICKEH30",
@@ -5597,7 +6218,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: LOW_ORGANIC_VOL (2.6%), NO_SOCIALS_UNDER_7D; size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T21:38:07+01:00",
+        "entry_source": "copy",
+        "mint": "DFKwjUFbbS3RZ3zFxoHkMgZVeLnrQLttgxhwbkdsidFD",
+        "size_rule": null
       },
       {
         "token": "FLOAT",
@@ -5616,7 +6241,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T21:17:46+01:00",
+        "entry_source": "scan",
+        "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+        "size_rule": null
       },
       {
         "token": "DUVAL",
@@ -5635,7 +6264,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+316%), DUMPING_1H (-17.7%), NO_SOCIALS_UNDER_7D, SCORE<50 (40.2); size 3%",
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-24T21:17:46+01:00",
+        "entry_source": "copy",
+        "mint": "7fmD1p3jzva28EPP9bPqbDoxZGj5j398yJoE3EVypump",
+        "size_rule": null
       },
       {
         "token": "DUVAL",
@@ -5654,7 +6287,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+316%), DUMPING_1H (-17.7%), NO_SOCIALS_UNDER_7D, SCORE<50 (40.2); size 3%",
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-24T21:17:46+01:00",
+        "entry_source": "copy",
+        "mint": "7fmD1p3jzva28EPP9bPqbDoxZGj5j398yJoE3EVypump",
+        "size_rule": null
       },
       {
         "token": "DCTY",
@@ -5673,7 +6310,11 @@
         "rules_version": "v6.1",
         "override_reason": null,
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T17:30:58+01:00",
+        "entry_source": "scan",
+        "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+        "size_rule": null
       },
       {
         "token": "CHRISTMAS",
@@ -5692,7 +6333,11 @@
         "rules_version": "v6.3-copy",
         "override_reason": "copy (copyable_wallet): copyable top trader bought <6h ago and still holds: disc_ssssss; v5 gates bypassed by copy: OVEREXTENDED_24H (+331%), DUMPING_1H (-23.5%), LOW_ORGANIC_VOL (1.7%), SCORE<50 (38.4); size 3%",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T20:38:19+01:00",
+        "entry_source": "copy",
+        "mint": "6jmhyHEy1rDyYHyRkr1rbVVQnckKpMYWh3zoX7zLpump",
+        "size_rule": null
       },
       {
         "token": "SIDOOR",
@@ -5711,7 +6356,11 @@
         "rules_version": "v5",
         "override_reason": null,
         "exit_code": "exit",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-23T21:09:19+01:00",
+        "entry_source": null,
+        "mint": "zcRvzm7gAfYGde8gRwaSYxNryL47SjLVUQLAf1bdoor",
+        "size_rule": null
       },
       {
         "token": "Singularity",
@@ -5730,7 +6379,11 @@
         "rules_version": "v6",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T16:01:33+01:00",
+        "entry_source": "scan",
+        "mint": "7R4MP6VX7n3RMNhL9zsk5Zu5ibZvwq8npUYnRq7epump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -5749,7 +6402,11 @@
         "rules_version": "v6.1",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T17:07:33+01:00",
+        "entry_source": "scan",
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "CLAUDIA",
@@ -5768,7 +6425,11 @@
         "rules_version": "v4",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-23T12:33:19+01:00",
+        "entry_source": null,
+        "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+        "size_rule": null
       },
       {
         "token": "SCAMSEM",
@@ -5787,7 +6448,11 @@
         "rules_version": "v6",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T16:01:33+01:00",
+        "entry_source": "scout_auto",
+        "mint": "fiixPXZmvzFefzHmCXQG9jri2JyH8ichA3tgWENpump",
+        "size_rule": null
       },
       {
         "token": "Rings",
@@ -5806,7 +6471,11 @@
         "rules_version": "v4",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-23T17:36:47+01:00",
+        "entry_source": null,
+        "mint": "65iH8k736QNhuUHm1tt8X7yJXpJ517HPPq8BrVdwring",
+        "size_rule": null
       },
       {
         "token": "CBUCKS",
@@ -5825,7 +6494,11 @@
         "rules_version": "v5",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-23T21:09:19+01:00",
+        "entry_source": null,
+        "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+        "size_rule": null
       },
       {
         "token": "SCAMSEM",
@@ -5844,7 +6517,11 @@
         "rules_version": "v6",
         "override_reason": null,
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-24T16:01:33+01:00",
+        "entry_source": "scout_auto",
+        "mint": "fiixPXZmvzFefzHmCXQG9jri2JyH8ichA3tgWENpump",
+        "size_rule": null
       },
       {
         "token": "SCAMSEM",
@@ -5863,7 +6540,11 @@
         "rules_version": "v6",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-24T16:01:33+01:00",
+        "entry_source": "scout_auto",
+        "mint": "fiixPXZmvzFefzHmCXQG9jri2JyH8ichA3tgWENpump",
+        "size_rule": null
       },
       {
         "token": "mihao",
@@ -5882,7 +6563,11 @@
         "rules_version": "v5",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T12:35:08+01:00",
+        "entry_source": null,
+        "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+        "size_rule": null
       },
       {
         "token": "DCTY",
@@ -5901,7 +6586,11 @@
         "rules_version": "v5",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T12:35:08+01:00",
+        "entry_source": null,
+        "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -5920,7 +6609,11 @@
         "rules_version": "v5",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T12:35:08+01:00",
+        "entry_source": null,
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "FLOAT",
@@ -5939,7 +6632,11 @@
         "rules_version": "v5.1",
         "override_reason": "bent: 1h buy/sell 0.82 (standard 0.85\u20134, window 0.75\u20134.5). compensated by: score 68.1 (>= 65; required because BSR is bent); volume trend 9.73x hourly avg (>= 0.8). 3% size",
         "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T10:34:47+01:00",
+        "entry_source": null,
+        "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+        "size_rule": null
       },
       {
         "token": "Scamsem",
@@ -5958,7 +6655,11 @@
         "rules_version": "v5",
         "override_reason": null,
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T13:39:31+01:00",
+        "entry_source": null,
+        "mint": "5JWeGmA9z6yHd5F9P6B23A8wthho8BpZuDmQv5DfLoat",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -5977,7 +6678,11 @@
         "rules_version": "v5",
         "override_reason": null,
         "exit_code": "TP0",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-24T12:35:08+01:00",
+        "entry_source": null,
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "SIDOOR",
@@ -5996,7 +6701,11 @@
         "rules_version": "v5",
         "override_reason": null,
         "exit_code": "TP1",
-        "kind": "partial"
+        "kind": "partial",
+        "entry_iso": "2026-11-23T21:09:19+01:00",
+        "entry_source": null,
+        "mint": "zcRvzm7gAfYGde8gRwaSYxNryL47SjLVUQLAf1bdoor",
+        "size_rule": null
       },
       {
         "token": "Scamsem",
@@ -6015,7 +6724,11 @@
         "rules_version": "v5.1",
         "override_reason": "bent: age 0.89h (standard 1\u20131440h, window 0.75\u20131584h). compensated by: score 74.2 (>= 65); buy pressure BSR 1.38 (>= 1.05); volume trend 24.00x hourly avg (>= 0.8). 3% size",
         "exit_code": "SL",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T11:03:22+01:00",
+        "entry_source": null,
+        "mint": "5JWeGmA9z6yHd5F9P6B23A8wthho8BpZuDmQv5DfLoat",
+        "size_rule": null
       },
       {
         "token": "FIONA",
@@ -6034,7 +6747,11 @@
         "rules_version": "v5",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T03:33:56+01:00",
+        "entry_source": null,
+        "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+        "size_rule": null
       },
       {
         "token": "DCTY",
@@ -6053,37 +6770,293 @@
         "rules_version": "v5",
         "override_reason": null,
         "exit_code": "trail",
-        "kind": "full"
-      },
-      {
-        "token": "Huss",
-        "entry_price": 0.0005263,
-        "exit_price": 0.0005227,
-        "entry_vienna": "24 Nov 2026, 04:36",
-        "exit_vienna": "24 Nov 2026, 10:04",
-        "exit_iso": "2026-11-24T10:04:19+01:00",
-        "size_sol": 0.284744,
-        "score": "64.3",
-        "gross_pct": -0.68,
-        "net_pct": -3.47,
-        "net_sol": -0.0099,
-        "reason": "fade cut: still -0.68% after 5.5h (< +0% at 4h",
-        "entry_reason": "WARN passed all entry filters; age 178.16h liq60390; rules_version=v5",
-        "rules_version": "v5",
-        "override_reason": null,
-        "exit_code": "fade",
-        "kind": "full"
+        "kind": "full",
+        "entry_iso": "2026-11-24T04:36:42+01:00",
+        "entry_source": null,
+        "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+        "size_rule": null
       }
     ],
     "closed_stats": {
-      "count": 222,
+      "count": 158,
+      "wins": 48,
+      "losses": 110,
+      "win_rate_pct": 30.38,
+      "net_sol": -1.6559,
+      "avg_net_sol": -0.01048038,
+      "avg_net_pct": -3.245,
+      "best_net_sol": 0.2836,
+      "worst_net_sol": -0.144,
+      "profit_factor": 0.673,
+      "basis": "per trade (partials + final exit = 1 trade)",
+      "legs": 223
+    },
+    "closed_stats_legs": {
+      "count": 223,
       "wins": 103,
-      "losses": 119,
-      "win_rate_pct": 46.3963963963964,
-      "net_sol": -1.6252,
+      "losses": 120,
+      "win_rate_pct": 46.18834080717489,
+      "net_sol": -1.6559,
       "best_net_sol": 0.1917,
       "worst_net_sol": -0.144,
-      "avg_net_sol": -0.007321
+      "avg_net_sol": -0.007426
+    },
+    "win_rate_basis": "per trade (TP0/TP1 partials + final exit = 1 trade)",
+    "stats_24h": {
+      "count": 29,
+      "wins": 10,
+      "losses": 19,
+      "win_rate_pct": 34.48,
+      "net_sol": 0.2561,
+      "avg_net_sol": 0.008831034,
+      "avg_net_pct": 3.806,
+      "best_net_sol": 0.2836,
+      "worst_net_sol": -0.052,
+      "profit_factor": 1.444,
+      "basis": "per trade (partials + final exit = 1 trade)",
+      "realized_legs_net_sol": 0.2117,
+      "legs": 41,
+      "entries": 27,
+      "window": "last 24h (closed trades by final exit time)"
+    },
+    "stats_by_version": {
+      "v3": {
+        "count": 1,
+        "wins": 0,
+        "losses": 1,
+        "win_rate_pct": 0.0,
+        "net_sol": -0.144,
+        "avg_net_sol": -0.144,
+        "avg_net_pct": -28.8,
+        "best_net_sol": -0.144,
+        "worst_net_sol": -0.144,
+        "profit_factor": 0.0,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      },
+      "v4": {
+        "count": 9,
+        "wins": 1,
+        "losses": 8,
+        "win_rate_pct": 11.11,
+        "net_sol": -0.4919,
+        "avg_net_sol": -0.054655556,
+        "avg_net_pct": -18.546,
+        "best_net_sol": 0.19949999999999998,
+        "worst_net_sol": -0.0959,
+        "profit_factor": 0.289,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      },
+      "v5": {
+        "count": 17,
+        "wins": 7,
+        "losses": 10,
+        "win_rate_pct": 41.18,
+        "net_sol": -0.4322,
+        "avg_net_sol": -0.025423529,
+        "avg_net_pct": -8.931,
+        "best_net_sol": 0.1117,
+        "worst_net_sol": -0.1373,
+        "profit_factor": 0.428,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      },
+      "v5.1": {
+        "count": 2,
+        "wins": 0,
+        "losses": 2,
+        "win_rate_pct": 0.0,
+        "net_sol": -0.1156,
+        "avg_net_sol": -0.0578,
+        "avg_net_pct": -20.536,
+        "best_net_sol": -0.0333,
+        "worst_net_sol": -0.0823,
+        "profit_factor": 0.0,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      },
+      "v6": {
+        "count": 2,
+        "wins": 1,
+        "losses": 1,
+        "win_rate_pct": 50.0,
+        "net_sol": -0.0221,
+        "avg_net_sol": -0.01105,
+        "avg_net_pct": -5.028,
+        "best_net_sol": 0.02729999999999999,
+        "worst_net_sol": -0.0494,
+        "profit_factor": 0.553,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      },
+      "v6.1": {
+        "count": 2,
+        "wins": 0,
+        "losses": 2,
+        "win_rate_pct": 0.0,
+        "net_sol": -0.0886,
+        "avg_net_sol": -0.0443,
+        "avg_net_pct": -9.546,
+        "best_net_sol": -0.0086,
+        "worst_net_sol": -0.08,
+        "profit_factor": 0.0,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      },
+      "v6.2": {
+        "count": 1,
+        "wins": 0,
+        "losses": 1,
+        "win_rate_pct": 0.0,
+        "net_sol": -0.0215,
+        "avg_net_sol": -0.0215,
+        "avg_net_pct": -4.697,
+        "best_net_sol": -0.0215,
+        "worst_net_sol": -0.0215,
+        "profit_factor": 0.0,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      },
+      "v6.3-copy": {
+        "count": 27,
+        "wins": 6,
+        "losses": 21,
+        "win_rate_pct": 22.22,
+        "net_sol": -0.5178,
+        "avg_net_sol": -0.019177778,
+        "avg_net_pct": -7.372,
+        "best_net_sol": 0.1759,
+        "worst_net_sol": -0.092,
+        "profit_factor": 0.484,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      },
+      "v6.4": {
+        "count": 25,
+        "wins": 11,
+        "losses": 14,
+        "win_rate_pct": 44.0,
+        "net_sol": 0.2186,
+        "avg_net_sol": 0.008744,
+        "avg_net_pct": 2.859,
+        "best_net_sol": 0.14179999999999998,
+        "worst_net_sol": -0.0563,
+        "profit_factor": 1.509,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      },
+      "v6.5": {
+        "count": 2,
+        "wins": 0,
+        "losses": 2,
+        "win_rate_pct": 0.0,
+        "net_sol": -0.051,
+        "avg_net_sol": -0.0255,
+        "avg_net_pct": -10.267,
+        "best_net_sol": -0.008,
+        "worst_net_sol": -0.043,
+        "profit_factor": 0.0,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      },
+      "v6.6": {
+        "count": 70,
+        "wins": 22,
+        "losses": 48,
+        "win_rate_pct": 31.43,
+        "net_sol": 0.0102,
+        "avg_net_sol": 0.000145714,
+        "avg_net_pct": 0.826,
+        "best_net_sol": 0.2836,
+        "worst_net_sol": -0.1212,
+        "profit_factor": 1.006,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      }
+    },
+    "stats_by_source": {
+      "copy": {
+        "count": 50,
+        "wins": 19,
+        "losses": 31,
+        "win_rate_pct": 38.0,
+        "net_sol": -0.0527,
+        "avg_net_sol": -0.001054,
+        "avg_net_pct": -0.584,
+        "best_net_sol": 0.2836,
+        "worst_net_sol": -0.092,
+        "profit_factor": 0.964,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      },
+      "scan": {
+        "count": 62,
+        "wins": 12,
+        "losses": 50,
+        "win_rate_pct": 19.35,
+        "net_sol": -0.6795,
+        "avg_net_sol": -0.010959677,
+        "avg_net_pct": -2.833,
+        "best_net_sol": 0.14179999999999998,
+        "worst_net_sol": -0.1212,
+        "profit_factor": 0.584,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      },
+      "scout_auto": {
+        "count": 17,
+        "wins": 9,
+        "losses": 8,
+        "win_rate_pct": 52.94,
+        "net_sol": 0.26,
+        "avg_net_sol": 0.015294118,
+        "avg_net_pct": 4.749,
+        "best_net_sol": 0.1229,
+        "worst_net_sol": -0.0456,
+        "profit_factor": 2.006,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      },
+      "unknown": {
+        "count": 29,
+        "wins": 8,
+        "losses": 21,
+        "win_rate_pct": 27.59,
+        "net_sol": -1.1837,
+        "avg_net_sol": -0.040817241,
+        "avg_net_pct": -13.401,
+        "best_net_sol": 0.19949999999999998,
+        "worst_net_sol": -0.144,
+        "profit_factor": 0.306,
+        "basis": "per trade (partials + final exit = 1 trade)"
+      }
+    },
+    "health": {
+      "last_exit_tick": "2026-11-30T10:48:25+00:00",
+      "last_exit_tick_age_s": 1,
+      "last_exit_tick_stale": false,
+      "last_exit_cycle": "2026-11-30T10:48:25+00:00",
+      "last_exit_cycle_age_s": 1,
+      "last_scan_start": "2026-11-30T10:48:23+00:00",
+      "last_scan_start_age_s": 3,
+      "last_scan_end": null,
+      "last_scan_end_age_s": null,
+      "last_scan_end_stale": true,
+      "last_export": null,
+      "last_export_age_s": null,
+      "last_export_stale": true,
+      "last_dashboard": "2026-11-30T10:48:26+00:00",
+      "last_dashboard_age_s": 0,
+      "exit_loop_pid": 1750410,
+      "collector_pid": 1750126,
+      "reconcile": {
+        "bankroll_sol": 8.344699,
+        "expected_sol": 8.3441,
+        "diff_sol": 0.000599,
+        "baseline_sol": 0.000599,
+        "drift_sol": 0.0,
+        "tolerance_sol": 0.0001,
+        "ok": true,
+        "net_pnl_matches": true,
+        "legs": 223,
+        "checked_at": "2026-11-30T10:48:25.907021+00:00"
+      },
+      "gaps_recent": [],
+      "alerts_recent": [
+        {
+          "ts": "2026-11-30T10:43:40+00:00",
+          "level": "warn",
+          "key": "reconcile",
+          "msg": "bankroll reconcile off: drift +0.000599 SOL (bankroll 8.344699 vs start+legs 8.344100, baseline +0.000000); net_pnl match=True"
+        }
+      ]
     },
     "daily_pnl": [
       {
@@ -8158,11 +9131,11 @@
       },
       {
         "date": "2026-11-30",
-        "net_sol": -0.0456,
-        "net_pct": -0.456,
-        "trades": 23,
+        "net_sol": -0.0763,
+        "net_pct": -0.763,
+        "trades": 24,
         "wins": 10,
-        "losses": 13,
+        "losses": 14,
         "items": [
           {
             "token": "Fortnite2",
@@ -8393,6 +9366,16 @@
             "rules_version": "v6.6",
             "exit_vienna": "30 Nov 2026, 11:32",
             "size_sol": 0.2522
+          },
+          {
+            "token": "SOLBRO",
+            "net_sol": -0.0307,
+            "net_pct": -12.24,
+            "exit_code": "SL",
+            "kind": "full",
+            "rules_version": "v6.6",
+            "exit_vienna": "30 Nov 2026, 11:41",
+            "size_sol": 0.2513
           }
         ]
       }
@@ -8401,45 +9384,36 @@
       {
         "bankroll_sol": 1,
         "size_sol": 0.05,
-        "gross_pct": -7.72,
-        "net_pct": -10.8,
-        "net_sol": -0.0054
+        "gross_pct": -10.16,
+        "net_pct": -13.19,
+        "net_sol": -0.0066
       },
       {
         "bankroll_sol": 3,
         "size_sol": 0.15,
-        "gross_pct": -7.72,
-        "net_pct": -10.83,
-        "net_sol": -0.0162
+        "gross_pct": -10.16,
+        "net_pct": -13.23,
+        "net_sol": -0.0198
       },
       {
         "bankroll_sol": 10,
         "size_sol": 0.5,
-        "gross_pct": -7.72,
-        "net_pct": -10.97,
-        "net_sol": -0.0548
+        "gross_pct": -10.16,
+        "net_pct": -13.42,
+        "net_sol": -0.0671
       },
       {
         "bankroll_sol": 50,
         "size_sol": 2.5,
-        "gross_pct": -7.72,
-        "net_pct": -11.91,
-        "net_sol": -0.2977
+        "gross_pct": -10.16,
+        "net_pct": -15.03,
+        "net_sol": -0.3756
       }
     ],
     "activity": [
       {
-        "time_vienna": "30 Nov 2026, 11:32",
-        "raw": "scanned 35 | PASS 2 WARN 9 FAIL 24 | entries 3 (SOLBRO 64.4, FIONA 57.2, DEXDATA 57.0 COPY) | exits 0 | open mihao +5.1%, STEADY +3.0%, SOLBRO +0.0%, FIONA +0.0%, DEXDATA +0.0% | Cybergeddon copy blocked (v6.5 security): FAIL(RUGCHECK_DANGER: Low Liquidity ($1023.91), LOW_LIQUIDITY ($3,316)), RUGCHECK_DANGER(Low Liquidity), LOW_LIQ($3,316<$18,000) | copy bonus no | copy entries 1 | AI monitor paused; exit loop alive",
-        "scanned": "35",
-        "verdicts": "2 / 9 / 24",
-        "entries": "SOLBRO 64.4, FIONA 57.2, DEXDATA 57.0 COPY",
-        "miss": "\u2014",
-        "kind": "scan"
-      },
-      {
-        "time_vienna": "30 Nov 2026, 11:33",
-        "raw": "monitor | entries 0 | exits 0 | open mihao +5.3%, STEADY +4.0% | closest MoonBoy 64.8 (bsr,no-compensate), WOJAK 64.6 (age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "30 Nov 2026, 11:43",
+        "raw": "monitor | entries 0 | exits 0 | open mihao +5.0%, STEADY +2.0%, FIONA -0.7%, DEXDATA +0.5% | closest mihao 63.1 (BSR), WOJAK 61.6 (vol1h,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 10:32 UTC on SOLBRO (11m old)",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -8447,17 +9421,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "30 Nov 2026, 11:32",
-        "raw": "monitor | entries 0 | exits 1 (fuck SL -7.72%) | open mihao +5.4%, STEADY +1.5% | closest MoonBoy 64.8 (bsr,no-compensate), WOJAK 64.6 (age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
-        "scanned": "monitor",
-        "verdicts": "\u2014",
-        "entries": "0; out 1 (fuck SL -7.72%)",
-        "miss": "\u2014",
-        "kind": "monitor"
-      },
-      {
-        "time_vienna": "30 Nov 2026, 11:19",
-        "raw": "monitor | entries 0 | exits 0 | open mihao +4.3%, STEADY +2.7%, fuck +1.4% | closest MoonBoy 64.8 (bsr,no-compensate), WOJAK 64.6 (age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "30 Nov 2026, 11:43",
+        "raw": "monitor | entries 0 | exits 0 | open mihao +5.0%, STEADY +2.0%, FIONA -1.3%, DEXDATA -4.2% | closest mihao 63.1 (BSR), WOJAK 61.6 (vol1h,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -8465,8 +9430,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "30 Nov 2026, 11:18",
-        "raw": "monitor | entries 0 | exits 0 | open mihao +4.7%, STEADY +5.9%, fuck +1.0% | closest MoonBoy 64.8 (bsr,no-compensate), WOJAK 64.6 (age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "30 Nov 2026, 11:43",
+        "raw": "monitor | entries 0 | exits 0 | open mihao +5.0%, STEADY +2.0%, FIONA +0.6%, DEXDATA -4.2% | closest mihao 63.1 (BSR), WOJAK 61.6 (vol1h,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -8474,17 +9439,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "30 Nov 2026, 10:41",
-        "raw": "scanned 35 | PASS 1 WARN 9 FAIL 25 | entries 1 (fuck 58.2 COPY) | exits 0 | open mihao +3.6%, STEADY +8.4%, fuck +0.0% | \u5c0f\u767d copy blocked (v6.5 security): FAIL(RUGCHECK_DANGER: Low Liquidity ($1166.49), LOW_LIQUIDITY ($3,548)), RUGCHECK_DANGER(Low Liquidity), LOW_LIQ($3,548<$18,000) | copy bonus no | copy entries 1 | AI monitor paused; exit loop alive",
-        "scanned": "35",
-        "verdicts": "1 / 9 / 25",
-        "entries": "fuck 58.2 COPY",
-        "miss": "\u2014",
-        "kind": "scan"
-      },
-      {
-        "time_vienna": "30 Nov 2026, 10:44",
-        "raw": "monitor | entries 0 | exits 0 | open mihao +2.5%, STEADY +9.9% | closest Fortnite2 66.3 (organic,socials), WOJAK 64.5 (bsr,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "30 Nov 2026, 11:42",
+        "raw": "monitor | entries 0 | exits 0 | open mihao +5.0%, STEADY +2.0%, FIONA +0.6%, DEXDATA -4.2% | closest mihao 63.1 (BSR), WOJAK 61.6 (vol1h,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -8492,8 +9448,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "30 Nov 2026, 10:42",
-        "raw": "monitor | entries 0 | exits 0 | open mihao +3.4%, STEADY +11.6% | closest Fortnite2 66.3 (organic,socials), WOJAK 64.5 (bsr,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "30 Nov 2026, 11:42",
+        "raw": "monitor | entries 0 | exits 0 | open mihao +5.6%, STEADY +2.0%, FIONA -1.6%, DEXDATA -4.2% | closest mihao 63.1 (BSR), WOJAK 61.6 (vol1h,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -8501,8 +9457,8 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "30 Nov 2026, 10:41",
-        "raw": "monitor | entries 0 | exits 0 | open mihao +3.3%, STEADY +7.4% | closest Fortnite2 66.3 (organic,socials), WOJAK 64.5 (bsr,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "30 Nov 2026, 11:42",
+        "raw": "monitor | entries 0 | exits 0 | open mihao +5.7%, STEADY +1.9%, FIONA +0.2%, DEXDATA -4.2% | closest mihao 63.1 (BSR), WOJAK 61.6 (vol1h,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
@@ -8510,45 +9466,76 @@
         "kind": "monitor"
       },
       {
-        "time_vienna": "30 Nov 2026, 10:23",
-        "raw": "monitor | entries 0 | exits 0 | open mihao +3.3%, STEADY +1.4% | closest Fortnite2 66.3 (organic,socials), WOJAK 64.5 (bsr,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "time_vienna": "30 Nov 2026, 11:42",
+        "raw": "monitor | entries 0 | exits 0 | open mihao +5.7%, STEADY +1.9%, FIONA +0.2%, DEXDATA -4.2% | closest mihao 63.1 (BSR), WOJAK 61.6 (vol1h,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
         "scanned": "monitor",
         "verdicts": "\u2014",
         "entries": "0",
+        "miss": "\u2014",
+        "kind": "monitor"
+      },
+      {
+        "time_vienna": "30 Nov 2026, 11:41",
+        "raw": "monitor | entries 0 | exits 0 | open mihao +5.2%, STEADY +1.6%, FIONA -1.2%, DEXDATA -3.2% | closest mihao 63.1 (BSR), WOJAK 61.6 (vol1h,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "scanned": "monitor",
+        "verdicts": "\u2014",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "monitor"
+      },
+      {
+        "time_vienna": "30 Nov 2026, 11:41",
+        "raw": "monitor | entries 0 | exits 0 | open mihao +5.5%, STEADY +1.6%, FIONA +0.6%, DEXDATA -3.2% | closest mihao 63.1 (BSR), WOJAK 61.6 (vol1h,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "scanned": "monitor",
+        "verdicts": "\u2014",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "monitor"
+      },
+      {
+        "time_vienna": "30 Nov 2026, 11:41",
+        "raw": "monitor | entries 0 | exits 1 (SOLBRO SL -10.16%) | open mihao +5.5%, STEADY +2.1%, FIONA +0.8%, DEXDATA -3.2% | closest mihao 63.1 (BSR), WOJAK 61.6 (vol1h,margin) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs_samples not refreshed",
+        "scanned": "monitor",
+        "verdicts": "\u2014",
+        "entries": "0; out 1 (SOLBRO SL -10.16%)",
         "miss": "\u2014",
         "kind": "monitor"
       }
     ],
-    "rules_version": "v6.6",
-    "rules_date": "25 Nov 2026",
+    "rules_version": "v7.0",
+    "rules_date": "30 Nov 2026",
     "helpers_status": "Helpers: ON",
     "team": {
       "enabled": true,
-      "risk_manager": "up-only sizer (3% base / 2% liq-bent floor, up to 6% on strong checks)",
+      "risk_manager": "logging only since v7.0: flat 3% (2% liq-bent) sizing; RM conviction size saved as would_size",
+      "pattern_safety_check": "psc-1.1 shadow: verdict logged for every entry decision; never blocks",
       "news_checker": "advisory (confirmed rug/scam RSS veto only)",
       "scout": "watchlist merge + auto-approve qualified (entry_source=scout_auto); top-trader copy candidates auto paper-copied (entry_source=copy, v6.3-copy)",
-      "pattern_checker": "shadow: scores every coin, logs pattern_check; never blocks or sizes",
+      "pattern_checker": "info only (v7.0): scores every coin, logs pattern_check; never blocks or sizes",
       "entry_timer": "shadow: enter now / wait / skip logged per entry; real entry unchanged",
       "exit_manager": "shadow: virtual dynamic exits vs live exits (v6.4 SL -8%) per position; already-open positions keep their baked stops"
     },
-    "pattern_checker_line": "Shadow \u00b7 live pass 62 avg -4.3% vs fail 11 avg -4.1%",
-    "entry_timer_line": "Shadow \u00b7 skip_offhigh1h_10 \u00b7 live 59 closed: kept -4.7%/trade (n=26) vs all -4.1%, skipped -3.6% (n=33) \u00b7 3-month history test -4.3% vs -3.5% (n=51)",
-    "exit_manager_line": "Shadow \u00b7 trail_10_10 \u00b7 live 59 closed: would -2.6% vs real -4.1%",
+    "exit_manager_line": "Shadow \u00b7 134 closed: virtual exits -0.4% vs real -1.5% per trade (from shadow log)",
+    "entry_timer_line": "Shadow \u00b7 131 decisions; closed trades it would enter -1.5%/trade (n=69) vs would wait/skip -0.2%/trade (n=58)",
+    "pattern_checker_line": "Info only \u00b7 closed trades: pass -1.1% (n=130) vs fail -4.1% (n=11)",
+    "pattern_safety_line": "Shadow psc-1.1 \u00b7 0 entry decisions logged, 0 entered \u00b7 no closed trades yet",
     "key_rules": [
       "Liquidity \u2265 $20k and score \u2265 50",
-      "3% per trade, max 12 positions, daily loss limit \u221220%",
-      "v6.4 exits (new trades): SL -7%, TP0 +20% sells a third, trailing stop 15% below the peak after +20%, TP1 +40% sells half + breakeven, TP2 +100%, cut after 4h if still below 0%, 48h time stop (open v5.2 positions keep their baked stop, typically \u221215%; pre-v5.2 keep SL -25% / TP1 / TP2)",
+      "Flat 3% per trade (2% when the liquidity gate is bent; never above base), max 6 positions, daily loss stop \u22125% (no new entries that Vienna day)",
+      "v6.4 exits (new trades): SL -7%, TP0 +20% sells a third, trailing stop 15% below the peak after +20%, TP1 +40% sells half + breakeven, TP2 +100%, cut after 4h if still below 0%, 48h time stop (open v5.2 positions keep their baked stop, typically \u221215%; pre-v5.2 keep SL -25% / TP1 / TP2); v7.0: a price jump that crosses several take-profit levels executes all of them in the same cycle",
       "Pool age 1\u20131440h; socials required if the token is under 7 days old",
       "24h volume \u2265 $50,000, 1h volume \u2265 $5,000, 1h buy/sell ratio 0.85\u20134",
       "Organic and copycat filters auto-FAIL; mint/freeze/honeypot/RugCheck danger still hard-FAIL",
-      "Re-entry cooldown 2h after a full exit (paper, rules v6.6)",
+      "Re-entry cooldown 2h after any exit, 24h after a WIN on the same coin (paper, rules v7.0)",
       "v5.1 override: at most 2 soft gates may miss within margin (liq \u2265 $15,000, vol24 \u2265 $35,000, vol1h \u2265 $3,000, age 0.75\u20131584h, BSR 0.75\u20134.5, score \u2265 45) if score \u2265 65 (or \u2265 60 plus a quality top-trader/copy signal still held). PASS required when liquidity is bent; size 2% then. Hard safety and the $15k floor never bend.",
-      "v6 Helpers: Risk Manager up-only sizer (base 3% / 2% liq-bent floor, scales up to 6% on strong checks), News Checker advisory (+confirmed-rug RSS veto), Scout watchlist + auto-approve if v5/v5.1 qualified (entry_source=scout_auto)",
+      "v6 Helpers: Risk Manager runs for logging only (its conviction size is saved as would_size; v7.0 sizing is flat), News Checker advisory (+confirmed-rug RSS veto), Scout watchlist + auto-approve if v5/v5.1 qualified (entry_source=scout_auto)",
       "Shadow helpers (log only, never change trades): Entry Timer (enter now / wait / skip) and Exit Manager (dynamic stops, partial TPs, trailing, time and momentum cuts vs the live exits, v6.4 SL \u22128%)",
       "v6.5 copy security check: copyable top-trader or 2+ watched wallet buys pass a hard veto (mint/freeze revoked, RugCheck/GoPlus clean, LP locked, rt<=8%, liq >= $18,000, chg1h >= -25%, top10 <= 35%, top1 <= 12%) before entry (never raises size); blocked copies logged to journal",
+      "Pattern Safety Check psc-1.1 in SHADOW: logs a verdict for every entry decision, never blocks; the old pattern model is info only",
       "v6.1 volatility gate: skip a qualified coin if its last-hour 5m-bar volatility is \u2265 3% (fail-open if it can't be measured)"
     ],
     "lessons": [
+      "30 Nov: v7.0 (user brief v2) for NEW entries: flat 3% size (2% liq-bent; Risk Manager size only logged as would_size), daily loss stop \u22125%, max 6 open, no re-entry within 24h after a win on the same coin (2h after any exit), every crossed take-profit executes in one cycle. Reliability: no end date, 15s exit cycles with catch-up after box sleep, health file + gap log. psc-1.1 pattern safety check runs in shadow.",
       "25 Nov ~08:14: v6.4 tightens the hard stop for NEW trades to -8% (was -15%). Open positions keep their baked stops. TP0 +20% sells a third, 15% trail after +20%, TP1, fade and 48h time stop are unchanged. User chose -8% after the sl_sweep: 75% of paper trades that touched -10% hit the -15% SL; backfill SL -8% +0.73%/trade vs -1.98% (4/4 blocks).",
       "24 Nov ~15:35: v6 integrates the three helpers into the paper scanner (Risk Manager up-only conviction sizer: 3% base / 2% liq-bent floor, scales up to 6% cap on strong checks, old vol-shrink logged as would_shrink; News Checker advisory + confirmed rug/scam RSS veto; Scout watchlist + auto-approve qualified picks tagged entry_source=scout_auto, unqualified stay pending_authorization). Also fixed toptraders --refresh-light stall/wipe bug so Lynk & all 65 wallets rotate cleanly.",
       "23 Nov ~22:00: v5.2 changes exits only (entries unchanged). Self-learning on 174 v5-like entries / 241 coins: SL -15, TP0 +20 sells a third, 15% trailing stop after +20, fade cut after 4h below 0. Out-of-sample: -8.5%/trade vs -14.6% with the old exits, drawdown 14.6% vs 24.6%. Older trades keep their v5.1 exits.",
