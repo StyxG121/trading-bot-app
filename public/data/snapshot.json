@@ -1,6 +1,6 @@
 {
-  "as_of_vienna": "1 Dec 2026, 01:13",
-  "as_of_iso": "2026-12-01T01:13:47+01:00",
+  "as_of_vienna": "1 Dec 2026, 01:56",
+  "as_of_iso": "2026-12-01T01:56:43+01:00",
   "zone": "Europe/Vienna (CET, UTC+1)",
   "paper": {
     "start_bankroll_sol": 10.0,
@@ -44,9 +44,9 @@
         "verdict": "PASS",
         "entry_reason": "PASS passed all entry filters; age 1318.09h liq270607; rules_version=v7.0; volat1h 1.11%",
         "entry_buy_impact_pct": 1.0,
-        "last_price_usd": 0.006193969003967904,
-        "last_gross_pct": 8.5519,
-        "last_checked_at": "2026-12-01T00:13:46.933400+00:00",
+        "last_price_usd": 0.0062299550437350335,
+        "last_gross_pct": 9.1825,
+        "last_checked_at": "2026-12-01T00:56:42.649874+00:00",
         "rules_version": "v7.0",
         "override_reason": "",
         "entry_source": "scan",
@@ -162,7 +162,7 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-11-30T16:35:11.551045+00:00",
-          "bucket": 91,
+          "bucket": 100,
           "state": {
             "rem": 1.0,
             "realized": 0.0,
@@ -174,13 +174,6 @@
             "reason": null,
             "legs": [],
             "closes": [
-              7.40377122189928,
-              9.182476984460418,
-              5.981616882850882,
-              8.108484119977755,
-              5.986006684400524,
-              4.281569769128946,
-              6.336367993404002,
               5.801694780428446,
               4.725685041976169,
               5.39768493306565,
@@ -237,9 +230,16 @@
               9.503809084385395,
               7.804177155279235,
               9.898893240624806,
-              8.551857763194937
+              8.551857763194937,
+              8.541253575461582,
+              10.275479516424957,
+              8.6399583128705,
+              8.575477924968311,
+              8.635743666977834,
+              8.636418597808593,
+              9.182527930862827
             ],
-            "last": 8.551857763194937
+            "last": 9.182527930862827
           },
           "signal": "hold (virtual stop +3.6%, rem 1.00)",
           "params_status": "candidate_not_validated"
@@ -277,9 +277,9 @@
         "verdict": "WARN",
         "entry_reason": "WARN passed all entry filters; age 866.3h liq273259; rules_version=v7.0; volat1h 0.69%",
         "entry_buy_impact_pct": 1.0,
-        "last_price_usd": 0.004713904205458327,
-        "last_gross_pct": 0.4026,
-        "last_checked_at": "2026-12-01T00:13:46.933400+00:00",
+        "last_price_usd": 0.004709113944610096,
+        "last_gross_pct": 0.3006,
+        "last_checked_at": "2026-12-01T00:56:42.649874+00:00",
         "rules_version": "v7.0",
         "override_reason": "",
         "entry_source": "scan",
@@ -395,7 +395,7 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-11-30T19:01:05.260889+00:00",
-          "bucket": 62,
+          "bucket": 71,
           "state": {
             "rem": 1.0,
             "realized": 0.0,
@@ -458,9 +458,15 @@
               4.3395203485408596,
               4.641065165864,
               4.418645847208547,
-              0.4026454836704385
+              0.4026454836704385,
+              1.3964914251813454,
+              1.9196747456878827,
+              0.5501689412221511,
+              1.2135973326435456,
+              0.47569799293265547,
+              0.30061649861758966
             ],
-            "last": 0.4026454836704385
+            "last": 0.30061649861758966
           },
           "signal": "hold (virtual stop -7.0%, rem 1.00)",
           "params_status": "candidate_not_validated"
@@ -494,13 +500,13 @@
           "evidence": "learning/experiments/sl_sweep/sl_sweep_wf.json (25 Nov 2026 v6.6): 11 live SL exits since v6.4 averaged -11.15% gross (-13.6% net) due to DexScreener 10-30s price lag, subprocess re-pricing delay, 10-30m container pauses, and 2-4.4% RT slippage/impact. v6.6 adds Jupiter-first fast-poll (tokens/v2 batch at 4s + real-time swap/v1/quote mid at 1s within 3pp of stop), immediate --price-overrides exit execution, and parallel exit quoting, plus SL -7.0% for NEW trades. Walk-forward sl_7 beats sl_8 on ALL 6 datasets + exec_sim_split: live_coh_v3 OOS -4.437% vs -4.790% (p=0.041, DD 12.57 vs 13.43), live_dense_v3 -6.542% vs -6.969% (4/4 blks, p=0.000), bf_coh_v3_1m +0.955% vs +0.732% (DD 9.51 vs 10.38), bf_dense_v3_1m +4.642% vs +4.381% (p=0.049), comb_coh_v3_5m -1.930% vs -2.251%, exec_sim hold_trad -6.245% vs -6.406%; sl_6 failed walk-forward on live_coh_v3 (-5.122% vs -4.790%) and hold_trad (-6.862% vs -6.406%). With 1s Jupiter fast-poll (sl_slip~0.5-1.0%), -7.0% trigger targets ~-7.5% to -8.0% realized gross fills.",
           "v7_note": "v7.0: positions with tp_all_crossed=true execute all crossed TP levels in one cycle; SL/trail/TP levels unchanged."
         },
-        "peak_gross_pct": 8.0053,
+        "peak_gross_pct": 17.524,
         "verdict": "WARN",
         "entry_reason": "WARN passed all entry filters; age 170.34h liq69433; rules_version=v7.0; volat1h 1.19%",
         "entry_buy_impact_pct": 1.0,
-        "last_price_usd": 0.000560331473296445,
-        "last_gross_pct": 8.0053,
-        "last_checked_at": "2026-12-01T00:13:46.933400+00:00",
+        "last_price_usd": 0.000609714290202295,
+        "last_gross_pct": 17.524,
+        "last_checked_at": "2026-12-01T00:56:42.649874+00:00",
         "rules_version": "v7.0",
         "override_reason": "",
         "entry_source": "scan",
@@ -603,12 +609,12 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-11-30T23:31:07.569650+00:00",
-          "bucket": 8,
+          "bucket": 17,
           "state": {
             "rem": 1.0,
             "realized": 0.0,
-            "stop": -7.0,
-            "peak": 8.005295546731862,
+            "stop": 2.3787603616080233,
+            "peak": 17.523957247936583,
             "tp0": false,
             "tp1": false,
             "closed": false,
@@ -620,11 +626,18 @@
               1.7750255975072182,
               0.21265361140967443,
               3.9458175839441,
-              8.005295546731862
+              8.005295546731862,
+              9.003492933206282,
+              10.974886134489248,
+              8.965714436015126,
+              9.399574117003716,
+              10.519840974368977,
+              11.406456158238566,
+              17.523957247936583
             ],
-            "last": 8.005295546731862
+            "last": 17.523957247936583
           },
-          "signal": "hold (virtual stop -7.0%, rem 1.00)",
+          "signal": "hold (virtual stop +2.4%, rem 1.00)",
           "params_status": "candidate_not_validated"
         }
       }
@@ -2307,8 +2320,8 @@
       },
       {
         "label": "now",
-        "value": 8.435489,
-        "t": "2026-12-01T01:13:47+01:00",
+        "value": 8.460788,
+        "t": "2026-12-01T01:56:43+01:00",
         "kind": "now"
       }
     ],
@@ -6953,7 +6966,7 @@
       "basis": "per trade (partials + final exit = 1 trade)",
       "realized_legs_net_sol": -0.199455669,
       "legs": 37,
-      "entries": 24,
+      "entries": 22,
       "window": "last 24h (closed trades by final exit time)"
     },
     "stats_by_version": {
@@ -7169,29 +7182,29 @@
       }
     },
     "health": {
-      "last_exit_tick": "2026-12-01T00:09:01+00:00",
-      "last_exit_tick_age_s": 287,
+      "last_exit_tick": "2026-12-01T00:43:38+00:00",
+      "last_exit_tick_age_s": 785,
       "last_exit_tick_stale": true,
-      "last_exit_cycle": "2026-12-01T00:13:47+00:00",
+      "last_exit_cycle": "2026-12-01T00:56:42+00:00",
       "last_exit_cycle_age_s": 1,
-      "last_scan_start": "2026-12-01T00:01:04+00:00",
-      "last_scan_start_age_s": 764,
-      "last_scan_end": "2026-12-01T00:01:33+00:00",
-      "last_scan_end_age_s": 735,
+      "last_scan_start": "2026-12-01T00:32:11+00:00",
+      "last_scan_start_age_s": 1472,
+      "last_scan_end": "2026-12-01T00:32:43+00:00",
+      "last_scan_end_age_s": 1440,
       "last_scan_end_stale": false,
-      "last_export": "2026-11-30T23:41:33+00:00",
-      "last_export_age_s": 1935,
+      "last_export": "2026-12-01T00:13:49+00:00",
+      "last_export_age_s": 2574,
       "last_export_stale": false,
-      "last_dashboard": "2026-12-01T00:13:47+00:00",
-      "last_dashboard_age_s": 1,
+      "last_dashboard": "2026-12-01T00:56:43+00:00",
+      "last_dashboard_age_s": 0,
       "last_scan_status": {
         "rc": 0,
-        "elapsed_s": 29
+        "elapsed_s": 32
       },
       "exit_loop_pid": 1833483,
       "collector_pid": 1750126,
-      "gap_count_total": 136,
-      "gap_seconds_total": 45073.4,
+      "gap_count_total": 146,
+      "gap_seconds_total": 47774.2,
       "reconcile": {
         "bankroll_sol": 8.392743332,
         "expected_sol": 8.392144331,
@@ -7202,55 +7215,55 @@
         "ok": true,
         "net_pnl_matches": true,
         "legs": 238,
-        "checked_at": "2026-12-01T00:13:47.179131+00:00"
+        "checked_at": "2026-12-01T00:56:42.891412+00:00"
       },
       "gaps_recent": [
         {
-          "ts": "2026-11-30T23:30:23+00:00",
+          "ts": "2026-12-01T00:26:37+00:00",
+          "component": "collector_wait",
+          "gap_s": 196.0,
+          "note": "box sleep during collector wait"
+        },
+        {
+          "ts": "2026-12-01T00:32:08+00:00",
           "component": "exit_loop",
-          "gap_s": 299.0,
+          "gap_s": 323.9,
           "note": "box sleep / freeze detected in fast poll wait"
         },
         {
-          "ts": "2026-11-30T23:30:27+00:00",
+          "ts": "2026-12-01T00:32:11+00:00",
           "component": "collector_wait",
-          "gap_s": 299.0,
+          "gap_s": 324.0,
           "note": "box sleep during collector wait"
         },
         {
-          "ts": "2026-11-30T23:41:32+00:00",
+          "ts": "2026-12-01T00:37:34+00:00",
           "component": "collector_wait",
-          "gap_s": 514.0,
+          "gap_s": 181.0,
           "note": "box sleep during collector wait"
         },
         {
-          "ts": "2026-11-30T23:44:37+00:00",
-          "component": "collector_wait",
-          "gap_s": 45.0,
-          "note": "box sleep during collector wait"
-        },
-        {
-          "ts": "2026-11-30T23:56:43+00:00",
+          "ts": "2026-12-01T00:39:27+00:00",
           "component": "exit_loop",
-          "gap_s": 717.1,
+          "gap_s": 105.9,
           "note": "box sleep / freeze detected in fast poll wait"
         },
         {
-          "ts": "2026-11-30T23:56:44+00:00",
+          "ts": "2026-12-01T00:39:30+00:00",
           "component": "collector_wait",
-          "gap_s": 717.0,
+          "gap_s": 106.0,
           "note": "box sleep during collector wait"
         },
         {
-          "ts": "2026-12-01T00:09:01+00:00",
+          "ts": "2026-12-01T00:43:38+00:00",
           "component": "collector_wait",
-          "gap_s": 248.0,
+          "gap_s": 118.0,
           "note": "box sleep during collector wait"
         },
         {
-          "ts": "2026-12-01T00:13:46+00:00",
+          "ts": "2026-12-01T00:56:42+00:00",
           "component": "exit_loop",
-          "gap_s": 276.8,
+          "gap_s": 776.0,
           "note": "box sleep / freeze detected in fast poll wait"
         }
       ],
@@ -9767,6 +9780,51 @@
     ],
     "activity": [
       {
+        "time_vienna": "1 Dec 2026, 01:56",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +9.2%, mihao +0.3%, JIMMY +17.5% | closest CBUCKS 64.2 (VOL1H), WBTC 58.3 (safety,age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 23:31 UTC on JIMMY (86m old)",
+        "scanned": "monitor",
+        "verdicts": "\u2014",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "monitor"
+      },
+      {
+        "time_vienna": "1 Dec 2026, 01:43",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +10.5%, mihao +0.5%, JIMMY +11.4% | closest CBUCKS 64.2 (VOL1H), WBTC 58.3 (safety,age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 23:31 UTC on JIMMY (73m old)",
+        "scanned": "monitor",
+        "verdicts": "\u2014",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "monitor"
+      },
+      {
+        "time_vienna": "1 Dec 2026, 01:32",
+        "raw": "scanned 35 | PASS 1 WARN 8 FAIL 26 | entries 0 | exits 0 | open CBUCKS +8.6%, mihao +0.6%, JIMMY +9.4% | geeg 68.1 qualified but blocked: volat gate: 5m-bar vol 13.65% >= 3% | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 23:31 UTC on JIMMY (61m old)",
+        "scanned": "35",
+        "verdicts": "1 / 8 / 26",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "scan"
+      },
+      {
+        "time_vienna": "1 Dec 2026, 01:32",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +8.6%, mihao +0.6%, JIMMY +9.4% | closest USELESS 80.2 (age), STONK 65.2 (age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 23:31 UTC on JIMMY (61m old)",
+        "scanned": "monitor",
+        "verdicts": "\u2014",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "monitor"
+      },
+      {
+        "time_vienna": "1 Dec 2026, 01:21",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +10.3%, mihao +1.4%, JIMMY +9.0% | closest USELESS 80.2 (age), STONK 65.2 (age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 23:31 UTC on JIMMY (50m old)",
+        "scanned": "monitor",
+        "verdicts": "\u2014",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "monitor"
+      },
+      {
         "time_vienna": "1 Dec 2026, 01:09",
         "raw": "monitor | entries 0 | exits 0 | open CBUCKS +9.9%, mihao +4.4%, JIMMY +3.9% | closest USELESS 80.2 (age), STONK 65.2 (age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 23:31 UTC on JIMMY (38m old)",
         "scanned": "monitor",
@@ -9810,51 +9868,6 @@
         "entries": "JIMMY 59.6",
         "miss": "\u2014",
         "kind": "scan"
-      },
-      {
-        "time_vienna": "1 Dec 2026, 00:24",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +9.3%, mihao +7.4% | closest neet 68.8 (age,BSR), ZEC 67.5 (safety,age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 23:03 UTC on JIMMY (21m old)",
-        "scanned": "monitor",
-        "verdicts": "\u2014",
-        "entries": "0",
-        "miss": "\u2014",
-        "kind": "monitor"
-      },
-      {
-        "time_vienna": "1 Dec 2026, 00:14",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +11.5%, mihao +6.1% | closest neet 68.8 (age,BSR), ZEC 67.5 (safety,age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 23:03 UTC on JIMMY (11m old)",
-        "scanned": "monitor",
-        "verdicts": "\u2014",
-        "entries": "0",
-        "miss": "\u2014",
-        "kind": "monitor"
-      },
-      {
-        "time_vienna": "1 Dec 2026, 00:03",
-        "raw": "scanned 35 | PASS 1 WARN 8 FAIL 26 | entries 0 | exits 0 | open CBUCKS +9.8%, mihao +6.0% | JIMMY 58.6 qualified but blocked: exited by SL 1.7h ago (<2h re-entry block) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 23:03 UTC on JIMMY (refreshed now)",
-        "scanned": "35",
-        "verdicts": "1 / 8 / 26",
-        "entries": "0",
-        "miss": "\u2014",
-        "kind": "scan"
-      },
-      {
-        "time_vienna": "1 Dec 2026, 00:02",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +9.7%, mihao +6.4% | closest ZEC 71.5 (safety,age), PUMP 64 (safety,age,organic) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 21:01 UTC on JIMMY (STALE 2.0h old)",
-        "scanned": "monitor",
-        "verdicts": "\u2014",
-        "entries": "0",
-        "miss": "\u2014",
-        "kind": "monitor"
-      },
-      {
-        "time_vienna": "30 Nov 2026, 23:47",
-        "raw": "monitor | entries 0 | exits 0 | open CBUCKS +12.9%, mihao +3.9% | closest ZEC 71.5 (safety,age), PUMP 64 (safety,age,organic) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 21:01 UTC on JIMMY (106m old)",
-        "scanned": "monitor",
-        "verdicts": "\u2014",
-        "entries": "0",
-        "miss": "\u2014",
-        "kind": "monitor"
       }
     ],
     "rules_version": "v7.0",
@@ -9873,7 +9886,7 @@
     "exit_manager_line": "Shadow \u00b7 143 closed: virtual exits -0.4% vs real -1.2% per trade (from shadow log)",
     "entry_timer_line": "Shadow \u00b7 139 decisions; closed trades it would enter -1.4%/trade (n=77) vs would wait/skip +0.3%/trade (n=59)",
     "pattern_checker_line": "Info only \u00b7 closed trades: pass -0.8% (n=139) vs fail -4.1% (n=11)",
-    "pattern_safety_line": "Shadow psc-1.1 \u00b7 73 entry decisions logged, 8 entered \u00b7 closed: ok -7.7% (n=4), veto -10.4% (n=1)",
+    "pattern_safety_line": "Shadow psc-1.1 \u00b7 75 entry decisions logged, 8 entered \u00b7 closed: ok -7.7% (n=4), veto -10.4% (n=1)",
     "key_rules": [
       "Liquidity \u2265 $20k and score \u2265 50",
       "Flat 3% per trade (2% when the liquidity gate is bent; never above base), max 6 positions, daily loss stop \u22125% (no new entries that Vienna day)",
