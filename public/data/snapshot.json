@@ -1,6 +1,6 @@
 {
-  "as_of_vienna": "2 Dec 2026, 20:16",
-  "as_of_iso": "2026-12-02T20:16:43+01:00",
+  "as_of_vienna": "2 Dec 2026, 20:27",
+  "as_of_iso": "2026-12-02T20:27:34+01:00",
   "zone": "Europe/Vienna (CET, UTC+1)",
   "paper": {
     "start_bankroll_sol": 10.0,
@@ -44,9 +44,9 @@
         "verdict": "PASS",
         "entry_reason": "PASS passed all entry filters; age 1365.53h liq247901; rules_version=v7.0; volat1h 0.92%",
         "entry_buy_impact_pct": 1.692851,
-        "last_price_usd": 0.004734598017970835,
-        "last_gross_pct": -0.7214,
-        "last_checked_at": "2026-12-02T19:16:33.370349+00:00",
+        "last_price_usd": 0.004648644897572991,
+        "last_gross_pct": -2.5237,
+        "last_checked_at": "2026-12-02T19:27:32.075891+00:00",
         "rules_version": "v7.0",
         "override_reason": "",
         "entry_source": "scan",
@@ -155,7 +155,7 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-12-02T16:01:07.677999+00:00",
-          "bucket": 38,
+          "bucket": 41,
           "state": {
             "rem": 1.0,
             "realized": 0.0,
@@ -203,9 +203,12 @@
               -1.0814644962572673,
               -2.4135844369003068,
               -2.4135844369003068,
-              -2.681245114169506
+              -2.681245114169506,
+              -0.721366786101163,
+              -2.5209650142257956,
+              -2.5236968426715967
             ],
-            "last": -0.721366786101163
+            "last": -2.5236968426715967
           },
           "signal": "hold (virtual stop -7.0%, rem 1.00)",
           "params_status": "candidate_not_validated"
@@ -2044,8 +2047,8 @@
       },
       {
         "label": "now",
-        "value": 8.111952,
-        "t": "2026-12-02T20:16:43+01:00",
+        "value": 8.107553,
+        "t": "2026-12-02T20:27:34+01:00",
         "kind": "now"
       }
     ],
@@ -6906,29 +6909,29 @@
       }
     },
     "health": {
-      "last_exit_tick": "2026-12-02T19:16:39+00:00",
-      "last_exit_tick_age_s": 4,
-      "last_exit_tick_stale": false,
-      "last_exit_cycle": "2026-12-02T19:16:34+00:00",
-      "last_exit_cycle_age_s": 9,
+      "last_exit_tick": "2026-12-02T19:21:53+00:00",
+      "last_exit_tick_age_s": 341,
+      "last_exit_tick_stale": true,
+      "last_exit_cycle": "2026-12-02T19:27:33+00:00",
+      "last_exit_cycle_age_s": 1,
       "last_scan_start": "2026-12-02T19:01:05+00:00",
-      "last_scan_start_age_s": 938,
+      "last_scan_start_age_s": 1589,
       "last_scan_end": "2026-12-02T19:08:56+00:00",
-      "last_scan_end_age_s": 467,
+      "last_scan_end_age_s": 1118,
       "last_scan_end_stale": false,
-      "last_export": "2026-12-02T18:26:11+00:00",
-      "last_export_age_s": 3032,
+      "last_export": "2026-12-02T19:16:49+00:00",
+      "last_export_age_s": 645,
       "last_export_stale": false,
-      "last_dashboard": "2026-12-02T19:13:40+00:00",
-      "last_dashboard_age_s": 183,
+      "last_dashboard": "2026-12-02T19:27:34+00:00",
+      "last_dashboard_age_s": 0,
       "last_scan_status": {
         "rc": 1,
         "elapsed_s": 471
       },
-      "exit_loop_pid": 62103,
+      "exit_loop_pid": 74318,
       "collector_pid": 4884,
-      "gap_count_total": 675,
-      "gap_seconds_total": 225450.2,
+      "gap_count_total": 677,
+      "gap_seconds_total": 225869.9,
       "reconcile": {
         "bankroll_sol": 8.113713107,
         "expected_sol": 8.113114105,
@@ -6939,21 +6942,9 @@
         "ok": true,
         "net_pnl_matches": true,
         "legs": 260,
-        "checked_at": "2026-12-02T19:16:34.660588+00:00"
+        "checked_at": "2026-12-02T19:27:33.832809+00:00"
       },
       "gaps_recent": [
-        {
-          "ts": "2026-12-02T18:34:07+00:00",
-          "component": "collector_wait",
-          "gap_s": 259.0,
-          "note": "box sleep during collector wait"
-        },
-        {
-          "ts": "2026-12-02T18:44:56+00:00",
-          "component": "exit_loop",
-          "gap_s": 235.1,
-          "note": "box sleep / freeze detected in fast poll wait"
-        },
         {
           "ts": "2026-12-02T18:50:50+00:00",
           "component": "collector_wait",
@@ -6988,6 +6979,18 @@
           "ts": "2026-12-02T19:08:17+00:00",
           "component": "exit_loop",
           "gap_s": 204.5,
+          "note": "box sleep / freeze detected in fast poll wait"
+        },
+        {
+          "ts": "2026-12-02T19:21:53+00:00",
+          "component": "collector_wait",
+          "gap_s": 87.0,
+          "note": "box sleep during collector wait"
+        },
+        {
+          "ts": "2026-12-02T19:27:31+00:00",
+          "component": "exit_loop",
+          "gap_s": 332.7,
           "note": "box sleep / freeze detected in fast poll wait"
         }
       ],
@@ -9786,6 +9789,15 @@
     ],
     "activity": [
       {
+        "time_vienna": "2 Dec 2026, 20:27",
+        "raw": "monitor | entries 0 | exits 0 | open CBUCKS -2.5% | closest USELESS 72.8 (age), STONK 58.6 (age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 18:01 UTC on Warren (86m old)",
+        "scanned": "monitor",
+        "verdicts": "\u2014",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "monitor"
+      },
+      {
         "time_vienna": "2 Dec 2026, 20:14",
         "raw": "monitor | entries 0 | exits 0 | open CBUCKS -2.3% | closest USELESS 72.8 (age), STONK 58.6 (age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 18:01 UTC on Warren (74m old)",
         "scanned": "monitor",
@@ -9865,15 +9877,6 @@
         "entries": "0",
         "miss": "\u2014",
         "kind": "monitor"
-      },
-      {
-        "time_vienna": "2 Dec 2026, 19:01",
-        "raw": "scanned 35 | PASS 0 WARN 10 FAIL 25 | entries 0 | exits 0 | open CBUCKS +1.8% | Warren 71.1 qualified but blocked: volat gate: 5m-bar vol 7.33% >= 3% | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 18:01 UTC on Warren (refreshed now)",
-        "scanned": "35",
-        "verdicts": "0 / 10 / 25",
-        "entries": "0",
-        "miss": "\u2014",
-        "kind": "scan"
       }
     ],
     "rules_version": "v7.0",
