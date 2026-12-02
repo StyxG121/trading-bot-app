@@ -1,6 +1,6 @@
 {
-  "as_of_vienna": "2 Dec 2026, 01:27",
-  "as_of_iso": "2026-12-02T01:27:07+01:00",
+  "as_of_vienna": "2 Dec 2026, 02:02",
+  "as_of_iso": "2026-12-02T02:02:40+01:00",
   "zone": "Europe/Vienna (CET, UTC+1)",
   "paper": {
     "start_bankroll_sol": 10.0,
@@ -44,9 +44,9 @@
         "verdict": "WARN",
         "entry_reason": "WARN passed all entry filters; age 1341.28h liq554957; rules_version=v7.0; volat1h 2.28%",
         "entry_buy_impact_pct": 1.0,
-        "last_price_usd": 0.012534974280042044,
-        "last_gross_pct": -3.5771,
-        "last_checked_at": "2026-12-02T00:27:07.531293+00:00",
+        "last_price_usd": 0.013415868954117515,
+        "last_gross_pct": 3.199,
+        "last_checked_at": "2026-12-02T01:02:40.085766+00:00",
         "rules_version": "v7.0",
         "override_reason": "",
         "entry_source": "scan",
@@ -162,7 +162,7 @@
           "trail_eff": 10.0,
           "late_init": false,
           "init_at": "2026-12-01T23:01:07.855863+00:00",
-          "bucket": 17,
+          "bucket": 24,
           "state": {
             "rem": 1.0,
             "realized": 0.0,
@@ -183,9 +183,13 @@
               0.432375582308997,
               1.4790243818673332,
               1.4649319042995046,
-              -3.7654227975707277
+              -3.7654227975707277,
+              -3.5068170972140322,
+              -1.738820377828909,
+              -0.8453512835121524,
+              3.19899195475013
             ],
-            "last": -3.5771209227535072
+            "last": 3.19899195475013
           },
           "signal": "hold (virtual stop -7.0%, rem 1.00)",
           "params_status": "candidate_not_validated"
@@ -1982,8 +1986,8 @@
       },
       {
         "label": "now",
-        "value": 8.12862,
-        "t": "2026-12-02T01:27:07+01:00",
+        "value": 8.145249,
+        "t": "2026-12-02T02:02:40+01:00",
         "kind": "now"
       }
     ],
@@ -6626,8 +6630,8 @@
       "worst_net_sol": -0.10729293539557858,
       "profit_factor": 0.173,
       "basis": "per trade (partials + final exit = 1 trade)",
-      "realized_legs_net_sol": -0.255344452,
-      "legs": 16,
+      "realized_legs_net_sol": -0.269508771,
+      "legs": 15,
       "entries": 11,
       "window": "last 24h (closed trades by final exit time)"
     },
@@ -6844,29 +6848,29 @@
       }
     },
     "health": {
-      "last_exit_tick": "2026-12-02T00:27:07+00:00",
-      "last_exit_tick_age_s": 1,
-      "last_exit_tick_stale": false,
-      "last_exit_cycle": "2026-12-02T00:27:07+00:00",
+      "last_exit_tick": "2026-12-02T00:50:39+00:00",
+      "last_exit_tick_age_s": 722,
+      "last_exit_tick_stale": true,
+      "last_exit_cycle": "2026-12-02T01:02:40+00:00",
       "last_exit_cycle_age_s": 1,
-      "last_scan_start": "2026-12-02T00:01:08+00:00",
-      "last_scan_start_age_s": 1560,
-      "last_scan_end": "2026-12-02T00:01:54+00:00",
-      "last_scan_end_age_s": 1514,
+      "last_scan_start": "2026-12-02T00:31:04+00:00",
+      "last_scan_start_age_s": 1897,
+      "last_scan_end": "2026-12-02T00:31:32+00:00",
+      "last_scan_end_age_s": 1869,
       "last_scan_end_stale": false,
-      "last_export": "2026-12-02T00:01:54+00:00",
-      "last_export_age_s": 1514,
+      "last_export": "2026-12-02T00:27:09+00:00",
+      "last_export_age_s": 2132,
       "last_export_stale": false,
-      "last_dashboard": "2026-12-02T00:27:07+00:00",
+      "last_dashboard": "2026-12-02T01:02:40+00:00",
       "last_dashboard_age_s": 1,
       "last_scan_status": {
         "rc": 0,
-        "elapsed_s": 46
+        "elapsed_s": 28
       },
       "exit_loop_pid": 2243059,
       "collector_pid": 1750126,
-      "gap_count_total": 443,
-      "gap_seconds_total": 150048.7,
+      "gap_count_total": 452,
+      "gap_seconds_total": 152381.2,
       "reconcile": {
         "bankroll_sol": 8.137398881,
         "expected_sol": 8.136799879,
@@ -6877,55 +6881,55 @@
         "ok": true,
         "net_pnl_matches": true,
         "legs": 254,
-        "checked_at": "2026-12-02T00:27:07.666971+00:00"
+        "checked_at": "2026-12-02T01:02:40.338242+00:00"
       },
       "gaps_recent": [
         {
-          "ts": "2026-12-02T00:00:47+00:00",
+          "ts": "2026-12-02T00:30:54+00:00",
+          "component": "collector_wait",
+          "gap_s": 47.0,
+          "note": "box sleep during collector wait"
+        },
+        {
+          "ts": "2026-12-02T00:30:55+00:00",
           "component": "exit_loop",
-          "gap_s": 83.9,
+          "gap_s": 47.3,
           "note": "box sleep / freeze detected in fast poll wait"
         },
         {
-          "ts": "2026-12-02T00:00:48+00:00",
+          "ts": "2026-12-02T00:34:53+00:00",
           "component": "collector_wait",
-          "gap_s": 84.0,
+          "gap_s": 91.0,
           "note": "box sleep during collector wait"
         },
         {
-          "ts": "2026-12-02T00:04:56+00:00",
-          "component": "collector_wait",
-          "gap_s": 92.0,
-          "note": "box sleep during collector wait"
-        },
-        {
-          "ts": "2026-12-02T00:13:39+00:00",
+          "ts": "2026-12-02T00:41:54+00:00",
           "component": "exit_loop",
-          "gap_s": 514.1,
+          "gap_s": 413.2,
           "note": "box sleep / freeze detected in fast poll wait"
         },
         {
-          "ts": "2026-12-02T00:13:40+00:00",
+          "ts": "2026-12-02T00:41:56+00:00",
           "component": "collector_wait",
-          "gap_s": 514.0,
+          "gap_s": 413.0,
           "note": "box sleep during collector wait"
         },
         {
-          "ts": "2026-12-02T00:19:03+00:00",
-          "component": "collector_wait",
-          "gap_s": 193.0,
-          "note": "box sleep during collector wait"
-        },
-        {
-          "ts": "2026-12-02T00:24:52+00:00",
-          "component": "collector_wait",
-          "gap_s": 339.0,
-          "note": "box sleep during collector wait"
-        },
-        {
-          "ts": "2026-12-02T00:24:52+00:00",
+          "ts": "2026-12-02T00:48:13+00:00",
           "component": "exit_loop",
-          "gap_s": 338.7,
+          "gap_s": 226.6,
+          "note": "box sleep / freeze detected in fast poll wait"
+        },
+        {
+          "ts": "2026-12-02T00:48:13+00:00",
+          "component": "collector_wait",
+          "gap_s": 227.0,
+          "note": "box sleep during collector wait"
+        },
+        {
+          "ts": "2026-12-02T01:02:39+00:00",
+          "component": "exit_loop",
+          "gap_s": 712.4,
           "note": "box sleep / freeze detected in fast poll wait"
         }
       ],
@@ -9634,6 +9638,42 @@
     ],
     "activity": [
       {
+        "time_vienna": "2 Dec 2026, 02:02",
+        "raw": "monitor | entries 0 | exits 0 | open CLAUDIA +3.2% | closest CATE 78.6 (age), OFFCUT 61.2 (organic) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 00:01 UTC on BUFFETTCOIN (62m old)",
+        "scanned": "monitor",
+        "verdicts": "\u2014",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "monitor"
+      },
+      {
+        "time_vienna": "2 Dec 2026, 01:48",
+        "raw": "monitor | entries 0 | exits 0 | open CLAUDIA -0.8% | closest CATE 78.6 (age), OFFCUT 61.2 (organic) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 00:01 UTC on BUFFETTCOIN (47m old)",
+        "scanned": "monitor",
+        "verdicts": "\u2014",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "monitor"
+      },
+      {
+        "time_vienna": "2 Dec 2026, 01:34",
+        "raw": "monitor | entries 0 | exits 0 | open CLAUDIA -2.1% | closest CATE 78.6 (age), OFFCUT 61.2 (organic) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 00:01 UTC on BUFFETTCOIN (34m old)",
+        "scanned": "monitor",
+        "verdicts": "\u2014",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "monitor"
+      },
+      {
+        "time_vienna": "2 Dec 2026, 01:31",
+        "raw": "scanned 35 | PASS 1 WARN 10 FAIL 24 | entries 0 | exits 0 | open CLAUDIA -3.0% | Kota copy blocked (v6.5 security): FAIL(RUGCHECK_DANGER: Low Liquidity ($553.63), LOW_LIQUIDITY ($2,361)), RUGCHECK_DANGER(Low Liquidity), LOW_LIQ($2,361<$18,000) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 00:01 UTC on BUFFETTCOIN (30m old)",
+        "scanned": "35",
+        "verdicts": "1 / 10 / 24",
+        "entries": "0",
+        "miss": "\u2014",
+        "kind": "scan"
+      },
+      {
         "time_vienna": "2 Dec 2026, 01:24",
         "raw": "monitor | entries 0 | exits 0 | open CLAUDIA +1.5% | closest CATE 74.5 (age), OFFCUT 60.9 (organic) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 00:01 UTC on BUFFETTCOIN (24m old)",
         "scanned": "monitor",
@@ -9686,42 +9726,6 @@
         "entries": "0",
         "miss": "\u2014",
         "kind": "scan"
-      },
-      {
-        "time_vienna": "2 Dec 2026, 00:38",
-        "raw": "monitor | entries 0 | exits 0 | open CLAUDIA -0.5% | closest CATE 77.5 (age), DCTY 63.3 (BSR) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 23:01 UTC on CLAUDIA (37m old)",
-        "scanned": "monitor",
-        "verdicts": "\u2014",
-        "entries": "0",
-        "miss": "\u2014",
-        "kind": "monitor"
-      },
-      {
-        "time_vienna": "2 Dec 2026, 00:18",
-        "raw": "monitor | entries 0 | exits 0 | open CLAUDIA +0.8% | closest CATE 77.5 (age), DCTY 63.3 (BSR) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 23:01 UTC on CLAUDIA (17m old)",
-        "scanned": "monitor",
-        "verdicts": "\u2014",
-        "entries": "0",
-        "miss": "\u2014",
-        "kind": "monitor"
-      },
-      {
-        "time_vienna": "2 Dec 2026, 00:01",
-        "raw": "scanned 35 | PASS 1 WARN 9 FAIL 25 | entries 1 (CLAUDIA 75.1) | exits 0 | open CLAUDIA +0.0% | CBUCKS 65.3 qualified but blocked: last trade on this coin was a WIN 7.0h ago (<24h re-entry-after-win block, v7.0) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 23:01 UTC on CLAUDIA (refreshed now)",
-        "scanned": "35",
-        "verdicts": "1 / 9 / 25",
-        "entries": "CLAUDIA 75.1",
-        "miss": "\u2014",
-        "kind": "scan"
-      },
-      {
-        "time_vienna": "2 Dec 2026, 00:00",
-        "raw": "monitor | entries 0 | exits 1 (mihao FADE -0.13%) | no open positions | closest CATE 79 (age), USELESS 68.8 (age) | copy bonus no | copy entries 0 | AI monitor paused; exit loop alive | costs sampled 22:36 UTC on CBUCKS (24m old)",
-        "scanned": "monitor",
-        "verdicts": "\u2014",
-        "entries": "0; out 1 (mihao FADE -0.13%)",
-        "miss": "\u2014",
-        "kind": "monitor"
       }
     ],
     "rules_version": "v7.0",
@@ -9740,7 +9744,7 @@
     "exit_manager_line": "Shadow \u00b7 156 closed: virtual exits -0.9% vs real -1.8% per trade (from shadow log)",
     "entry_timer_line": "Shadow \u00b7 150 decisions; closed trades it would enter -2.2%/trade (n=87) vs would wait/skip -0.0%/trade (n=62)",
     "pattern_checker_line": "Info only \u00b7 closed trades: pass -1.4% (n=152) vs fail -4.1% (n=11)",
-    "pattern_safety_line": "Shadow psc-1.1 \u00b7 183 entry decisions logged, 19 entered \u00b7 closed: caution -15.0% (n=2), ok -8.6% (n=8), veto -5.6% (n=8)",
+    "pattern_safety_line": "Shadow psc-1.1 \u00b7 184 entry decisions logged, 19 entered \u00b7 closed: caution -15.0% (n=2), ok -8.6% (n=8), veto -5.6% (n=8)",
     "key_rules": [
       "Liquidity \u2265 $20k and score \u2265 50",
       "Flat 3% per trade (2% when the liquidity gate is bent; never above base), max 6 positions, daily loss stop \u22125% (no new entries that Vienna day)",
