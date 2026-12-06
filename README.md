@@ -1,6 +1,8 @@
 # Trading Bot
 
-Mobile dashboard for an AI memecoin trading bot. It is a static PWA: install it from Safari or Chrome and it opens full screen, without the browser toolbar.
+Mobile dashboard for an AI memecoin trading bot. It is a static PWA: install it from Safari, Chrome, or Edge and it opens in its own window, without the browser toolbar.
+
+The same dashboard is a Windows app. The installer is the GitHub Release tagged `desktop-v1.0.0`. It is read-only and loads the same snapshot as this site.
 
 Paper mode shows the latest snapshot. Real mode keeps the same layout and stays on **Not live yet** until that side of the file has trades or equity.
 
@@ -83,10 +85,27 @@ Equity labels with a clock (`22 Nov 21:09`, `22 Nov 2026, 21:09`) are placed in 
 
 ## Install
 
-The manifest is `public/manifest.webmanifest` (`display: standalone`). `public/sw.js` is the service worker.
+The manifest is `public/manifest.webmanifest` (`display: standalone`, icons at 192 and 512, plus a maskable icon). `public/sw.js` is the service worker and handles fetch, which is what Edge and Chrome require before they offer Install app.
 
 - iPhone: Share → Add to Home Screen. The status bar uses the black theme.
 - Android: Chrome menu → Install app, or Add to Home screen. The same steps are in Settings.
+- Windows: open the site in Edge or Chrome and choose Install app (address-bar icon, or the menu → Apps → Install Trading Bot). The installed app is a Start menu entry and its own window. No separate download.
+
+## Windows desktop app
+
+The desktop build is a [Tauri](https://v2.tauri.app/) window around this dashboard. Tauri is used instead of Electron because Windows 11 already has the WebView2 runtime, so the installer is a few megabytes and does not ship a second browser. The window is read-only: navigation stays inside the app, popups are blocked, and the page has no filesystem or shell access. There are no trading, signing, wallet, or transfer controls.
+
+`npm run build:desktop` sets `VITE_DESKTOP=true`. That build loads `https://styxg121.github.io/trading-bot-app/data/snapshot.json`, the same file GitHub Pages serves to the phone. It still refreshes on load, every 60 seconds, and when the window regains focus. If that snapshot’s clock is more than 90 minutes old, or a refresh fails after a good load, a banner shows **Stale data**.
+
+GitHub Actions workflow `Windows desktop` runs on a `windows-latest` runner when desktop or dashboard source changes (snapshot-only pushes do not). It uploads `Trading Bot_1.0.0_x64-setup.exe` as the artifact `trading-bot-windows` and as a Release asset on the tag `desktop-v1.0.0`.
+
+Install on Windows 11:
+
+1. Download [Trading Bot_1.0.0_x64-setup.exe](https://github.com/StyxG121/trading-bot-app/releases/download/desktop-v1.0.0/Trading%20Bot_1.0.0_x64-setup.exe).
+2. Open it. SmartScreen says “Windows protected your PC” because the installer is unsigned. Click **More info**, then **Run anyway**.
+3. Finish the installer. It installs for the current user and does not ask for an administrator password. Open **Trading Bot** from the Start menu. The last installer page can also add a desktop shortcut. Right-click the Start menu entry and choose **Pin to taskbar** if you want it on the taskbar.
+
+The first launch can show the same SmartScreen prompt. Use **More info** → **Run anyway** again. Numbers update on their own after that. Install a newer build only when the dashboard UI changes.
 
 ## Live app (GitHub Pages)
 
@@ -96,6 +115,7 @@ On a phone, open that link, then:
 
 - iPhone: Share → Add to Home Screen
 - Android: Chrome menu → Install app, or Add to Home Screen
+- Windows: Edge or Chrome → Install app
 
 The production build uses the `/trading-bot-app/` base path. Local `npm run dev` still uses `/`. GitHub Actions sets `GITHUB_PAGES=true` on `npm run build` and deploys `dist/` with `actions/deploy-pages`.
 

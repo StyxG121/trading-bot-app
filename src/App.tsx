@@ -6,8 +6,9 @@ import { Button } from './components/ui/button.tsx'
 import { useRoute } from './hooks/useRoute.ts'
 import { useSnapshot } from './hooks/useSnapshot.ts'
 import { useSolPrice } from './hooks/useSolPrice.ts'
+import { staleDataMessage, staleRefreshMessage } from './lib/freshness.ts'
 import { formatViennaClock } from './lib/format.ts'
-import { readShowUsd } from './lib/storage.ts'
+import { desktopApp, readShowUsd } from './lib/storage.ts'
 import { ActivityScreen } from './screens/ActivityScreen.tsx'
 import { AgentsScreen } from './screens/AgentsScreen.tsx'
 import { HomeScreen } from './screens/HomeScreen.tsx'
@@ -26,9 +27,11 @@ function Shell() {
   const { tab, mode, navigate } = useRoute()
   const snap = useSnapshot()
   const solUsd = useSolPrice()
+  const now = useNow()
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [showUsd, setShowUsd] = useState(readShowUsd)
   const book = mode === 'real' ? snap.view?.real : snap.view?.paper
+  const staleMessage = snap.view ? staleDataMessage(snap.view.asOfMs, now) : null
 
   useEffect(() => {
     const sync = () => setShowUsd(readShowUsd())
@@ -63,6 +66,7 @@ function Shell() {
         </div>
         <div className="mt-1 flex items-center gap-2 text-[11px] text-[#8e9890]">
           <p>
+            {desktopApp ? <span className="font-semibold text-[#e7c27a]">Read only · </span> : null}
             Updated {snap.view?.asOfLabel ?? (snap.fetchedAt ? formatViennaClock(snap.fetchedAt) : snap.loading ? '…' : '—')} Vienna
             {snap.fetchedAt ? <span> · synced {formatViennaClock(snap.fetchedAt)}</span> : null}
           </p>
@@ -77,10 +81,19 @@ function Shell() {
           {snap.view.modeNote}
         </p>
       ) : null}
-      {snap.error ? (
+      {snap.error && snap.view ? (
+        <p role="status" className="mx-4 mt-2 rounded-xl bg-[#2a2414] px-3 py-2 text-xs font-semibold text-[#e7c27a]">
+          {staleRefreshMessage(snap.error)}
+        </p>
+      ) : null}
+      {snap.error && !snap.view ? (
         <p role="alert" className="mx-4 mt-2 rounded-xl bg-[#2a1416] px-3 py-2 text-xs text-[#ffb4ba]">
           {snap.error}
-          {snap.view ? ' Showing the last good snapshot.' : ''}
+        </p>
+      ) : null}
+      {!snap.error && staleMessage ? (
+        <p role="status" className="mx-4 mt-2 rounded-xl bg-[#2a2414] px-3 py-2 text-xs font-semibold text-[#e7c27a]">
+          {staleMessage}
         </p>
       ) : null}
 
@@ -110,6 +123,20 @@ function Shell() {
       <SettingsSheet open={settingsOpen} onOpenChange={setSettingsOpen} url={snap.url} />
     </div>
   )
+}
+
+function useNow(): number {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const tick = () => setNow(Date.now())
+    const timer = window.setInterval(tick, 30_000)
+    window.addEventListener('focus', tick)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('focus', tick)
+    }
+  }, [])
+  return now
 }
 
 function Mark() {

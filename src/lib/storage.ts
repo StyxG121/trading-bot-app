@@ -2,7 +2,13 @@ const DATA_URL = 'trading-bot:data-url'
 const SHOW_USD = 'trading-bot:show-usd'
 const MODE = 'trading-bot:mode'
 
+/** Same file the phone app loads after GitHub Pages deploys. */
+export const PAGES_SNAPSHOT_URL = 'https://styxg121.github.io/trading-bot-app/data/snapshot.json'
+
+export const desktopApp = import.meta.env.VITE_DESKTOP === 'true'
+
 export function defaultDataUrl(): string {
+  if (desktopApp) return PAGES_SNAPSHOT_URL
   const base = import.meta.env.BASE_URL || '/'
   return `${base.endsWith('/') ? base : `${base}/`}data/snapshot.json`
 }

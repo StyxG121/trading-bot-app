@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { readShowUsd, saveDataUrl, writeShowUsd } from '../lib/storage.ts'
+import { desktopApp, readShowUsd, saveDataUrl, writeShowUsd } from '../lib/storage.ts'
 import { Button } from './ui/button.tsx'
 import { Input } from './ui/input.tsx'
 import { Sheet, SheetContent } from './ui/sheet.tsx'
@@ -66,7 +66,7 @@ export function SettingsSheet({
               onOpenChange(false)
             }}
           >
-            Use bundled file
+            {desktopApp ? 'Use live snapshot' : 'Use bundled file'}
           </Button>
         </div>
 
@@ -91,26 +91,40 @@ export function SettingsSheet({
           </button>
         </div>
 
-        <div className="mt-5">
-          <h3 className="text-sm font-semibold">Add to Home Screen</h3>
-          <p className="mt-1 text-xs leading-relaxed text-[#c5cdc6]">
-            iPhone: tap Share, then Add to Home Screen. The app opens full screen, without Safari’s toolbar.
-          </p>
-          <p className="mt-2 text-xs leading-relaxed text-[#c5cdc6]">
-            Android: use the browser menu and choose Install app or Add to Home screen. It opens in standalone mode.
-          </p>
-          {install ? (
-            <Button
-              className="mt-3"
-              onClick={() => {
-                void install.prompt()
-                setInstall(null)
-              }}
-            >
-              Install
-            </Button>
-          ) : null}
-        </div>
+        {desktopApp ? (
+          <div className="mt-5">
+            <h3 className="text-sm font-semibold">Read only</h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#c5cdc6]">
+              This window only displays the paper dashboard. It cannot trade, sign, connect a wallet, or move funds. It
+              reloads the same GitHub Pages snapshot as the phone app every 60 seconds.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-5">
+            <h3 className="text-sm font-semibold">Add to Home Screen</h3>
+            <p className="mt-1 text-xs leading-relaxed text-[#c5cdc6]">
+              iPhone: tap Share, then Add to Home Screen. The app opens full screen, without Safari’s toolbar.
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-[#c5cdc6]">
+              Android: use the browser menu and choose Install app or Add to Home screen. It opens in standalone mode.
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-[#c5cdc6]">
+              Windows: in Edge or Chrome, open this site and choose Install app (the icon in the address bar, or the
+              browser menu → Apps → Install Trading Bot). It gets a Start menu entry and its own window.
+            </p>
+            {install ? (
+              <Button
+                className="mt-3"
+                onClick={() => {
+                  void install.prompt()
+                  setInstall(null)
+                }}
+              >
+                Install
+              </Button>
+            ) : null}
+          </div>
+        )}
       </SheetContent>
     </Sheet>
   )
