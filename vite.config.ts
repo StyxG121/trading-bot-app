@@ -29,7 +29,8 @@ export default defineConfig({
         },
         build: {
           target: process.env.TAURI_ENV_PLATFORM === 'windows' ? 'chrome105' : 'safari13',
-          minify: process.env.TAURI_ENV_DEBUG ? false : ('esbuild' as const),
+          // Boolean, not "esbuild": Vite 8 minifies with its own compiler and does not ship esbuild.
+          minify: !process.env.TAURI_ENV_DEBUG,
           sourcemap: !!process.env.TAURI_ENV_DEBUG,
         },
       }
