@@ -1,6 +1,6 @@
 import { RefreshCw, Settings } from 'lucide-react'
 import { Component, useEffect, useState, type ReactNode } from 'react'
-import { BottomNav } from './components/BottomNav.tsx'
+import { BottomNav, DesktopNav } from './components/BottomNav.tsx'
 import { SettingsSheet } from './components/SettingsSheet.tsx'
 import { Button } from './components/ui/button.tsx'
 import { useRoute } from './hooks/useRoute.ts'
@@ -40,11 +40,12 @@ function Shell() {
   }, [])
 
   return (
-    <div className="mx-auto min-h-dvh max-w-[480px] bg-[#050605] pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
-      <header className="sticky top-0 z-20 bg-[#050605]/95 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2 backdrop-blur">
+    <div className="mx-auto min-h-dvh w-full max-w-[480px] bg-[#050605] pb-[calc(4.5rem+env(safe-area-inset-bottom))] xl:max-w-none xl:pb-8">
+      <header className="sticky top-0 z-20 bg-[#050605]/95 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2 backdrop-blur xl:px-6">
         <div className="flex items-center gap-2">
           <Mark />
           <p className="text-[15px] font-semibold tracking-tight">Trading Bot</p>
+          <DesktopNav tab={tab} onChange={(next) => navigate({ tab: next })} />
           <div className="ml-auto flex items-center gap-1">
             <div className="flex rounded-full bg-white/6 p-0.5 text-xs font-semibold">
               {(['paper', 'real'] as const).map((item) => (
@@ -77,22 +78,22 @@ function Shell() {
       </header>
 
       {snap.view?.modeNote ? (
-        <p className="mx-4 mt-1 rounded-full bg-[#221c10] px-3 py-1 text-center text-[11px] font-semibold tracking-wide text-[#e7c27a]">
+        <p className="mx-4 mt-1 rounded-full bg-[#221c10] px-3 py-1 text-center text-[11px] font-semibold tracking-wide text-[#e7c27a] xl:mx-6">
           {snap.view.modeNote}
         </p>
       ) : null}
       {snap.error && snap.view ? (
-        <p role="status" className="mx-4 mt-2 rounded-xl bg-[#2a2414] px-3 py-2 text-xs font-semibold text-[#e7c27a]">
+        <p role="status" className="mx-4 mt-2 rounded-xl bg-[#2a2414] px-3 py-2 text-xs font-semibold text-[#e7c27a] xl:mx-6">
           {staleRefreshMessage(snap.error)}
         </p>
       ) : null}
       {snap.error && !snap.view ? (
-        <p role="alert" className="mx-4 mt-2 rounded-xl bg-[#2a1416] px-3 py-2 text-xs text-[#ffb4ba]">
+        <p role="alert" className="mx-4 mt-2 rounded-xl bg-[#2a1416] px-3 py-2 text-xs text-[#ffb4ba] xl:mx-6">
           {snap.error}
         </p>
       ) : null}
       {!snap.error && staleMessage ? (
-        <p role="status" className="mx-4 mt-2 rounded-xl bg-[#2a2414] px-3 py-2 text-xs font-semibold text-[#e7c27a]">
+        <p role="status" className="mx-4 mt-2 rounded-xl bg-[#2a2414] px-3 py-2 text-xs font-semibold text-[#e7c27a] xl:mx-6">
           {staleMessage}
         </p>
       ) : null}

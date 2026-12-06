@@ -1,5 +1,5 @@
 import { ActivityList } from '../components/ActivityList.tsx'
-import { AgentScroller } from '../components/AgentCards.tsx'
+import { AgentCard, AgentScroller } from '../components/AgentCards.tsx'
 import { EquityChart } from '../components/EquityChart.tsx'
 import { OpenTrades } from '../components/OpenTrades.tsx'
 import { TradeHistory } from '../components/TradeHistory.tsx'
@@ -41,7 +41,8 @@ export function HomeScreen({
   const multiple = formatMultiple(book.multiple)
 
   return (
-    <div>
+    <>
+      <div className="xl:hidden">
       <div className="px-4 pt-2">
         <p className={`text-[52px] leading-none font-semibold tracking-[-0.045em] tabular-nums whitespace-nowrap ${tone}`}>
           {formatSol(book.balanceSol)}
@@ -106,7 +107,93 @@ export function HomeScreen({
       </section>
 
       {book.budget.length > 0 ? <Budget book={book} /> : null}
+      </div>
+      <DeskHome book={book} anchor={anchor} solUsd={solUsd} showUsd={showUsd} onSeeAll={onSeeAll} />
+    </>
+  )
+}
+
+function DeskHome({
+  book,
+  anchor,
+  solUsd,
+  showUsd,
+  onSeeAll,
+}: {
+  book: BookView
+  anchor: number | null
+  solUsd: number | null
+  showUsd: boolean
+  onSeeAll: () => void
+}) {
+  const negative = book.netSol != null && book.netSol < 0
+  const positive = book.netSol != null && book.netSol > 0
+  const tone = negative ? 'text-[#ff5c6a]' : positive ? 'text-[#3dff7a]' : 'text-[#f3f6f3]'
+  const usd = showUsd && solUsd != null && book.balanceSol != null ? formatUsd(book.balanceSol * solUsd) : null
+  const usdNet = showUsd && solUsd != null && book.netSol != null ? formatUsd(book.netSol * solUsd) : null
+
+  return (
+    <div className="hidden px-6 pt-2 pb-6 xl:block">
+      <div className="grid grid-cols-6 gap-3">
+        <Kpi label="Bankroll" value={formatSol(book.balanceSol)} unit="SOL" detail={usd ? `≈ ${usd}` : book.startSol != null ? `Started ${formatSol(book.startSol)}` : null} tone={tone} />
+        <Kpi
+          label="Net P/L"
+          value={formatSignedSol(book.netSol)}
+          unit="SOL"
+          detail={book.netPct != null ? `${formatPct(book.netPct)}${usdNet ? ` · ${usdNet}` : ''}` : usdNet}
+          tone={tone}
+        />
+        <Kpi label="Win rate" value={formatPlainPct(book.winRatePct)} detail={book.wins != null || book.losses != null ? `${book.wins ?? '—'}W · ${book.losses ?? '—'}L` : null} />
+        <Kpi label="Open" value={book.openCount == null ? '—' : String(book.openCount)} detail={book.openStats.inPlaySol != null ? `${formatSol(book.openStats.inPlaySol)} SOL in play` : null} />
+        <Kpi label="Gross" value={formatSignedSol(book.grossSol)} unit="SOL" />
+        <Kpi label="Week" value={book.daysLeft == null ? '—' : formatNum(book.daysLeft, 1)} unit="days" detail={book.weekEnd} />
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 items-start gap-4">
+        <section className="rounded-2xl bg-[#101411] p-3 ring-1 ring-white/6" aria-label="Equity chart">
+          <h2 className="px-1 text-[15px] font-semibold">Equity</h2>
+          <EquityChart points={book.equity} anchor={anchor} tall emptyLabel={book.equity.length === 0 ? 'No equity yet' : undefined} />
+        </section>
+        <OpenTrades positions={book.openPositions} stats={book.openStats} asOfMs={anchor} expanded />
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 items-start gap-4">
+        <TradeHistory trades={book.closedTrades} stats={book.closedStats} expanded />
+        <section>
+          <div className="mb-2 flex items-baseline justify-between">
+            <h2 className="text-[15px] font-semibold">Activity</h2>
+            <button type="button" onClick={onSeeAll} className="text-xs font-semibold text-[#3dff7a]">
+              See all
+            </button>
+          </div>
+          <div className="overflow-hidden rounded-2xl bg-[#141716] ring-1 ring-white/6">
+            <ActivityList items={book.feed} limit={8} />
+          </div>
+        </section>
+      </div>
+
+      <section className="mt-4">
+        <h2 className="text-[15px] font-semibold">Agents</h2>
+        <div className="mt-2 grid grid-cols-4 gap-3">
+          {book.agents.map((agent) => (
+            <AgentCard key={agent.id} agent={agent} waiting={false} wide />
+          ))}
+        </div>
+      </section>
     </div>
+  )
+}
+
+function Kpi({ label, value, unit, detail, tone = 'text-[#f3f6f3]' }: { label: string; value: string; unit?: string; detail?: string | null; tone?: string }) {
+  return (
+    <article className="rounded-2xl bg-[#141716] px-4 py-3 ring-1 ring-white/6">
+      <p className="text-[11px] font-semibold tracking-wide text-[#8e9890] uppercase">{label}</p>
+      <p className={`mt-1 text-[28px] leading-none font-semibold tracking-tight tabular-nums ${tone}`}>
+        {value}
+        {unit && value !== '—' ? <span className="ml-1.5 text-sm font-medium tracking-normal text-[#9aa59b]">{unit}</span> : null}
+      </p>
+      {detail ? <p className="mt-1.5 truncate text-xs text-[#8e9890]">{detail}</p> : <p className="mt-1.5 h-4" />}
+    </article>
   )
 }
 

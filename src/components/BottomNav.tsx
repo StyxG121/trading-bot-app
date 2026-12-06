@@ -9,9 +9,30 @@ const TABS: { id: Tab; label: string; icon: typeof House }[] = [
   { id: 'learning', label: 'Learning', icon: GraduationCap },
 ]
 
+export function DesktopNav({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) => void }) {
+  return (
+    <nav className="hidden items-center gap-1 xl:flex" aria-label="Sections">
+      {TABS.map((item) => {
+        const active = tab === item.id
+        return (
+          <button
+            key={item.id}
+            type="button"
+            aria-current={active ? 'page' : undefined}
+            onClick={() => onChange(item.id)}
+            className={`rounded-full px-3 py-1.5 text-sm font-semibold ${active ? 'bg-[#3dff7a] text-[#04140a]' : 'text-[#9aa59b] hover:bg-white/6'}`}
+          >
+            {item.label}
+          </button>
+        )
+      })}
+    </nav>
+  )
+}
+
 export function BottomNav({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) => void }) {
   return (
-    <nav className="fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 border-t border-white/8 bg-[#050605]/95 backdrop-blur">
+    <nav className="fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 border-t border-white/8 bg-[#050605]/95 backdrop-blur xl:hidden">
       <div className="grid grid-cols-5 pb-[env(safe-area-inset-bottom)]">
         {TABS.map((item) => {
           const active = tab === item.id

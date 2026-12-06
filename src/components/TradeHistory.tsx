@@ -3,26 +3,39 @@ import { useId, useState } from 'react'
 import { formatPct, formatSignedSol, shortVienna } from '../lib/format.ts'
 import type { ClosedStatsView, ClosedTradeView, ExitCode } from '../lib/normalize.ts'
 
-export function TradeHistory({ trades, stats }: { trades: ClosedTradeView[]; stats: ClosedStatsView }) {
+export function TradeHistory({
+  trades,
+  stats,
+  expanded = false,
+}: {
+  trades: ClosedTradeView[]
+  stats: ClosedStatsView
+  expanded?: boolean
+}) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
+  const shown = expanded || open
 
   return (
     <div>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen((value) => !value)}
-        className="flex h-8 w-full items-center justify-between rounded-full bg-white/6 px-3 text-xs font-semibold text-[#f3f6f3] ring-1 ring-white/6"
-      >
-        <span>Trade history</span>
-        <ChevronDown size={14} className={`text-[#9aa59b] transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
-      {open ? (
-        <div id={panelId} className="mt-2 overflow-hidden rounded-2xl bg-[#141716] ring-1 ring-white/6">
+      {expanded ? (
+        <h2 className="mb-2 text-[15px] font-semibold">Closed trades</h2>
+      ) : (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((value) => !value)}
+          className="flex h-8 w-full items-center justify-between rounded-full bg-white/6 px-3 text-xs font-semibold text-[#f3f6f3] ring-1 ring-white/6"
+        >
+          <span>Trade history</span>
+          <ChevronDown size={14} className={`text-[#9aa59b] transition-transform ${open ? 'rotate-180' : ''}`} />
+        </button>
+      )}
+      {shown ? (
+        <div id={panelId} className={`${expanded ? '' : 'mt-2 '}overflow-hidden rounded-2xl bg-[#141716] ring-1 ring-white/6`}>
           <StatsHeader stats={stats} />
-          <div className="max-h-64 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#3dff7a40_transparent]">
+          <div className={`overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#3dff7a40_transparent] ${expanded ? 'max-h-[420px]' : 'max-h-64'}`}>
             {trades.length === 0 ? (
               <p className="px-3 py-6 text-center text-sm text-[#8e9890]">No closed trades yet</p>
             ) : (

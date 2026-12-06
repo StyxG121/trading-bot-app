@@ -27,8 +27,9 @@ pub fn run() {
         .setup(|app| {
             let _window = WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
                 .title("Trading Bot")
-                .inner_size(520.0, 920.0)
-                .min_inner_size(380.0, 640.0)
+                .inner_size(1920.0, 1080.0)
+                .min_inner_size(960.0, 640.0)
+                .maximized(true)
                 .resizable(true)
                 .center()
                 .focused(true)

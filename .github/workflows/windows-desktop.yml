@@ -84,7 +84,7 @@ jobs:
             echo "No NSIS installer was produced" >&2
             exit 1
           fi
-          tag="desktop-v1.0.0"
+          tag="desktop-v1.0.1"
           cat > "$RUNNER_TEMP/release-notes.md" <<'EOF'
           Read-only Windows desktop window for the paper trading dashboard.
 
@@ -92,7 +92,7 @@ jobs:
 
           ## Install on Windows 11
 
-          1. Download `Trading Bot_1.0.0_x64-setup.exe` from this release.
+          1. Download `Trading.Bot_1.0.1_x64-setup.exe` from this release (GitHub stores the file with a dot in place of the space).
           2. Open it. SmartScreen says "Windows protected your PC" because the installer is unsigned. Click **More info**, then **Run anyway**.
           3. Finish the installer. It does not ask for an administrator password. Open **Trading Bot** from the Start menu. The last installer page can also add a desktop shortcut. To pin the app, right-click the Start menu entry and choose **Pin to taskbar**.
 
@@ -135,6 +135,7 @@ jobs:
             exit 1
           fi
           name="$(basename "${files[0]}")"
-          encoded="${name// /%20}"
-          echo "Installer: $name"
-          echo "Download: https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/${encoded}"
+          # GitHub release asset names replace spaces with dots.
+          public_name="${name// /.}"
+          echo "Installer file: $name"
+          echo "Download: https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/${public_name}"

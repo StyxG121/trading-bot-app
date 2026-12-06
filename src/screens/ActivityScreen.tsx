@@ -10,11 +10,11 @@ export function ActivityScreen({ book }: { book: BookView }) {
   const items = book.feed.filter((item) => match(filter, item))
   return (
     <div className="pt-2">
-      <div className="flex items-center justify-between px-4">
+      <div className="flex items-center justify-between px-4 xl:px-6">
         <h2 className="text-lg font-semibold">Activity</h2>
         {!book.live ? <p className="text-xs text-[#8e9890]">Not live yet</p> : null}
       </div>
-      <div className="mt-3 flex gap-1 px-4" role="tablist" aria-label="Activity filter">
+      <div className="mt-3 flex gap-1 px-4 xl:px-6" role="tablist" aria-label="Activity filter">
         {(['all', 'trades', 'scans'] as const).map((item) => (
           <button
             key={item}

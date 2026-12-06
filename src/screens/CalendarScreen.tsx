@@ -37,7 +37,7 @@ export function CalendarScreen({ days, asOfMs }: { days: DailyPnlDay[]; asOfMs: 
   }
 
   return (
-    <div className="px-4 pt-2 pb-6">
+    <div className="px-4 pt-2 pb-6 xl:px-6">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8e9890] uppercase">P&L Calendar</p>
