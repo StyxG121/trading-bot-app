@@ -102,14 +102,37 @@ jobs:
 
           No-install fallback: open https://styxg121.github.io/trading-bot-app/ in Edge or Chrome and choose **Install app**.
           EOF
-          if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" "${files[@]}" --clobber
-            gh release edit "$tag" --title "Trading Bot for Windows" --notes-file "$RUNNER_TEMP/release-notes.md" --target "$GITHUB_SHA"
-          else
-            gh release create "$tag" "${files[@]}" \
-              --title "Trading Bot for Windows" \
-              --notes-file "$RUNNER_TEMP/release-notes.md" \
-              --target "$GITHUB_SHA"
+          # The release API occasionally returns 502. Retry before failing the job.
+          published=0
+          for attempt in 1 2 3 4 5; do
+            set +e
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release upload "$tag" "${files[@]}" --clobber
+              upload_status=$?
+              gh release edit "$tag" --title "Trading Bot for Windows" --notes-file "$RUNNER_TEMP/release-notes.md" --target "$GITHUB_SHA"
+              edit_status=$?
+              if [ "$upload_status" -eq 0 ] && [ "$edit_status" -eq 0 ]; then
+                published=1
+              fi
+            else
+              gh release create "$tag" "${files[@]}" \
+                --title "Trading Bot for Windows" \
+                --notes-file "$RUNNER_TEMP/release-notes.md" \
+                --target "$GITHUB_SHA"
+              if [ "$?" -eq 0 ]; then
+                published=1
+              fi
+            fi
+            set -e
+            if [ "$published" -eq 1 ]; then
+              break
+            fi
+            echo "GitHub release API failed (attempt ${attempt}). Retrying." >&2
+            sleep $((attempt * 15))
+          done
+          if [ "$published" -ne 1 ]; then
+            echo "Could not publish the GitHub Release." >&2
+            exit 1
           fi
           name="$(basename "${files[0]}")"
           encoded="${name// /%20}"
