@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Trading Bot",
+  "version": "1.0.1",
+  "identifier": "io.github.styxg121.trading-bot",
+  "build": {
+    "beforeDevCommand": "npm run dev -- --mode desktop --port 5173 --strictPort",
+    "beforeBuildCommand": "npm run build:desktop",
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": false,
+    "security": {
+      "capabilities": ["main"],
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost https://styxg121.github.io https://api.coingecko.com https://lite-api.jup.ag; img-src 'self' asset: http://asset.localhost https://asset.localhost blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "StyxG121",
+    "homepage": "https://styxg121.github.io/trading-bot-app/",
+    "shortDescription": "Read-only paper trading dashboard",
+    "longDescription": "Windows desktop window for the paper-only Solana memecoin trading dashboard. It shows the same snapshot as the phone app and cannot trade, sign, or move funds.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English"]
+      }
+    }
+  }
+}

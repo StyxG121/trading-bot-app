@@ -1,0 +1,141 @@
+name: Windows desktop
+
+on:
+  push:
+    branches:
+      - main
+      - 'cursor/**'
+    paths:
+      - 'src/**'
+      - 'public/manifest.webmanifest'
+      - 'public/sw.js'
+      - 'public/favicon.svg'
+      - 'public/icons/**'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.ts'
+      - 'tsconfig.json'
+      - 'tsconfig.app.json'
+      - 'tsconfig.node.json'
+      - '.env.desktop'
+      - 'src-tauri/**'
+      - '.github/workflows/windows-desktop.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Build Windows installer
+        run: npm run tauri build
+
+      - name: List installer
+        shell: bash
+        run: ls -la src-tauri/target/release/bundle/nsis
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: trading-bot-windows
+          path: src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(src-tauri/target/release/bundle/nsis/*-setup.exe)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No NSIS installer was produced" >&2
+            exit 1
+          fi
+          tag="desktop-v1.0.1"
+          cat > "$RUNNER_TEMP/release-notes.md" <<'EOF'
+          Read-only Windows desktop window for the paper trading dashboard.
+
+          It shows the same views as https://styxg121.github.io/trading-bot-app/ and reads that site's public `data/snapshot.json`. Numbers refresh every 60 seconds. The app cannot trade, sign, connect a wallet, or move funds.
+
+          ## Install on Windows 11
+
+          1. Download `Trading.Bot_1.0.1_x64-setup.exe` from this release (GitHub stores the file with a dot in place of the space).
+          2. Open it. SmartScreen says "Windows protected your PC" because the installer is unsigned. Click **More info**, then **Run anyway**.
+          3. Finish the installer. It does not ask for an administrator password. Open **Trading Bot** from the Start menu. The last installer page can also add a desktop shortcut. To pin the app, right-click the Start menu entry and choose **Pin to taskbar**.
+
+          Windows 11 already includes the WebView2 runtime. If it is missing, the installer downloads it.
+
+          Snapshot numbers update on their own. Download a newer installer only when the dashboard UI changes.
+
+          No-install fallback: open https://styxg121.github.io/trading-bot-app/ in Edge or Chrome and choose **Install app**.
+          EOF
+          # The release API occasionally returns 502. Retry before failing the job.
+          published=0
+          for attempt in 1 2 3 4 5; do
+            set +e
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release upload "$tag" "${files[@]}" --clobber
+              upload_status=$?
+              gh release edit "$tag" --title "Trading Bot for Windows" --notes-file "$RUNNER_TEMP/release-notes.md" --target "$GITHUB_SHA"
+              edit_status=$?
+              if [ "$upload_status" -eq 0 ] && [ "$edit_status" -eq 0 ]; then
+                published=1
+              fi
+            else
+              gh release create "$tag" "${files[@]}" \
+                --title "Trading Bot for Windows" \
+                --notes-file "$RUNNER_TEMP/release-notes.md" \
+                --target "$GITHUB_SHA"
+              if [ "$?" -eq 0 ]; then
+                published=1
+              fi
+            fi
+            set -e
+            if [ "$published" -eq 1 ]; then
+              break
+            fi
+            echo "GitHub release API failed (attempt ${attempt}). Retrying." >&2
+            sleep $((attempt * 15))
+          done
+          if [ "$published" -ne 1 ]; then
+            echo "Could not publish the GitHub Release." >&2
+            exit 1
+          fi
+          name="$(basename "${files[0]}")"
+          # GitHub release asset names replace spaces with dots.
+          public_name="${name// /.}"
+          echo "Installer file: $name"
+          echo "Download: https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/${public_name}"

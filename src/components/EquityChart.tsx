@@ -14,10 +14,12 @@ export function EquityChart({
   points,
   anchor,
   emptyLabel,
+  tall = false,
 }: {
   points: EquityPoint[]
   anchor: number | null
   emptyLabel?: string
+  tall?: boolean
 }) {
   const [range, setRange] = useState<RangeKey>(() => defaultRange(points, anchor))
   const visible = pointsInRange(points, range, anchor)
@@ -27,13 +29,13 @@ export function EquityChart({
 
   return (
     <section className="mt-3" aria-label="Equity">
-      <div className="relative h-[132px] px-3">
+      <div className={tall ? 'relative h-[320px]' : 'relative h-[132px] px-3'}>
         {visible.length === 0 ? (
           <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-white/10 text-sm text-[#8e9890]">
             {emptyLabel ?? 'No points in this range'}
           </div>
         ) : (
-          <ChartSvg points={visible} stroke={stroke} gradientId={gradientId} />
+          <ChartSvg points={visible} stroke={stroke} gradientId={gradientId} width={tall ? 960 : 360} height={tall ? 320 : 132} />
         )}
       </div>
       {visible.length > 0 && visible.length <= 4 ? (
@@ -67,9 +69,19 @@ export function EquityChart({
   )
 }
 
-function ChartSvg({ points, stroke, gradientId }: { points: EquityPoint[]; stroke: string; gradientId: string }) {
-  const width = 360
-  const height = 132
+function ChartSvg({
+  points,
+  stroke,
+  gradientId,
+  width,
+  height,
+}: {
+  points: EquityPoint[]
+  stroke: string
+  gradientId: string
+  width: number
+  height: number
+}) {
   const timed = points.every((point) => point.t != null)
   const minT = timed ? Math.min(...points.map((point) => point.t ?? 0)) : 0
   const maxT = timed ? Math.max(...points.map((point) => point.t ?? 0)) : Math.max(points.length - 1, 1)

@@ -7,7 +7,7 @@ import '@fontsource/geist-sans/700.css'
 import './index.css'
 import App from './App.tsx'
 
-if ('serviceWorker' in navigator) {
+if (import.meta.env.VITE_DESKTOP !== 'true' && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`)
   })

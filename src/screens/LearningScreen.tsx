@@ -3,8 +3,8 @@ import type { LearningView } from '../lib/normalize.ts'
 export function LearningScreen({ learning }: { learning: LearningView }) {
   const empty = !learning.rulesVersion && learning.rules.length === 0 && learning.lessons.length === 0 && learning.topTraders.length === 0
   return (
-    <div className="space-y-6 px-4 pt-2 pb-6">
-      <div>
+    <div className="space-y-6 px-4 pt-2 pb-6 xl:grid xl:grid-cols-2 xl:gap-6 xl:space-y-0 xl:px-6">
+      <div className="xl:col-span-2">
         <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8e9890] uppercase">Rules</p>
         <p className="mt-1 text-3xl font-semibold">{learning.rulesVersion ?? '—'}</p>
         <p className="mt-1 text-xs text-[#8e9890]">
