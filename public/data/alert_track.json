@@ -2,8 +2,8 @@
  "track": "alert_coins_paper_test",
  "label": "PAPER TEST TRACK - alert coins (not the main paper book, not real money)",
  "disclaimer": "Paper test only. Alert coins are early-trend signals, never sure things; historically most still drop -50% before doubling.",
- "as_of_vienna": "15 Dec 2026, 00:13",
- "as_of_iso": "2026-12-15T00:13:45+01:00",
+ "as_of_vienna": "15 Dec 2026, 00:24",
+ "as_of_iso": "2026-12-15T00:24:52+01:00",
  "rules": {
   "bankroll_sol": 10.0,
   "size_pct": 10.0,
@@ -13,12 +13,13 @@
   "entries": "TREND_START / PROMISING alerts; morning-list picks only if 1h >= +25% or 24h >= +100%; once per coin",
   "exits": "SL -7%; TP0 +20% sells 1/3; trail 15% after +20%; TP1 +40% sells half + stop to breakeven; TP2 +100%; 4h fade < 0; 48h time stop; gap-through fills at observed price"
  },
- "bankroll_sol": 8.3086,
- "equity_sol": 8.2512,
- "realized_sol": -1.6914,
- "unrealized_sol": -0.0574,
- "open_count": 1,
- "open": [
+ "bankroll_sol": 8.1628,
+ "equity_sol": 8.1628,
+ "realized_sol": -1.8372,
+ "unrealized_sol": 0.0,
+ "open_count": 0,
+ "open": [],
+ "closed": [
   {
    "id": "EMuNS9_1797289491",
    "symbol": "CHUNGUS",
@@ -34,21 +35,21 @@
    "size_sol": 1.0,
    "backfilled": false,
    "path_missing": false,
-   "max_gap_min": 2.3,
-   "last_price": 7.347e-05,
-   "last_price_vienna": "2026-12-15 00:13:45",
-   "pnl_pct": -5.74,
-   "pnl_sol": -0.0574,
-   "remaining_frac": 1.0,
-   "tp0_done": false,
-   "tp1_done": false,
-   "stop_pct": -7.0,
-   "stop_kind": "SL",
-   "peak_pct": 3.91,
-   "held_h": 0.14
-  }
- ],
- "closed": [
+   "max_gap_min": 10.1,
+   "exit_vienna": "2026-12-15 00:24:52",
+   "exit_reason": "SL",
+   "pnl_pct": -14.58,
+   "pnl_sol": -0.1458,
+   "legs": [
+    {
+     "reason": "SL",
+     "frac": 1.0,
+     "gross_pct": -11.9736,
+     "vienna": "2026-12-15 00:24:52"
+    }
+   ],
+   "held_h": 0.32
+  },
   {
    "id": "BfYb7s_1797285662",
    "symbol": "BCAT",
@@ -1059,31 +1060,31 @@
   }
  ],
  "summary": {
-  "n": 32,
+  "n": 33,
   "wins": 7,
-  "losses": 25,
-  "win_rate_pct": 21.9,
-  "net_sol": -1.6914,
-  "profit_factor": 0.41,
+  "losses": 26,
+  "win_rate_pct": 21.2,
+  "net_sol": -1.8372,
+  "profit_factor": 0.39,
   "avg_win_sol": 0.1677,
-  "avg_loss_sol": -0.1146,
+  "avg_loss_sol": -0.1158,
   "avg_win_pct": 16.77,
-  "avg_loss_pct": -11.46,
-  "max_dd_sol": 1.7315
+  "avg_loss_pct": -11.58,
+  "max_dd_sol": 1.8372
  },
  "summary_by_signal": {
   "alert": {
-   "n": 30,
+   "n": 31,
    "wins": 7,
-   "losses": 23,
-   "win_rate_pct": 23.3,
-   "net_sol": -1.4979,
-   "profit_factor": 0.44,
+   "losses": 24,
+   "win_rate_pct": 22.6,
+   "net_sol": -1.6437,
+   "profit_factor": 0.42,
    "avg_win_sol": 0.1677,
-   "avg_loss_sol": -0.1162,
+   "avg_loss_sol": -0.1174,
    "avg_win_pct": 16.77,
-   "avg_loss_pct": -11.62,
-   "max_dd_sol": 1.538
+   "avg_loss_pct": -11.74,
+   "max_dd_sol": 1.6437
   },
   "morning": {
    "n": 2,
@@ -1101,16 +1102,16 @@
  },
  "summary_by_type": {
   "TREND_START": {
-   "n": 26,
+   "n": 27,
    "wins": 7,
-   "losses": 19,
-   "win_rate_pct": 26.9,
-   "net_sol": -1.0426,
-   "profit_factor": 0.53,
+   "losses": 20,
+   "win_rate_pct": 25.9,
+   "net_sol": -1.1884,
+   "profit_factor": 0.5,
    "avg_win_sol": 0.1677,
-   "avg_loss_sol": -0.1167,
+   "avg_loss_sol": -0.1181,
    "avg_win_pct": 16.77,
-   "avg_loss_pct": -11.67,
+   "avg_loss_pct": -11.81,
    "max_dd_sol": 1.2062
   },
   "MORNING_HIGH": {
@@ -1143,6 +1144,6 @@
  "skipped": [],
  "pending": [],
  "backfilled_closed": 27,
- "live_closed": 5,
+ "live_closed": 6,
  "last_price_error": null
 }
