@@ -2,8 +2,8 @@
  "track": "alert_coins_paper_test",
  "label": "PAPER TEST TRACK - alert coins (not the main paper book, not real money)",
  "disclaimer": "Paper test only. Alert coins are early-trend signals, never sure things; historically most still drop -50% before doubling.",
- "as_of_vienna": "14 Dec 2026, 23:08",
- "as_of_iso": "2026-12-14T23:08:08+01:00",
+ "as_of_vienna": "14 Dec 2026, 23:13",
+ "as_of_iso": "2026-12-14T23:13:04+01:00",
  "rules": {
   "bankroll_sol": 10.0,
   "size_pct": 10.0,
@@ -13,12 +13,13 @@
   "entries": "TREND_START / PROMISING alerts; morning-list picks only if 1h >= +25% or 24h >= +100%; once per coin",
   "exits": "SL -7%; TP0 +20% sells 1/3; trail 15% after +20%; TP1 +40% sells half + stop to breakeven; TP2 +100%; 4h fade < 0; 48h time stop; gap-through fills at observed price"
  },
- "bankroll_sol": 8.3516,
- "equity_sol": 8.5443,
- "realized_sol": -1.6484,
- "unrealized_sol": 0.1927,
- "open_count": 2,
- "open": [
+ "bankroll_sol": 8.3086,
+ "equity_sol": 8.3086,
+ "realized_sol": -1.6914,
+ "unrealized_sol": 0.0,
+ "open_count": 0,
+ "open": [],
+ "closed": [
   {
    "id": "BfYb7s_1797285662",
    "symbol": "BCAT",
@@ -35,17 +36,19 @@
    "backfilled": false,
    "path_missing": false,
    "max_gap_min": 5.0,
-   "last_price": 0.0001146,
-   "last_price_vienna": "2026-12-14 23:08:07",
-   "pnl_pct": 1.07,
-   "pnl_sol": 0.0107,
-   "remaining_frac": 1.0,
-   "tp0_done": false,
-   "tp1_done": false,
-   "stop_pct": -7.0,
-   "stop_kind": "SL",
-   "peak_pct": 3.9,
-   "held_h": 0.12
+   "exit_vienna": "2026-12-14 23:12:04",
+   "exit_reason": "SL",
+   "pnl_pct": -12.35,
+   "pnl_sol": -0.1235,
+   "legs": [
+    {
+     "reason": "SL",
+     "frac": 1.0,
+     "gross_pct": -9.7189,
+     "vienna": "2026-12-14 23:12:04"
+    }
+   ],
+   "held_h": 0.18
   },
   {
    "id": "7tbuLD_1797270368",
@@ -63,20 +66,26 @@
    "backfilled": false,
    "path_missing": false,
    "max_gap_min": 12.2,
-   "last_price": 0.0005509,
-   "last_price_vienna": "2026-12-14 23:08:07",
-   "pnl_pct": 18.19,
-   "pnl_sol": 0.1819,
-   "remaining_frac": 0.67,
-   "tp0_done": true,
-   "tp1_done": false,
-   "stop_pct": 13.41,
-   "stop_kind": "TRAIL",
-   "peak_pct": 33.42,
-   "held_h": 4.36
-  }
- ],
- "closed": [
+   "exit_vienna": "2026-12-14 23:10:14",
+   "exit_reason": "TRAIL",
+   "pnl_pct": 8.05,
+   "pnl_sol": 0.0805,
+   "legs": [
+    {
+     "reason": "TP0",
+     "frac": 0.33,
+     "gross_pct": 24.5603,
+     "vienna": "2026-12-14 21:36:33"
+    },
+    {
+     "reason": "TRAIL",
+     "frac": 0.67,
+     "gross_pct": 4.278,
+     "vienna": "2026-12-14 23:10:14"
+    }
+   ],
+   "held_h": 4.4
+  },
   {
    "id": "5q5pEZ_1797283029",
    "symbol": "MEMEOS",
@@ -1021,30 +1030,30 @@
   }
  ],
  "summary": {
-  "n": 30,
-  "wins": 6,
-  "losses": 24,
-  "win_rate_pct": 20.0,
-  "net_sol": -1.6484,
-  "profit_factor": 0.4,
-  "avg_win_sol": 0.1823,
-  "avg_loss_sol": -0.1143,
-  "avg_win_pct": 18.23,
-  "avg_loss_pct": -11.43,
+  "n": 32,
+  "wins": 7,
+  "losses": 25,
+  "win_rate_pct": 21.9,
+  "net_sol": -1.6914,
+  "profit_factor": 0.41,
+  "avg_win_sol": 0.1677,
+  "avg_loss_sol": -0.1146,
+  "avg_win_pct": 16.77,
+  "avg_loss_pct": -11.46,
   "max_dd_sol": 1.7315
  },
  "summary_by_signal": {
   "alert": {
-   "n": 28,
-   "wins": 6,
-   "losses": 22,
-   "win_rate_pct": 21.4,
-   "net_sol": -1.4549,
-   "profit_factor": 0.43,
-   "avg_win_sol": 0.1823,
-   "avg_loss_sol": -0.1158,
-   "avg_win_pct": 18.23,
-   "avg_loss_pct": -11.58,
+   "n": 30,
+   "wins": 7,
+   "losses": 23,
+   "win_rate_pct": 23.3,
+   "net_sol": -1.4979,
+   "profit_factor": 0.44,
+   "avg_win_sol": 0.1677,
+   "avg_loss_sol": -0.1162,
+   "avg_win_pct": 16.77,
+   "avg_loss_pct": -11.62,
    "max_dd_sol": 1.538
   },
   "morning": {
@@ -1063,15 +1072,15 @@
  },
  "summary_by_type": {
   "TREND_START": {
-   "n": 25,
-   "wins": 6,
+   "n": 26,
+   "wins": 7,
    "losses": 19,
-   "win_rate_pct": 24.0,
-   "net_sol": -1.1231,
-   "profit_factor": 0.49,
-   "avg_win_sol": 0.1823,
+   "win_rate_pct": 26.9,
+   "net_sol": -1.0426,
+   "profit_factor": 0.53,
+   "avg_win_sol": 0.1677,
    "avg_loss_sol": -0.1167,
-   "avg_win_pct": 18.23,
+   "avg_win_pct": 16.77,
    "avg_loss_pct": -11.67,
    "max_dd_sol": 1.2062
   },
@@ -1089,22 +1098,22 @@
    "max_dd_sol": 0.1935
   },
   "PROMISING": {
-   "n": 3,
+   "n": 4,
    "wins": 0,
-   "losses": 3,
+   "losses": 4,
    "win_rate_pct": 0.0,
-   "net_sol": -0.3318,
+   "net_sol": -0.4554,
    "profit_factor": 0.0,
    "avg_win_sol": null,
-   "avg_loss_sol": -0.1106,
+   "avg_loss_sol": -0.1138,
    "avg_win_pct": null,
-   "avg_loss_pct": -11.06,
-   "max_dd_sol": 0.3318
+   "avg_loss_pct": -11.38,
+   "max_dd_sol": 0.4554
   }
  },
  "skipped": [],
  "pending": [],
  "backfilled_closed": 27,
- "live_closed": 3,
+ "live_closed": 5,
  "last_price_error": null
 }
