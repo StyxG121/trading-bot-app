@@ -2,8 +2,8 @@
  "track": "alert_coins_paper_test",
  "label": "PAPER TEST TRACK - alert coins (not the main paper book, not real money)",
  "disclaimer": "Paper test only. Alert coins are early-trend signals, never sure things; historically most still drop -50% before doubling.",
- "as_of_vienna": "14 Dec 2026, 19:49",
- "as_of_iso": "2026-12-14T19:49:03+01:00",
+ "as_of_vienna": "14 Dec 2026, 19:55",
+ "as_of_iso": "2026-12-14T19:55:31+01:00",
  "rules": {
   "bankroll_sol": 10.0,
   "size_pct": 10.0,
@@ -13,11 +13,11 @@
   "entries": "TREND_START / PROMISING alerts; morning-list picks only if 1h >= +25% or 24h >= +100%; once per coin",
   "exits": "SL -7%; TP0 +20% sells 1/3; trail 15% after +20%; TP1 +40% sells half + stop to breakeven; TP2 +100%; 4h fade < 0; 48h time stop; gap-through fills at observed price"
  },
- "bankroll_sol": 8.7515,
- "equity_sol": 8.7577,
- "realized_sol": -1.2485,
- "unrealized_sol": 0.0062,
- "open_count": 2,
+ "bankroll_sol": 8.6448,
+ "equity_sol": 8.7453,
+ "realized_sol": -1.3552,
+ "unrealized_sol": 0.1006,
+ "open_count": 1,
  "open": [
   {
    "id": "7tbuLD_1797270368",
@@ -34,19 +34,21 @@
    "size_sol": 1.0,
    "backfilled": false,
    "path_missing": false,
-   "max_gap_min": 2.9,
-   "last_price": 0.0005016,
-   "last_price_vienna": "2026-12-14 19:49:03",
-   "pnl_pct": 6.03,
-   "pnl_sol": 0.0603,
+   "max_gap_min": 4.5,
+   "last_price": 0.0005204,
+   "last_price_vienna": "2026-12-14 19:55:31",
+   "pnl_pct": 10.06,
+   "pnl_sol": 0.1006,
    "remaining_frac": 1.0,
    "tp0_done": false,
    "tp1_done": false,
    "stop_pct": -7.0,
    "stop_kind": "SL",
    "peak_pct": 18.22,
-   "held_h": 1.05
-  },
+   "held_h": 1.15
+  }
+ ],
+ "closed": [
   {
    "id": "FfpFYB_1797269950",
    "symbol": "CEO",
@@ -62,21 +64,21 @@
    "size_sol": 1.0,
    "backfilled": true,
    "path_missing": true,
-   "max_gap_min": 2.9,
-   "last_price": 3.558e-05,
-   "last_price_vienna": "2026-12-14 19:49:03",
-   "pnl_pct": -5.41,
-   "pnl_sol": -0.0541,
-   "remaining_frac": 1.0,
-   "tp0_done": false,
-   "tp1_done": false,
-   "stop_pct": -7.0,
-   "stop_kind": "SL",
-   "peak_pct": 6.59,
-   "held_h": 1.16
-  }
- ],
- "closed": [
+   "max_gap_min": 4.5,
+   "exit_vienna": "2026-12-14 19:55:31",
+   "exit_reason": "SL",
+   "pnl_pct": -10.67,
+   "pnl_sol": -0.1067,
+   "legs": [
+    {
+     "reason": "SL",
+     "frac": 1.0,
+     "gross_pct": -8.0142,
+     "vienna": "2026-12-14 19:55:31"
+    }
+   ],
+   "held_h": 1.27
+  },
   {
    "id": "AnAL9Q_1797269950",
    "symbol": "NOVA",
@@ -895,30 +897,30 @@
   }
  ],
  "summary": {
-  "n": 26,
+  "n": 27,
   "wins": 5,
-  "losses": 21,
-  "win_rate_pct": 19.2,
-  "net_sol": -1.2485,
-  "profit_factor": 0.45,
+  "losses": 22,
+  "win_rate_pct": 18.5,
+  "net_sol": -1.3552,
+  "profit_factor": 0.43,
   "avg_win_sol": 0.2021,
-  "avg_loss_sol": -0.1076,
+  "avg_loss_sol": -0.1075,
   "avg_win_pct": 20.21,
-  "avg_loss_pct": -10.76,
+  "avg_loss_pct": -10.75,
   "max_dd_sol": 1.4368
  },
  "summary_by_signal": {
   "alert": {
-   "n": 24,
+   "n": 25,
    "wins": 5,
-   "losses": 19,
-   "win_rate_pct": 20.8,
-   "net_sol": -1.055,
-   "profit_factor": 0.49,
+   "losses": 20,
+   "win_rate_pct": 20.0,
+   "net_sol": -1.1618,
+   "profit_factor": 0.47,
    "avg_win_sol": 0.2021,
-   "avg_loss_sol": -0.1087,
+   "avg_loss_sol": -0.1086,
    "avg_win_pct": 20.21,
-   "avg_loss_pct": -10.87,
+   "avg_loss_pct": -10.86,
    "max_dd_sol": 1.2434
   },
   "morning": {
@@ -937,16 +939,16 @@
  },
  "summary_by_type": {
   "TREND_START": {
-   "n": 21,
+   "n": 22,
    "wins": 5,
-   "losses": 16,
-   "win_rate_pct": 23.8,
-   "net_sol": -0.7232,
-   "profit_factor": 0.58,
+   "losses": 17,
+   "win_rate_pct": 22.7,
+   "net_sol": -0.83,
+   "profit_factor": 0.55,
    "avg_win_sol": 0.2021,
-   "avg_loss_sol": -0.1084,
+   "avg_loss_sol": -0.1083,
    "avg_win_pct": 20.21,
-   "avg_loss_pct": -10.84,
+   "avg_loss_pct": -10.83,
    "max_dd_sol": 1.0499
   },
   "MORNING_HIGH": {
@@ -978,7 +980,7 @@
  },
  "skipped": [],
  "pending": [],
- "backfilled_closed": 26,
+ "backfilled_closed": 27,
  "live_closed": 0,
  "last_price_error": null
 }
