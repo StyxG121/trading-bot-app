@@ -14,6 +14,7 @@ import { HomeScreen } from './screens/HomeScreen.tsx'
 import { CalendarScreen } from './screens/CalendarScreen.tsx'
 import { LearningScreen } from './screens/LearningScreen.tsx'
 import { AlertCoinsScreen } from './screens/AlertCoinsScreen.tsx'
+import { SwingScreen } from './screens/SwingScreen.tsx'
 
 export default function App() {
   return (
@@ -107,6 +108,7 @@ function Shell() {
       {book && tab === 'calendar' ? <CalendarScreen days={book.dailyPnl} asOfMs={snap.view?.asOfMs ?? null} /> : null}
       {snap.view && tab === 'learning' ? <LearningScreen learning={snap.view.learning} /> : null}
       {tab === 'alerts' ? <AlertCoinsScreen /> : null}
+      {tab === 'swing' ? <SwingScreen /> : null}
 
       <BottomNav tab={tab} onChange={(next) => navigate({ tab: next })} />
       <SettingsSheet open={settingsOpen} onOpenChange={setSettingsOpen} url={snap.url} />

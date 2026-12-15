@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { readMode, writeMode } from '../lib/storage.ts'
 
-export type Tab = 'home' | 'agents' | 'activity' | 'calendar' | 'learning' | 'alerts'
+export type Tab = 'swing' | 'home' | 'agents' | 'activity' | 'calendar' | 'learning' | 'alerts'
 export type Mode = 'paper' | 'real'
 
 function parseTab(value: string | null): Tab {
-  if (value === 'agents' || value === 'activity' || value === 'calendar' || value === 'learning' || value === 'alerts' || value === 'home') return value
-  return 'home'
+  if (value === 'agents' || value === 'activity' || value === 'calendar' || value === 'learning' || value === 'alerts' || value === 'home' || value === 'swing') return value
+  return 'swing' // 15 Dec 2026: BTC/ETH/SOL swing tab is the default (owner pivot)
 }
 
 function parseMode(value: string | null): Mode {
