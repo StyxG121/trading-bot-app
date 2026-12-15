@@ -1,20 +1,20 @@
 {
- "as_of_vienna": "2026-12-15 07:41",
+ "as_of_vienna": "2026-12-15 08:11",
  "paper_only": true,
  "disclaimer": "Paper trading only. Signals, not financial advice. Nothing here is a sure thing.",
  "rule": "Daily close vs 50-day SMA, 2% buffer; bullish = long, bearish = short",
  "setup": {
-  "leverage": 20,
+  "leverage": 10,
   "margin_frac": 0.1,
   "tp_r": 5.0,
-  "note": "Isolated margin: each position posts 10% of equity at 20x (notional 2x equity). No stop beyond liquidation; TP at 5R; exit on regime flip."
+  "note": "Isolated margin: each position posts 10% of equity at 10x (notional 1x equity). No stop beyond liquidation; TP at 5R; exit on regime flip."
  },
  "start_equity": 10000.0,
- "equity": 11408.44,
+ "equity": 10356.22,
  "cash": 9785.55,
  "coins": {
   "BTC": {
-   "price": 43766.41,
+   "price": 44222.11,
    "regime": "BEARISH",
    "prev_regime": "BEARISH",
    "changed": false,
@@ -24,7 +24,7 @@
    "position": "short"
   },
   "ETH": {
-   "price": 1357.44,
+   "price": 1365.32,
    "regime": "BEARISH",
    "prev_regime": "BEARISH",
    "changed": false,
@@ -34,7 +34,7 @@
    "position": "short"
   },
   "SOL": {
-   "price": 54.84,
+   "price": 55.32,
    "regime": "BEARISH",
    "prev_regime": "BEARISH",
    "changed": false,
@@ -50,42 +50,42 @@
    "side": "short",
    "entry": 45740.22,
    "entry_time_vienna": "2026-12-15T07:27:43+01:00",
-   "mark": 43766.41,
-   "leverage": 20,
+   "mark": 44222.11,
+   "leverage": 10,
    "margin": 1000.0,
-   "notional": 20000.0,
-   "liq_price": 47798.52990000001,
-   "tp_price": 35448.670499999964,
-   "upnl_usd": 863.05,
-   "upnl_pct_margin": 86.3
+   "notional": 10000.0,
+   "liq_price": 50085.54090000001,
+   "tp_price": 24013.61549999997,
+   "upnl_usd": 331.9,
+   "upnl_pct_margin": 33.2
   },
   {
    "coin": "ETH",
    "side": "short",
    "entry": 1384.6,
    "entry_time_vienna": "2026-12-15T07:27:43+01:00",
-   "mark": 1357.44,
-   "leverage": 20,
+   "mark": 1365.32,
+   "leverage": 10,
    "margin": 992.8,
-   "notional": 19856.0,
-   "liq_price": 1446.9070000000002,
-   "tp_price": 1073.0649999999987,
-   "upnl_usd": 389.49,
-   "upnl_pct_margin": 39.2
+   "notional": 9928.0,
+   "liq_price": 1516.1370000000002,
+   "tp_price": 726.9149999999986,
+   "upnl_usd": 138.24,
+   "upnl_pct_margin": 13.9
   },
   {
    "coin": "SOL",
    "side": "short",
    "entry": 55.89,
    "entry_time_vienna": "2026-12-15T07:27:43+01:00",
-   "mark": 54.84,
-   "leverage": 20,
+   "mark": 55.32,
+   "leverage": 10,
    "margin": 985.65,
-   "notional": 19713.04,
-   "liq_price": 58.40505000000001,
-   "tp_price": 43.31474999999996,
-   "upnl_usd": 370.35,
-   "upnl_pct_margin": 37.6
+   "notional": 9856.52,
+   "liq_price": 61.19955000000001,
+   "tp_price": 29.342249999999957,
+   "upnl_usd": 100.52,
+   "upnl_pct_margin": 10.2
   }
  ],
  "closed": [],
@@ -93,7 +93,7 @@
   "closed_trades": 0,
   "win_rate": null,
   "liquidations": 0,
-  "net_pnl_usd": 1408.44
+  "net_pnl_usd": 356.22
  },
  "equity_curve": [
   {
@@ -111,6 +111,10 @@
   {
    "t": "2026-12-15 07:41",
    "equity": 11408.44
+  },
+  {
+   "t": "2026-12-15 08:11",
+   "equity": 10356.22
   }
  ],
  "backtest": {
@@ -248,127 +252,127 @@
    {
     "scope": "BTC",
     "variant": "A_owner_liq_TP5R_regime",
-    "oos_ret_pct": 47.7,
-    "oos_max_dd_pct": -72.8,
-    "oos_liqs": 22,
-    "oos_win_rate": 31.7,
+    "oos_ret_pct": 166.2,
+    "oos_max_dd_pct": -48.9,
+    "oos_liqs": 5,
+    "oos_win_rate": 39.0,
     "oos_trades": 41
    },
    {
     "scope": "BTC",
     "variant": "A2_owner_liq_TP5R_noRegimeExit",
-    "oos_ret_pct": 47.7,
-    "oos_max_dd_pct": -72.8,
-    "oos_liqs": 22,
-    "oos_win_rate": 31.7,
+    "oos_ret_pct": 166.2,
+    "oos_max_dd_pct": -48.9,
+    "oos_liqs": 5,
+    "oos_win_rate": 39.0,
     "oos_trades": 41
    },
    {
     "scope": "BTC",
     "variant": "B_atr2_stop_TP5R_regime",
-    "oos_ret_pct": 18.1,
-    "oos_max_dd_pct": -78.5,
-    "oos_liqs": 18,
-    "oos_win_rate": 31.7,
+    "oos_ret_pct": 44.8,
+    "oos_max_dd_pct": -44.8,
+    "oos_liqs": 0,
+    "oos_win_rate": 36.6,
     "oos_trades": 41
    },
    {
     "scope": "BTC",
     "variant": "B2_atr1_stop_TP5R_regime",
-    "oos_ret_pct": -45.8,
-    "oos_max_dd_pct": -79.0,
-    "oos_liqs": 3,
+    "oos_ret_pct": -21.5,
+    "oos_max_dd_pct": -53.1,
+    "oos_liqs": 0,
     "oos_win_rate": 24.4,
     "oos_trades": 41
    },
    {
     "scope": "BTC",
     "variant": "C_liq_TP5R_regime(=A)",
-    "oos_ret_pct": 47.7,
-    "oos_max_dd_pct": -72.8,
-    "oos_liqs": 22,
-    "oos_win_rate": 31.7,
+    "oos_ret_pct": 166.2,
+    "oos_max_dd_pct": -48.9,
+    "oos_liqs": 5,
+    "oos_win_rate": 39.0,
     "oos_trades": 41
    },
    {
     "scope": "BTC",
     "variant": "D_noTP_regime_only",
-    "oos_ret_pct": 44.8,
-    "oos_max_dd_pct": -84.9,
-    "oos_liqs": 22,
-    "oos_win_rate": 31.7,
+    "oos_ret_pct": 148.6,
+    "oos_max_dd_pct": -51.7,
+    "oos_liqs": 5,
+    "oos_win_rate": 39.0,
     "oos_trades": 41
    },
    {
     "scope": "BTC",
     "variant": "E_atr2_TP5R_noStop_regime",
-    "oos_ret_pct": 16.3,
-    "oos_max_dd_pct": -78.8,
-    "oos_liqs": 22,
-    "oos_win_rate": 31.7,
+    "oos_ret_pct": 70.3,
+    "oos_max_dd_pct": -47.9,
+    "oos_liqs": 5,
+    "oos_win_rate": 39.0,
     "oos_trades": 41
    },
    {
     "scope": "PORT",
     "variant": "A_owner_liq_TP5R_regime",
-    "oos_ret_pct": 27.2,
-    "oos_max_dd_pct": -97.4,
-    "oos_liqs": 85,
-    "oos_win_rate": 28.2,
+    "oos_ret_pct": 542.3,
+    "oos_max_dd_pct": -88.8,
+    "oos_liqs": 35,
+    "oos_win_rate": 33.6,
     "oos_trades": 131
    },
    {
     "scope": "PORT",
     "variant": "A2_owner_liq_TP5R_noRegimeExit",
-    "oos_ret_pct": 27.2,
-    "oos_max_dd_pct": -97.4,
-    "oos_liqs": 85,
-    "oos_win_rate": 28.2,
+    "oos_ret_pct": 542.3,
+    "oos_max_dd_pct": -88.8,
+    "oos_liqs": 35,
+    "oos_win_rate": 33.6,
     "oos_trades": 131
    },
    {
     "scope": "PORT",
     "variant": "B_atr2_stop_TP5R_regime",
-    "oos_ret_pct": -71.7,
-    "oos_max_dd_pct": -99.5,
-    "oos_liqs": 85,
-    "oos_win_rate": 25.2,
+    "oos_ret_pct": 320.8,
+    "oos_max_dd_pct": -89.1,
+    "oos_liqs": 24,
+    "oos_win_rate": 32.8,
     "oos_trades": 131
    },
    {
     "scope": "PORT",
     "variant": "B2_atr1_stop_TP5R_regime",
-    "oos_ret_pct": -91.7,
-    "oos_max_dd_pct": -99.3,
-    "oos_liqs": 54,
-    "oos_win_rate": 22.1,
+    "oos_ret_pct": 16.1,
+    "oos_max_dd_pct": -85.9,
+    "oos_liqs": 3,
+    "oos_win_rate": 26.0,
     "oos_trades": 131
    },
    {
     "scope": "PORT",
     "variant": "C_liq_TP5R_regime(=A)",
-    "oos_ret_pct": 27.2,
-    "oos_max_dd_pct": -97.4,
-    "oos_liqs": 85,
-    "oos_win_rate": 28.2,
+    "oos_ret_pct": 542.3,
+    "oos_max_dd_pct": -88.8,
+    "oos_liqs": 35,
+    "oos_win_rate": 33.6,
     "oos_trades": 131
    },
    {
     "scope": "PORT",
     "variant": "D_noTP_regime_only",
-    "oos_ret_pct": -54.8,
-    "oos_max_dd_pct": -99.8,
-    "oos_liqs": 89,
-    "oos_win_rate": 25.2,
+    "oos_ret_pct": 321.7,
+    "oos_max_dd_pct": -93.1,
+    "oos_liqs": 35,
+    "oos_win_rate": 33.6,
     "oos_trades": 131
    },
    {
     "scope": "PORT",
     "variant": "E_atr2_TP5R_noStop_regime",
-    "oos_ret_pct": -72.4,
-    "oos_max_dd_pct": -99.5,
-    "oos_liqs": 89,
-    "oos_win_rate": 25.2,
+    "oos_ret_pct": 314.5,
+    "oos_max_dd_pct": -88.8,
+    "oos_liqs": 35,
+    "oos_win_rate": 33.6,
     "oos_trades": 131
    }
   ],
