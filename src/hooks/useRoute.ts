@@ -5,7 +5,8 @@ export type Tab = 'swing' | 'home' | 'agents' | 'activity' | 'calendar' | 'learn
 export type Mode = 'paper' | 'real'
 
 function parseTab(value: string | null): Tab {
-  if (value === 'agents' || value === 'activity' || value === 'calendar' || value === 'learning' || value === 'alerts' || value === 'home' || value === 'swing') return value
+  // 15 Dec 2026 (owner t199u): Home and Alert coins tabs removed from the app; old links fall back to Swing.
+  if (value === 'agents' || value === 'activity' || value === 'calendar' || value === 'learning' || value === 'swing') return value
   return 'swing' // 15 Dec 2026: BTC/ETH/SOL swing tab is the default (owner pivot)
 }
 
