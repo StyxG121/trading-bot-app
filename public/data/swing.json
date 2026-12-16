@@ -1,5 +1,5 @@
 {
- "as_of_vienna": "2026-12-16 09:19",
+ "as_of_vienna": "2026-12-16 11:06",
  "paper_only": true,
  "disclaimer": "Paper trading only. Signals, not financial advice. Nothing here is a sure thing.",
  "rule": "Daily close vs 50-day SMA, 2% buffer; bullish = long, bearish = short",
@@ -7,14 +7,15 @@
   "leverage": 10,
   "margin_frac": 0.1,
   "tp_r": 5.0,
-  "note": "Isolated margin: each position posts 10% of equity at 10x (notional 1x equity). No stop beyond liquidation; TP at 5R; exit on regime flip."
+  "exit_mode": "levels",
+  "note": "Isolated margin: each position posts 10% of equity at 10x (notional 1x equity). Stop loss and take profit from daily/weekly swing highs/lows (min 1:1.5 reward:risk, SL always inside liquidation); exit on regime flip."
  },
  "start_equity": 10000.0,
- "equity": 10051.85,
+ "equity": 10467.55,
  "cash": 9776.77,
  "coins": {
   "BTC": {
-   "price": 44490.19,
+   "price": 43763.79,
    "regime": "BEARISH",
    "prev_regime": "BEARISH",
    "changed": false,
@@ -24,7 +25,7 @@
    "position": "short"
   },
   "ETH": {
-   "price": 1388.04,
+   "price": 1366.97,
    "regime": "BEARISH",
    "prev_regime": "BEARISH",
    "changed": false,
@@ -34,7 +35,7 @@
    "position": "short"
   },
   "SOL": {
-   "price": 55.74,
+   "price": 55.14,
    "regime": "BEARISH",
    "prev_regime": "BEARISH",
    "changed": false,
@@ -50,42 +51,57 @@
    "side": "short",
    "entry": 45740.22,
    "entry_time_vienna": "2026-12-15T07:27:43+01:00",
-   "mark": 44490.19,
+   "mark": 43763.79,
    "leverage": 10,
    "margin": 1000.0,
    "notional": 10000.0,
    "liq_price": 50085.54090000001,
-   "tp_price": 24013.61549999997,
-   "upnl_usd": 273.29,
-   "upnl_pct_margin": 27.3
+   "tp_price": 41624.49999999999,
+   "sl_price": 48430.78919999999,
+   "sl_level": "weekly swing high 2022-03-27, 3 touches 48189.8 +0.5%",
+   "tp_level": "daily swing low 2024-01-12, 2 touches 41500 +0.3%",
+   "rr": 1.53,
+   "sl_capped": false,
+   "upnl_usd": 432.1,
+   "upnl_pct_margin": 43.2
   },
   {
    "coin": "ETH",
    "side": "short",
    "entry": 1384.6,
    "entry_time_vienna": "2026-12-15T07:27:43+01:00",
-   "mark": 1388.04,
+   "mark": 1366.97,
    "leverage": 10,
    "margin": 992.8,
    "notional": 9928.0,
    "liq_price": 1516.1370000000002,
-   "tp_price": 726.9149999999986,
-   "upnl_usd": -24.67,
-   "upnl_pct_margin": -2.5
+   "tp_price": 1273.7999699999998,
+   "sl_price": 1447.1999999999998,
+   "sl_level": "weekly swing high 2018-01-07, 4 touches 1440 +0.5%",
+   "tp_level": "daily swing low 2021-02-01 1269.99 +0.3%",
+   "rr": 1.77,
+   "sl_capped": false,
+   "upnl_usd": 126.41,
+   "upnl_pct_margin": 12.7
   },
   {
    "coin": "SOL",
    "side": "short",
    "entry": 55.89,
    "entry_time_vienna": "2026-12-15T07:27:43+01:00",
-   "mark": 55.74,
+   "mark": 55.14,
    "leverage": 10,
    "margin": 985.65,
    "notional": 9856.52,
    "liq_price": 61.19955000000001,
-   "tp_price": 29.342249999999957,
-   "upnl_usd": 26.45,
-   "upnl_pct_margin": 2.7
+   "tp_price": 51.383689999999994,
+   "sl_price": 58.671899999999994,
+   "sl_level": "weekly swing high 2021-05-16, 2 touches 58.38 +0.5%",
+   "tp_level": "daily swing low 2023-11-21, 2 touches 51.23 +0.3%",
+   "rr": 1.62,
+   "sl_capped": false,
+   "upnl_usd": 132.27,
+   "upnl_pct_margin": 13.4
   }
  ],
  "closed": [],
@@ -93,7 +109,7 @@
   "closed_trades": 0,
   "win_rate": null,
   "liquidations": 0,
-  "net_pnl_usd": 51.85
+  "net_pnl_usd": 467.55
  },
  "equity_curve": [
   {
@@ -151,6 +167,10 @@
   {
    "t": "2026-12-16 09:19",
    "equity": 10051.85
+  },
+  {
+   "t": "2026-12-16 11:06",
+   "equity": 10467.55
   }
  ],
  "backtest": {
