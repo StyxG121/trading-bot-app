@@ -120,12 +120,15 @@ export function SwingScreen() {
   const equity = num(d?.equity)
   const start = num(d?.start_equity)
   const bt = obj(d?.backtest)
-  const lev = rows(bt.leverage).filter((r) => str(r.exit) === 'owner_tp5R_liq')
+  const sessionLev = rows(bt.session_leverage)
+  const lev = sessionLev.length > 0 ? sessionLev : rows(bt.leverage).filter((r) => str(r.exit) === 'owner_tp5R_liq')
+  const isSession = str(d?.strategy) === 'session'
+  const realized = num(summary.realized_pnl_usd) ?? closed.reduce((a, t) => a + (num(t.pnl_usd) ?? 0), 0)
 
   return (
     <div className="space-y-6 px-4 pt-2 pb-6">
       <div>
-        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8e9890] uppercase">BTC · ETH · SOL swing</p>
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8e9890] uppercase">BTC · ETH · SOL {isSession ? 'session trades' : 'swing'}</p>
         <p className={`mt-1 text-3xl font-semibold tabular-nums ${tone(equity != null && start != null ? equity - start : null)}`}>{usd(equity)}</p>
         <p className="mt-1 text-xs text-[#8e9890]">
           Paper account · start {usd(start, 0)} · {num(setup.leverage) ?? '—'}x isolated
@@ -141,12 +144,12 @@ export function SwingScreen() {
           {error}
         </p>
       ) : null}
-      {!d && !error ? <p className="text-sm text-[#8e9890]">Loading swing data…</p> : null}
+      {!d && !error ? <p className="text-sm text-[#8e9890]">Loading trades…</p> : null}
 
       {d ? (
         <>
           <section>
-            <h2 className="text-[15px] font-semibold">Regime</h2>
+            <h2 className="text-[15px] font-semibold">{isSession ? 'Session levels' : 'Regime'}</h2>
             <div className="mt-2 grid grid-cols-3 gap-2">
               {['BTC', 'ETH', 'SOL'].map((c) => {
                 const k = obj(coins[c])
@@ -154,11 +157,23 @@ export function SwingScreen() {
                 return (
                   <div key={c} className="rounded-2xl bg-[#141716] px-3 py-2.5 ring-1 ring-white/6">
                     <p className="text-xs font-semibold">{c}</p>
-                    <p className={`mt-0.5 text-sm font-semibold ${regimeTone(r)}`}>{r ?? '—'}</p>
-                    <p className="mt-0.5 text-[11px] text-[#8e9890] tabular-nums">{px(num(k.price))}</p>
-                    <p className="text-[10px] text-[#6f7872] tabular-nums">
-                      {str(k.level_name) ?? 'MA'} {px(num(k.level))} · {signed(num(k.dist_pct), '%')}
-                    </p>
+                    {isSession ? (
+                      <>
+                        <p className="mt-0.5 text-sm font-semibold tabular-nums">{px(num(k.price))}</p>
+                        <p className="mt-0.5 text-[10px] text-[#8e9890]">{str(k.ref_session) ?? '—'} session</p>
+                        <p className="text-[10px] text-[#6f7872] tabular-nums">
+                          H {px(num(k.ref_high))} · L {px(num(k.ref_low))}
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className={`mt-0.5 text-sm font-semibold ${regimeTone(r)}`}>{r ?? '—'}</p>
+                        <p className="mt-0.5 text-[11px] text-[#8e9890] tabular-nums">{px(num(k.price))}</p>
+                        <p className="text-[10px] text-[#6f7872] tabular-nums">
+                          {str(k.level_name) ?? 'MA'} {px(num(k.level))} · {signed(num(k.dist_pct), '%')}
+                        </p>
+                      </>
+                    )}
                   </div>
                 )
               })}
@@ -229,7 +244,7 @@ export function SwingScreen() {
                   ['Closed', String(num(summary.closed_trades) ?? 0)],
                   ['Win rate', num(summary.win_rate) == null ? '—' : `${num(summary.win_rate)!.toFixed(1)}%`],
                   ['Liquidations', String(num(summary.liquidations) ?? 0)],
-                  ['Net', `${signed(num(summary.net_pnl_usd))}`],
+                  ['Realized', `${signed(realized)}`],
                 ] as [string, string][]
               ).map(([label, value]) => (
                 <div key={label}>
@@ -251,12 +266,16 @@ export function SwingScreen() {
                           <span className="ml-1 text-[11px] font-medium text-[#c5cdc6]">{num(t.leverage) ?? '—'}x</span>
                         </p>
                         <p className="mt-0.5 text-[11px] text-[#8e9890] tabular-nums">
-                          {shortT(t.entry_time_vienna)} → {shortT(t.exit_time_vienna)} · {px(num(t.entry))} → {px(num(t.exit))} · {str(t.reason) ?? ''}
+                          {shortT(t.entry_time_vienna)} → {shortT(t.exit_time_vienna)} · {px(num(t.entry))} → {px(num(t.exit))}
+                        </p>
+                        <p className="text-[10px] text-[#6f7872]">
+                          {str(t.reason) ?? ''}
+                          {str(t.strategy) ? ` · ${str(t.strategy)}` : ''}
                         </p>
                       </div>
                       <div className={`shrink-0 text-right tabular-nums ${tone(num(t.pnl_usd))}`}>
-                        <p className="text-sm font-semibold">{signed(num(t.pnl_usd))}</p>
-                        <p className="text-[11px]">{signed(num(t.ret_acct_pct), '%')}</p>
+                        <p className="text-sm font-semibold">{signed(num(t.pnl_usd))} $</p>
+                        <p className="text-[11px]">{signed(num(t.ret_margin_pct) ?? num(t.ret_acct_pct), '%')}{num(t.ret_margin_pct) != null ? ' of margin' : ''}</p>
                       </div>
                     </li>
                   ))}
@@ -268,6 +287,7 @@ export function SwingScreen() {
           {lev.length > 0 ? (
             <section>
               <h2 className="text-[15px] font-semibold">Backtest by leverage (held-out {str(bt.held_out) ?? ''})</h2>
+              {str(bt.generated_vienna) ? <p className="mt-0.5 text-[10px] text-[#6f7872]">updated {str(bt.generated_vienna)} Vienna</p> : null}
               <div className="mt-2 overflow-hidden rounded-2xl bg-[#141716] ring-1 ring-white/6">
                 <table className="w-full text-[11px] tabular-nums">
                   <thead className="text-[#8e9890]">
@@ -275,23 +295,27 @@ export function SwingScreen() {
                       <th className="px-3 py-1.5 text-left font-semibold">Lev</th>
                       <th className="px-2 py-1.5 text-right font-semibold">Return</th>
                       <th className="px-2 py-1.5 text-right font-semibold">Max DD</th>
-                      <th className="px-3 py-1.5 text-right font-semibold">Liq.</th>
+                      <th className="px-2 py-1.5 text-right font-semibold">Liq.</th>
+                      {sessionLev.length > 0 ? <th className="px-2 py-1.5 text-right font-semibold">Win</th> : null}
+                      {sessionLev.length > 0 ? <th className="px-3 py-1.5 text-right font-semibold">Trades/day</th> : null}
                     </tr>
                   </thead>
                   <tbody>
                     {lev.map((r, i) => (
                       <tr key={i} className="border-t border-white/5">
                         <td className="px-3 py-1.5">{num(r.lev)}x</td>
-                        <td className={`px-2 py-1.5 text-right ${tone(num(r.oos_ret_pct))}`}>{signed(num(r.oos_ret_pct), '%')}</td>
-                        <td className="px-2 py-1.5 text-right">{signed(num(r.oos_max_dd_pct), '%')}</td>
-                        <td className="px-3 py-1.5 text-right">{num(r.oos_liqs) ?? '—'}</td>
+                        <td className={`px-2 py-1.5 text-right ${tone(num(r.ret_pct) ?? num(r.oos_ret_pct))}`}>{signed(num(r.ret_pct) ?? num(r.oos_ret_pct), '%')}</td>
+                        <td className="px-2 py-1.5 text-right">{signed(num(r.max_dd_pct) ?? num(r.oos_max_dd_pct), '%')}</td>
+                        <td className="px-2 py-1.5 text-right">{num(r.liqs) ?? num(r.oos_liqs) ?? '—'}</td>
+                        {sessionLev.length > 0 ? <td className="px-2 py-1.5 text-right">{num(r.win_rate) == null ? '—' : `${num(r.win_rate)}%`}</td> : null}
+                        {sessionLev.length > 0 ? <td className="px-3 py-1.5 text-right">{num(r.trades_per_day) ?? '—'}</td> : null}
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
               <p className="mt-2 text-[11px] leading-snug text-[#6f7872]">
-                BTC+ETH+SOL portfolio, owner's exit (TP 5R, exit on regime flip), 10% margin per position. Past results do not guarantee future results.
+                {str(bt.note) ?? "BTC+ETH+SOL portfolio, 10% margin per position."} Past results do not guarantee future results.
               </p>
             </section>
           ) : null}

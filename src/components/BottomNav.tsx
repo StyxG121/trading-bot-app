@@ -2,7 +2,7 @@ import { ArrowLeftRight, Bitcoin, CalendarDays, GraduationCap, Radar } from 'luc
 import type { Tab } from '../hooks/useRoute.ts'
 
 const TABS: { id: Tab; label: string; icon: typeof Bitcoin }[] = [
-  { id: 'swing', label: 'Swing', icon: Bitcoin },
+  { id: 'swing', label: 'Trades', icon: Bitcoin },
   { id: 'agents', label: 'Agents', icon: Radar },
   { id: 'activity', label: 'Activity', icon: ArrowLeftRight },
   { id: 'calendar', label: 'Calendar', icon: CalendarDays },
