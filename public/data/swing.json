@@ -1,5 +1,5 @@
 {
- "as_of_vienna": "2026-12-16 13:00",
+ "as_of_vienna": "2026-12-16 13:25",
  "paper_only": true,
  "strategy": "session",
  "disclaimer": "Paper trading only. Signals, not financial advice. Nothing here is a sure thing.",
@@ -11,25 +11,25 @@
   "note": "Isolated margin: each trade posts 10% of equity at 1x. Stop just beyond the sweep wick, take profit at 2R, 8h time stop. Stop always inside liquidation."
  },
  "start_equity": 10000.0,
- "equity": 10302.2,
- "cash": 10304.04,
+ "equity": 10303.29,
+ "cash": 10300.96,
  "coins": {
   "BTC": {
-   "price": 43927.7,
+   "price": 44055.1,
    "ref_session": "Asia",
    "ref_high": 45227.2,
    "ref_low": 43907.2,
    "position": "long"
   },
   "ETH": {
-   "price": 1373.66,
+   "price": 1372.18,
    "ref_session": "Asia",
    "ref_high": 1414.97,
    "ref_low": 1375.23,
-   "position": "long"
+   "position": "flat"
   },
   "SOL": {
-   "price": 55.29,
+   "price": 55.34,
    "ref_session": "Asia",
    "ref_high": 56.2,
    "ref_low": 54.71,
@@ -42,7 +42,7 @@
    "side": "long",
    "entry": 43955.6,
    "entry_time_vienna": "2026-12-16T13:00:00+01:00",
-   "mark": 43927.7,
+   "mark": 44055.1,
    "leverage": 1.0,
    "margin": 1030.55,
    "notional": 1030.55,
@@ -53,30 +53,29 @@
    "sl_level": "beyond the Asia session sweep wick",
    "tp_level": "2R target",
    "rr": 2.0,
-   "upnl_usd": -0.65,
-   "upnl_pct_margin": -0.1
-  },
-  {
-   "coin": "ETH",
-   "side": "long",
-   "entry": 1375.25,
-   "entry_time_vienna": "2026-12-16T13:00:00+01:00",
-   "mark": 1373.66,
-   "leverage": 1.0,
-   "margin": 1030.48,
-   "notional": 1030.48,
-   "liq_price": null,
-   "tp_price": 1380.751,
-   "sl_price": 1372.4995,
-   "sl_capped": false,
-   "sl_level": "beyond the Asia session sweep wick",
-   "tp_level": "2R target",
-   "rr": 2.0,
-   "upnl_usd": -1.19,
-   "upnl_pct_margin": -0.1
+   "upnl_usd": 2.33,
+   "upnl_pct_margin": 0.2
   }
  ],
  "closed": [
+  {
+   "coin": "ETH",
+   "side": "long",
+   "strategy": "session",
+   "entry_time_vienna": "2026-12-16T13:00:00+01:00",
+   "exit_time_vienna": "2026-12-16T13:00:00+01:00",
+   "entry": 1375.25,
+   "exit": 1372.4995,
+   "leverage": 1.0,
+   "margin": 1030.4766133400778,
+   "liq": 0.0,
+   "tp": 1380.751,
+   "sl": 1372.4995,
+   "pnl_usd": -3.8107025161316845,
+   "ret_margin_pct": -0.36980000000000746,
+   "ret_acct_pct": -0.03698000000000074,
+   "reason": "SL"
+  },
   {
    "coin": "SOL",
    "side": "short",
@@ -133,12 +132,12 @@
   }
  ],
  "summary": {
-  "closed_trades": 3,
-  "win_rate": 66.7,
+  "closed_trades": 4,
+  "win_rate": 50.0,
   "liquidations": 0,
-  "realized_pnl_usd": 305.49,
-  "net_pnl_usd": 302.2,
-  "open_upnl_usd": -1.85
+  "realized_pnl_usd": 301.68,
+  "net_pnl_usd": 303.29,
+  "open_upnl_usd": 2.33
  },
  "equity_curve": [
   {
@@ -212,6 +211,10 @@
   {
    "t": "2026-12-16 13:00",
    "equity": 10302.2
+  },
+  {
+   "t": "2026-12-16 13:25",
+   "equity": 10303.29
   }
  ],
  "backtest": {
