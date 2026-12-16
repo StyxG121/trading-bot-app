@@ -123,12 +123,15 @@ export function SwingScreen() {
   const sessionLev = rows(bt.session_leverage)
   const lev = sessionLev.length > 0 ? sessionLev : rows(bt.leverage).filter((r) => str(r.exit) === 'owner_tp5R_liq')
   const isSession = str(d?.strategy) === 'session'
+  const isTrend = str(d?.strategy) === 'trend'
+  const ks = obj(setup.kill_switch)
   const realized = num(summary.realized_pnl_usd) ?? closed.reduce((a, t) => a + (num(t.pnl_usd) ?? 0), 0)
 
   return (
     <div className="space-y-6 px-4 pt-2 pb-6">
       <div>
-        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8e9890] uppercase">BTC · ETH · SOL {isSession ? 'session trades' : 'swing'}</p>
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8e9890] uppercase">BTC · ETH · SOL {isTrend ? 'trend trades' : isSession ? 'session trades' : 'swing'}</p>
+        {isTrend && str(d?.strategy_name) ? <p className="mt-0.5 text-xs font-medium text-[#c5cdc6]">{str(d?.strategy_name)}</p> : null}
         <p className={`mt-1 text-3xl font-semibold tabular-nums ${tone(equity != null && start != null ? equity - start : null)}`}>{usd(equity)}</p>
         <p className="mt-1 text-xs text-[#8e9890]">
           Paper account · start {usd(start, 0)} · {num(setup.leverage) ?? '—'}x isolated
@@ -149,7 +152,7 @@ export function SwingScreen() {
       {d ? (
         <>
           <section>
-            <h2 className="text-[15px] font-semibold">{isSession ? 'Session levels' : 'Regime'}</h2>
+            <h2 className="text-[15px] font-semibold">{isTrend ? 'Trend direction' : isSession ? 'Session levels' : 'Regime'}</h2>
             <div className="mt-2 grid grid-cols-3 gap-2">
               {['BTC', 'ETH', 'SOL'].map((c) => {
                 const k = obj(coins[c])
@@ -157,7 +160,13 @@ export function SwingScreen() {
                 return (
                   <div key={c} className="rounded-2xl bg-[#141716] px-3 py-2.5 ring-1 ring-white/6">
                     <p className="text-xs font-semibold">{c}</p>
-                    {isSession ? (
+                    {isTrend ? (
+                      <>
+                        <p className={`mt-0.5 text-sm font-semibold ${str(k.trend) === 'UP' ? 'text-[#7ee2a8]' : str(k.trend) === 'DOWN' ? 'text-[#ff8a94]' : 'text-[#c5cdc6]'}`}>{str(k.trend) ?? '—'}</p>
+                        <p className="mt-0.5 text-[11px] text-[#8e9890] tabular-nums">{px(num(k.price))}</p>
+                        <p className="text-[10px] text-[#6f7872]">{str(k.position) ?? 'flat'}</p>
+                      </>
+                    ) : isSession ? (
                       <>
                         <p className="mt-0.5 text-sm font-semibold tabular-nums">{px(num(k.price))}</p>
                         <p className="mt-0.5 text-[10px] text-[#8e9890]">{str(k.ref_session) ?? '—'} session</p>
@@ -179,6 +188,7 @@ export function SwingScreen() {
               })}
             </div>
             <p className="mt-2 text-[11px] leading-snug text-[#6f7872]">{str(d.rule) ?? ''}</p>
+            {isTrend && str(ks.status) ? <p className="mt-1 text-[11px] text-[#8e9890]">Kill switch: {str(ks.status)}</p> : null}
           </section>
 
           <section>
@@ -297,7 +307,7 @@ export function SwingScreen() {
                       <th className="px-2 py-1.5 text-right font-semibold">Max DD</th>
                       <th className="px-2 py-1.5 text-right font-semibold">Liq.</th>
                       {sessionLev.length > 0 ? <th className="px-2 py-1.5 text-right font-semibold">Win</th> : null}
-                      {sessionLev.length > 0 ? <th className="px-3 py-1.5 text-right font-semibold">Trades/day</th> : null}
+                      {sessionLev.length > 0 ? <th className="px-3 py-1.5 text-right font-semibold">{isTrend ? 'Trades/mo' : 'Trades/day'}</th> : null}
                     </tr>
                   </thead>
                   <tbody>
@@ -308,7 +318,7 @@ export function SwingScreen() {
                         <td className="px-2 py-1.5 text-right">{signed(num(r.max_dd_pct) ?? num(r.oos_max_dd_pct), '%')}</td>
                         <td className="px-2 py-1.5 text-right">{num(r.liqs) ?? num(r.oos_liqs) ?? '—'}</td>
                         {sessionLev.length > 0 ? <td className="px-2 py-1.5 text-right">{num(r.win_rate) == null ? '—' : `${num(r.win_rate)}%`}</td> : null}
-                        {sessionLev.length > 0 ? <td className="px-3 py-1.5 text-right">{num(r.trades_per_day) ?? '—'}</td> : null}
+                        {sessionLev.length > 0 ? <td className="px-3 py-1.5 text-right">{num(r.trades_per_day) ?? num(r.trades_per_month) ?? '—'}</td> : null}
                       </tr>
                     ))}
                   </tbody>
