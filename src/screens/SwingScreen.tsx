@@ -190,9 +190,23 @@ export function SwingScreen() {
                       </p>
                       <p className="text-[11px] tabular-nums">
                         <span className="text-[#ff5c6a]">liquidation {px(num(p.liq_price))}</span>
+                        {num(p.sl_price) != null ? (
+                          <>
+                            <span className="text-[#6f7872]"> · </span>
+                            <span className="text-[#ff9f43]">stop loss {px(num(p.sl_price))}</span>
+                          </>
+                        ) : null}
                         <span className="text-[#6f7872]"> · </span>
                         <span className="text-[#3dff7a]">take profit {px(num(p.tp_price))}</span>
                       </p>
+                      {str(p.sl_level) || str(p.tp_level) ? (
+                        <p className="text-[10px] leading-snug text-[#6f7872]">
+                          {str(p.sl_level) ? `SL: ${str(p.sl_level)}${p.sl_capped === true ? ' (capped inside liquidation)' : ''}` : ''}
+                          {str(p.sl_level) && str(p.tp_level) ? ' · ' : ''}
+                          {str(p.tp_level) ? `TP: ${str(p.tp_level)}` : ''}
+                          {num(p.rr) != null ? ` · R:R 1:${num(p.rr)}` : ''}
+                        </p>
+                      ) : null}
                     </li>
                   ))}
                 </ul>
