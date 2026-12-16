@@ -1,38 +1,38 @@
 {
- "as_of_vienna": "2026-12-16 14:01",
+ "as_of_vienna": "2026-12-16 14:05",
  "paper_only": true,
- "strategy": "session",
+ "strategy": "trend",
+ "strategy_name": "Trend (both): pullback to 4h EMA20, trend ride",
  "disclaimer": "Paper trading only. Signals, not financial advice. Nothing here is a sure thing.",
- "rule": "Session highs/lows (Asia 00-08, London 07-16, New York 13-21 UTC): when a 15m candle sweeps the last session's high/low and closes back inside, trade the reversal",
+ "rule": "Direction: daily 50-day SMA trend and the weekly 20-week SMA agree. Long only in an uptrend, short only in a downtrend, flat otherwise. Trend (both): pullback to 4h EMA20, trend ride",
  "setup": {
-  "leverage": 1,
+  "leverage": 5.0,
   "margin_frac": 0.1,
-  "exit_mode": "session",
-  "note": "Isolated margin: each trade posts 10% of equity at 1x. Stop just beyond the sweep wick, take profit at 2R, 8h time stop. Stop always inside liquidation."
+  "exit_mode": "trend",
+  "kill_switch": {
+   "status": "ok",
+   "daily_limit_pct": 3.0,
+   "weekly_limit_pct": 6.0
+  },
+  "note": "Isolated margin: each trade posts 10% of equity at 5x. Kill switch: no new entries after a 3% day or 6% week loss (status: ok)."
  },
  "start_equity": 10000.0,
  "equity": 10304.35,
  "cash": 10304.35,
  "coins": {
   "BTC": {
-   "price": 44168.0,
-   "ref_session": "Asia",
-   "ref_high": 45227.2,
-   "ref_low": 43907.2,
+   "price": 44074.0,
+   "trend": "DOWN",
    "position": "flat"
   },
   "ETH": {
-   "price": 1378.19,
-   "ref_session": "Asia",
-   "ref_high": 1414.97,
-   "ref_low": 1375.23,
+   "price": 1375.34,
+   "trend": "DOWN",
    "position": "flat"
   },
   "SOL": {
-   "price": 55.27,
-   "ref_session": "Asia",
-   "ref_high": 56.2,
-   "ref_low": 54.71,
+   "price": 55.19,
+   "trend": "DOWN",
    "position": "flat"
   }
  },
@@ -134,8 +134,7 @@
   "win_rate": 60.0,
   "liquidations": 0,
   "realized_pnl_usd": 304.35,
-  "net_pnl_usd": 304.35,
-  "open_upnl_usd": 0.0
+  "net_pnl_usd": 304.35
  },
  "equity_curve": [
   {
@@ -221,78 +220,11 @@
   {
    "t": "2026-12-16 14:01",
    "equity": 10304.35
+  },
+  {
+   "t": "2026-12-16 14:05",
+   "equity": 10304.35
   }
  ],
- "backtest": {
-  "held_out": "2024-01-01 onward",
-  "generated_vienna": "2026-12-16 12:47",
-  "strategy": "session sweep reversal",
-  "params": {
-   "kind": "sweep",
-   "target": "r",
-   "r_mult": 2.0,
-   "buf": 0.0005,
-   "min_stop": 0.002,
-   "max_hold": 32,
-   "min_rr": 0.8
-  },
-  "note": "BTC+ETH+SOL 15m perps, isolated, 10% of equity margin per trade, taker 0.05% + slippage 0.02% per side (+0.03% on stops), real funding. Tuned on 2023, held-out 2024 onward. Equity/drawdown on closed trades.",
-  "session_leverage": [
-   {
-    "lev": 1,
-    "ret_pct": -39.0,
-    "max_dd_pct": -40.9,
-    "liqs": 0,
-    "win_rate": 31.4,
-    "trades": 7102,
-    "trades_per_day": 6.57,
-    "stops_capped": 0,
-    "final_equity": 6101.0
-   },
-   {
-    "lev": 3,
-    "ret_pct": -77.8,
-    "max_dd_pct": -79.7,
-    "liqs": 0,
-    "win_rate": 31.4,
-    "trades": 7102,
-    "trades_per_day": 6.57,
-    "stops_capped": 0,
-    "final_equity": 2225.0
-   },
-   {
-    "lev": 5,
-    "ret_pct": -92.1,
-    "max_dd_pct": -93.2,
-    "liqs": 0,
-    "win_rate": 31.4,
-    "trades": 7102,
-    "trades_per_day": 6.57,
-    "stops_capped": 0,
-    "final_equity": 789.0
-   },
-   {
-    "lev": 10,
-    "ret_pct": -99.5,
-    "max_dd_pct": -99.6,
-    "liqs": 0,
-    "win_rate": 31.4,
-    "trades": 7102,
-    "trades_per_day": 6.57,
-    "stops_capped": 2,
-    "final_equity": 52.0
-   },
-   {
-    "lev": 20,
-    "ret_pct": -100.0,
-    "max_dd_pct": -100.0,
-    "liqs": 0,
-    "win_rate": 31.4,
-    "trades": 7102,
-    "trades_per_day": 6.57,
-    "stops_capped": 14,
-    "final_equity": 0.0
-   }
-  ]
- }
+ "backtest": null
 }
