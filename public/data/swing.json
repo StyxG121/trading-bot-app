@@ -1,5 +1,5 @@
 {
- "as_of_vienna": "2026-12-16 14:33",
+ "as_of_vienna": "2026-12-16 14:34",
  "paper_only": true,
  "strategy": "trend",
  "strategy_name": "Trend BTC only (sma50): 20-bar breakout, trend ride",
@@ -21,17 +21,17 @@
  "cash": 10304.35,
  "coins": {
   "BTC": {
-   "price": 43874.3,
+   "price": 43876.3,
    "trend": "DOWN",
    "position": "flat"
   },
   "ETH": {
-   "price": 1371.44,
+   "price": 1371.42,
    "trend": "DOWN",
    "position": "flat"
   },
   "SOL": {
-   "price": 55.07,
+   "price": 55.08,
    "trend": "DOWN",
    "position": "flat"
   }
@@ -236,20 +236,24 @@
   {
    "t": "2026-12-16 14:33",
    "equity": 10304.35
+  },
+  {
+   "t": "2026-12-16 14:34",
+   "equity": 10304.35
   }
  ],
  "backtest": {
   "held_out": "2024-01-01 onward",
-  "generated_vienna": "2026-12-16 14:15",
-  "strategy": "Trend (both): pullback to 4h EMA20, trend ride",
+  "generated_vienna": "2026-12-16 14:34",
+  "strategy": "Trend BTC only (sma50): 20-bar breakout, trend ride",
   "params": {
-   "dir": "both",
-   "entry": "pb_ema",
+   "dir": "sma50",
+   "entry": "brk",
    "stop": "atr2.5",
    "tp": null,
    "be": 0.5,
    "time": null,
-   "flags": "NO_CONFIRM",
+   "flags": "VOL_SPIKE",
    "veto_at": 2,
    "rev": null,
    "rev_tp": 2.0
@@ -259,62 +263,62 @@
    {
     "lev": 1,
     "killed_entries": 0,
-    "ret_pct": 14.0,
-    "max_dd_pct": -8.0,
+    "ret_pct": 8.8,
+    "max_dd_pct": -1.7,
     "liqs": 0,
-    "win_rate": 27.0,
-    "trades": 141,
-    "trades_per_month": 4.0,
+    "win_rate": 36.8,
+    "trades": 57,
+    "trades_per_month": 1.6,
     "stops_capped": 0,
-    "final_equity": 11405.0
+    "final_equity": 10881.0
    },
    {
     "lev": 2,
     "killed_entries": 0,
-    "ret_pct": 27.8,
-    "max_dd_pct": -15.5,
+    "ret_pct": 18.0,
+    "max_dd_pct": -3.5,
     "liqs": 0,
-    "win_rate": 27.0,
-    "trades": 141,
-    "trades_per_month": 4.0,
+    "win_rate": 36.8,
+    "trades": 57,
+    "trades_per_month": 1.6,
     "stops_capped": 0,
-    "final_equity": 12781.0
+    "final_equity": 11798.0
    },
    {
     "lev": 3,
-    "killed_entries": 1,
-    "ret_pct": 41.4,
-    "max_dd_pct": -22.4,
+    "killed_entries": 0,
+    "ret_pct": 27.5,
+    "max_dd_pct": -5.2,
     "liqs": 0,
-    "win_rate": 27.1,
-    "trades": 140,
-    "trades_per_month": 3.9,
+    "win_rate": 36.8,
+    "trades": 57,
+    "trades_per_month": 1.6,
     "stops_capped": 0,
-    "final_equity": 14139.0
+    "final_equity": 12752.0
    },
    {
     "lev": 5,
-    "killed_entries": 3,
-    "ret_pct": 65.9,
-    "max_dd_pct": -34.7,
+    "killed_entries": 0,
+    "ret_pct": 47.6,
+    "max_dd_pct": -8.6,
     "liqs": 0,
-    "win_rate": 27.3,
-    "trades": 139,
-    "trades_per_month": 3.9,
-    "stops_capped": 1,
-    "final_equity": 16588.0
+    "win_rate": 36.8,
+    "trades": 57,
+    "trades_per_month": 1.6,
+    "stops_capped": 0,
+    "final_equity": 14761.0
    },
    {
     "lev": 10,
-    "killed_entries": 15,
-    "ret_pct": 75.3,
-    "max_dd_pct": -52.8,
+    "killed_entries": 0,
+    "ret_pct": 103.1,
+    "max_dd_pct": -16.8,
     "liqs": 0,
-    "win_rate": 27.3,
-    "trades": 132,
-    "trades_per_month": 3.7,
-    "stops_capped": 20,
-    "final_equity": 17526.0
+    "win_rate": 36.8,
+    "trades": 57,
+    "trades_per_month": 1.6,
+    "stops_capped": 0,
+    "final_equity": 20313.0
    }
   ]
  }
