@@ -1,5 +1,5 @@
 {
- "as_of_vienna": "2026-12-16 13:25",
+ "as_of_vienna": "2026-12-16 13:30",
  "paper_only": true,
  "strategy": "session",
  "disclaimer": "Paper trading only. Signals, not financial advice. Nothing here is a sure thing.",
@@ -11,53 +11,51 @@
   "note": "Isolated margin: each trade posts 10% of equity at 1x. Stop just beyond the sweep wick, take profit at 2R, 8h time stop. Stop always inside liquidation."
  },
  "start_equity": 10000.0,
- "equity": 10303.29,
- "cash": 10300.96,
+ "equity": 10304.35,
+ "cash": 10304.35,
  "coins": {
   "BTC": {
-   "price": 44055.1,
+   "price": 44104.1,
    "ref_session": "Asia",
    "ref_high": 45227.2,
    "ref_low": 43907.2,
-   "position": "long"
+   "position": "flat"
   },
   "ETH": {
-   "price": 1372.18,
+   "price": 1371.91,
    "ref_session": "Asia",
    "ref_high": 1414.97,
    "ref_low": 1375.23,
    "position": "flat"
   },
   "SOL": {
-   "price": 55.34,
+   "price": 55.27,
    "ref_session": "Asia",
    "ref_high": 56.2,
    "ref_low": 54.71,
    "position": "flat"
   }
  },
- "positions": [
+ "positions": [],
+ "closed": [
   {
    "coin": "BTC",
    "side": "long",
-   "entry": 43955.6,
+   "strategy": "session",
    "entry_time_vienna": "2026-12-16T13:00:00+01:00",
-   "mark": 44055.1,
+   "exit_time_vienna": "2026-12-16T13:15:00+01:00",
+   "entry": 43955.6,
+   "exit": 44131.422399999996,
    "leverage": 1.0,
-   "margin": 1030.55,
-   "notional": 1030.55,
-   "liq_price": null,
-   "tp_price": 44131.422399999996,
-   "sl_price": 43867.688799999996,
-   "sl_capped": false,
-   "sl_level": "beyond the Asia session sweep wick",
-   "tp_level": "2R target",
-   "rr": 2.0,
-   "upnl_usd": 2.33,
-   "upnl_pct_margin": 0.2
-  }
- ],
- "closed": [
+   "margin": 1030.5487517527006,
+   "liq": 0.0,
+   "tp": 44131.422399999996,
+   "sl": 43867.688799999996,
+   "pnl_usd": 2.67654121805205,
+   "ret_margin_pct": 0.2597199999999938,
+   "ret_acct_pct": 0.02597199999999938,
+   "reason": "TP"
+  },
   {
    "coin": "ETH",
    "side": "long",
@@ -132,12 +130,12 @@
   }
  ],
  "summary": {
-  "closed_trades": 4,
-  "win_rate": 50.0,
+  "closed_trades": 5,
+  "win_rate": 60.0,
   "liquidations": 0,
-  "realized_pnl_usd": 301.68,
-  "net_pnl_usd": 303.29,
-  "open_upnl_usd": 2.33
+  "realized_pnl_usd": 304.35,
+  "net_pnl_usd": 304.35,
+  "open_upnl_usd": 0.0
  },
  "equity_curve": [
   {
@@ -215,6 +213,10 @@
   {
    "t": "2026-12-16 13:25",
    "equity": 10303.29
+  },
+  {
+   "t": "2026-12-16 13:30",
+   "equity": 10304.35
   }
  ],
  "backtest": {
