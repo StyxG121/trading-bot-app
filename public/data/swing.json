@@ -1,62 +1,42 @@
 {
- "as_of_vienna": "2026-12-17 12:14",
+ "as_of_vienna": "2026-12-17 13:20",
  "paper_only": true,
  "strategy": "trend",
- "strategy_name": "Trend BTC only (sma50): 20-bar breakout, trend ride",
+ "strategy_name": "Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride",
  "disclaimer": "Paper trading only. Signals, not financial advice. Nothing here is a sure thing.",
- "rule": "Direction: daily close vs 50-day SMA (2% buffer). Long only in an uptrend, short only in a downtrend, flat otherwise. Trend BTC only (sma50): 20-bar breakout, trend ride",
+ "rule": "Direction: daily close vs 50-day SMA (2% buffer). Long only in an uptrend, short only in a downtrend, flat otherwise. Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride",
  "setup": {
   "leverage": 10.0,
   "margin_frac": 0.1,
   "exit_mode": "trend",
   "kill_switch": {
-   "status": "ok (stops new entries after a 3% daily or 6% weekly realized loss)",
+   "status": "ACTIVE: daily loss >= 3%",
    "daily_limit_pct": 3.0,
    "weekly_limit_pct": 6.0
   },
-  "note": "Isolated margin: each trade posts 10% of equity at 10x. Kill switch: no new entries after a 3% day or 6% week loss (status: ok (stops new entries after a 3% daily or 6% weekly realized loss))."
+  "note": "Isolated margin: each trade posts 10% of equity at 10x. Kill switch: no new entries after a 3% day or 6% week loss (status: ACTIVE: daily loss >= 3%)."
  },
  "start_equity": 10000.0,
- "equity": 9601.24,
- "cash": 10304.35,
+ "equity": 9608.38,
+ "cash": 9608.38,
  "coins": {
   "BTC": {
-   "price": 45742.5,
+   "price": 45723.4,
    "trend": "DOWN",
-   "position": "short"
+   "position": "flat"
   },
   "ETH": {
-   "price": 1435.8,
+   "price": 1439.54,
    "trend": "DOWN",
    "position": "flat"
   },
   "SOL": {
-   "price": 56.95,
+   "price": 57.12,
    "trend": "DOWN",
    "position": "flat"
   }
  },
- "positions": [
-  {
-   "coin": "BTC",
-   "side": "short",
-   "kind": "trend",
-   "entry": 42846.72,
-   "entry_time_vienna": "2026-12-16T17:00:00+01:00",
-   "mark": 45742.5,
-   "leverage": 10.0,
-   "margin": 1030.44,
-   "notional": 10304.35,
-   "liq_price": 46917.1584,
-   "sl_price": 45680.278020726706,
-   "tp_price": null,
-   "sl_capped": false,
-   "sl_level": "structure/ATR stop",
-   "tp_level": "NoneR",
-   "upnl_usd": -703.11,
-   "upnl_pct_margin": -68.2
-  }
- ],
+ "positions": [],
  "closed": [
   {
    "coin": "BTC",
@@ -154,7 +134,7 @@
   "win_rate": 60.0,
   "liquidations": 0,
   "realized_pnl_usd": 304.35,
-  "net_pnl_usd": -398.76
+  "net_pnl_usd": -391.62
  },
  "equity_curve": [
   {
@@ -312,6 +292,10 @@
   {
    "t": "2026-12-17 12:14",
    "equity": 9601.24
+  },
+  {
+   "t": "2026-12-17 13:20",
+   "equity": 9608.38
   }
  ],
  "backtest": {
