@@ -1,10 +1,10 @@
 {
- "as_of_vienna": "2026-12-19 17:51",
+ "as_of_vienna": "2026-12-19 17:53",
  "paper_only": true,
  "strategy": "trend",
- "strategy_name": "Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride + early 1h HL long (1.5R TP)",
+ "strategy_name": "Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride [NO_CONFIRM blocked] (1% risk-to-stop, max 1x eq notional)",
  "disclaimer": "Paper trading only. Signals, not financial advice. Nothing here is a sure thing.",
- "rule": "Direction: daily close vs 50-day SMA (2% buffer). Long only in an uptrend, short only in a downtrend, flat otherwise. Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride + early 1h HL long (1.5R TP)",
+ "rule": "Direction: daily close vs 50-day SMA (2% buffer). Long only in an uptrend, short only in a downtrend, flat otherwise. Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride [NO_CONFIRM blocked] (1% risk-to-stop, max 1x eq notional)",
  "setup": {
   "leverage": 10.0,
   "margin_frac": 0.1,
@@ -14,24 +14,24 @@
    "daily_limit_pct": 3.0,
    "weekly_limit_pct": 6.0
   },
-  "note": "Isolated margin: each trade posts 10% of equity at 10x. Kill switch: no new entries after a 3% day or 6% week loss (status: ok (stops new entries after a 3% daily or 6% weekly realized loss))."
+  "note": "1% risk-to-stop sizing (max 1x equity notional, 0.4%-8% stop bounds) at 10x isolated. Kill switch: no new entries after a 3% day or 6% week loss (status: ok (stops new entries after a 3% daily or 6% weekly realized loss))."
  },
  "start_equity": 10000.0,
  "equity": 9608.38,
  "cash": 9608.38,
  "coins": {
   "BTC": {
-   "price": 47169.6,
+   "price": 47198.5,
    "trend": "DOWN",
    "position": "flat"
   },
   "ETH": {
-   "price": 1561.83,
+   "price": 1562.81,
    "trend": "DOWN",
    "position": "flat"
   },
   "SOL": {
-   "price": 60.13,
+   "price": 60.17,
    "trend": "DOWN",
    "position": "flat"
   }
@@ -433,6 +433,10 @@
   },
   {
    "t": "2026-12-19 17:51",
+   "equity": 9608.38
+  },
+  {
+   "t": "2026-12-19 17:53",
    "equity": 9608.38
   }
  ],
