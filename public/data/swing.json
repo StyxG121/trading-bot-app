@@ -1,5 +1,5 @@
 {
- "as_of_vienna": "2026-12-20 19:00",
+ "as_of_vienna": "2026-12-20 21:19",
  "paper_only": true,
  "strategy": "trend",
  "strategy_name": "Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride [NO_CONFIRM blocked] (1% risk-to-stop, max 1x eq notional)",
@@ -17,27 +17,65 @@
   "note": "1% risk-to-stop sizing (max 1x equity notional, 0.4%-8% stop bounds) at 10x isolated. Kill switch: no new entries after a 3% day or 6% week loss (status: ok (stops new entries after a 3% daily or 6% weekly realized loss))."
  },
  "start_equity": 10000.0,
- "equity": 9601.75,
- "cash": 9601.75,
+ "equity": 9614.46,
+ "cash": 9614.46,
  "coins": {
   "BTC": {
-   "price": 46703.2,
+   "price": 46865.5,
    "trend": "DOWN",
    "position": "flat"
   },
   "ETH": {
-   "price": 1547.37,
+   "price": 1555.21,
    "trend": "DOWN",
    "position": "flat"
   },
   "SOL": {
-   "price": 60.08,
+   "price": 60.5,
    "trend": "DOWN",
    "position": "flat"
   }
  },
  "positions": [],
  "closed": [
+  {
+   "coin": "SOL",
+   "side": "long",
+   "strategy": "multitier (T3_scalp)",
+   "tier": "T3_scalp",
+   "entry_time_vienna": "2026-12-20T19:45:00+01:00",
+   "exit_time_vienna": "2026-12-20T21:00:00+01:00",
+   "entry": 60.02,
+   "exit": 60.53627252707723,
+   "leverage": 20,
+   "margin": 837.1992811890384,
+   "sl": 59.67581831528185,
+   "tp": null,
+   "pnl_usd": 130.92523700831137,
+   "ret_margin_pct": 15.63847938597891,
+   "reason": "TP",
+   "ret_acct_pct": 1.3626152869545538,
+   "r_multiple": 1.364
+  },
+  {
+   "coin": "ETH",
+   "side": "short",
+   "strategy": "multitier (T3_scalp)",
+   "tier": "T3_scalp",
+   "entry_time_vienna": "2026-12-20T19:15:00+01:00",
+   "exit_time_vienna": "2026-12-20T19:45:00+01:00",
+   "entry": 1544.93,
+   "exit": 1553.614440328478,
+   "leverage": 20,
+   "margin": 854.0584282465154,
+   "sl": 1553.614440328478,
+   "tp": null,
+   "pnl_usd": -118.223066300177,
+   "ret_margin_pct": -13.842503321804712,
+   "reason": "SL",
+   "ret_acct_pct": -1.23041638947758,
+   "r_multiple": -1.231
+  },
   {
    "coin": "SOL",
    "side": "long",
@@ -167,11 +205,11 @@
   }
  ],
  "summary": {
-  "closed_trades": 7,
-  "win_rate": 42.9,
+  "closed_trades": 9,
+  "win_rate": 44.4,
   "liquidations": 0,
-  "realized_pnl_usd": -398.25,
-  "net_pnl_usd": -398.25
+  "realized_pnl_usd": -385.54,
+  "net_pnl_usd": -385.54
  },
  "equity_curve": [
   {
@@ -517,12 +555,16 @@
   {
    "t": "2026-12-20 19:00",
    "equity": 9601.75
+  },
+  {
+   "t": "2026-12-20 21:19",
+   "equity": 9614.46
   }
  ],
  "backtest": {
   "held_out": "2024-01-01 onward",
-  "generated_vienna": "2026-12-19 17:36",
-  "strategy": "Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride + early 1h HL long (1.5R TP)",
+  "generated_vienna": "2026-12-20 19:00",
+  "strategy": "Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride [NO_CONFIRM blocked] (1% risk-to-stop, max 1x eq notional)",
   "params": {
    "dir": "sma50",
    "entry": "lh_hl",
@@ -530,75 +572,79 @@
    "tp": null,
    "be": 0.5,
    "time": null,
-   "flags": "none",
+   "flags": "NO_CONFIRM",
    "veto_at": 2,
    "rev": null,
    "rev_tp": 2.0,
-   "early_hl": "1h_eng_1atr",
+   "early_hl": null,
    "early_hl_tp": 1.5,
-   "min_adx": 18
+   "min_adx": null,
+   "risk_pct": 0.01,
+   "min_stop": 0.004,
+   "max_stop": 0.08,
+   "max_notional_eq": 1.0
   },
   "note": "BTC 4h, isolated, 10% of equity margin per trade, Hyperliquid costs (taker 0.045% + 0.02% slippage on market orders, maker 0.015% on take-profit limits, real hourly funding), kill switch on. Parameters were picked with hindsight from ~2,000 configs, so these held-out numbers flatter the strategy. Equity/drawdown on closed trades.",
   "session_leverage": [
    {
     "lev": 1,
     "killed_entries": 0,
-    "ret_pct": 10.0,
-    "max_dd_pct": -1.8,
+    "ret_pct": -1.9,
+    "max_dd_pct": -3.8,
     "liqs": 0,
-    "win_rate": 27.1,
-    "trades": 70,
-    "trades_per_month": 2.0,
+    "win_rate": 16.7,
+    "trades": 66,
+    "trades_per_month": 1.9,
     "stops_capped": 0,
-    "final_equity": 10999.0
+    "final_equity": 9812.0
    },
    {
     "lev": 2,
     "killed_entries": 0,
-    "ret_pct": 20.5,
-    "max_dd_pct": -3.6,
+    "ret_pct": -3.8,
+    "max_dd_pct": -7.5,
     "liqs": 0,
-    "win_rate": 27.1,
-    "trades": 70,
-    "trades_per_month": 2.0,
+    "win_rate": 16.7,
+    "trades": 66,
+    "trades_per_month": 1.9,
     "stops_capped": 0,
-    "final_equity": 12051.0
+    "final_equity": 9621.0
    },
    {
     "lev": 3,
     "killed_entries": 0,
-    "ret_pct": 31.5,
-    "max_dd_pct": -5.4,
+    "ret_pct": -5.7,
+    "max_dd_pct": -11.1,
     "liqs": 0,
-    "win_rate": 27.1,
-    "trades": 70,
-    "trades_per_month": 2.0,
+    "win_rate": 16.7,
+    "trades": 66,
+    "trades_per_month": 1.9,
     "stops_capped": 0,
-    "final_equity": 13153.0
+    "final_equity": 9427.0
    },
    {
     "lev": 5,
     "killed_entries": 0,
-    "ret_pct": 55.1,
-    "max_dd_pct": -8.9,
+    "ret_pct": -9.7,
+    "max_dd_pct": -18.0,
     "liqs": 0,
-    "win_rate": 27.1,
-    "trades": 70,
-    "trades_per_month": 2.0,
+    "win_rate": 16.7,
+    "trades": 66,
+    "trades_per_month": 1.9,
     "stops_capped": 0,
-    "final_equity": 15507.0
+    "final_equity": 9031.0
    },
    {
     "lev": 10,
     "killed_entries": 0,
-    "ret_pct": 121.7,
-    "max_dd_pct": -17.1,
+    "ret_pct": -19.8,
+    "max_dd_pct": -33.5,
     "liqs": 0,
-    "win_rate": 27.1,
-    "trades": 70,
-    "trades_per_month": 2.0,
+    "win_rate": 16.7,
+    "trades": 66,
+    "trades_per_month": 1.9,
     "stops_capped": 0,
-    "final_equity": 22173.0
+    "final_equity": 8017.0
    }
   ]
  }
