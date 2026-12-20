@@ -1,5 +1,5 @@
 {
- "as_of_vienna": "2026-12-20 12:52",
+ "as_of_vienna": "2026-12-20 13:18",
  "paper_only": true,
  "strategy": "trend",
  "strategy_name": "Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride [NO_CONFIRM blocked] (1% risk-to-stop, max 1x eq notional)",
@@ -17,26 +17,47 @@
   "note": "1% risk-to-stop sizing (max 1x equity notional, 0.4%-8% stop bounds) at 10x isolated. Kill switch: no new entries after a 3% day or 6% week loss (status: ok (stops new entries after a 3% daily or 6% weekly realized loss))."
  },
  "start_equity": 10000.0,
- "equity": 9608.38,
+ "equity": 9600.91,
  "cash": 9608.38,
  "coins": {
   "BTC": {
-   "price": 46474.6,
+   "price": 46455.5,
    "trend": "DOWN",
    "position": "flat"
   },
   "ETH": {
-   "price": 1550.46,
+   "price": 1551.12,
    "trend": "DOWN",
    "position": "flat"
   },
   "SOL": {
-   "price": 59.81,
+   "price": 59.82,
    "trend": "DOWN",
-   "position": "flat"
+   "position": "long"
   }
  },
- "positions": [],
+ "positions": [
+  {
+   "coin": "SOL",
+   "side": "long",
+   "kind": "multitier T1_swing",
+   "tier": "T1_swing",
+   "entry": 59.87,
+   "entry_time_vienna": "2026-12-20T13:00:00+01:00",
+   "mark": 59.82,
+   "leverage": 5,
+   "margin": 1006.42,
+   "notional": 5032.11,
+   "liq_price": 48.19535,
+   "sl_price": 58.72683460382041,
+   "tp_price": null,
+   "sl_capped": null,
+   "sl_level": "swing stop",
+   "tp_level": "trail",
+   "upnl_usd": -7.47,
+   "upnl_pct_margin": -0.7
+  }
+ ],
  "closed": [
   {
    "coin": "BTC",
@@ -152,7 +173,7 @@
   "win_rate": 50.0,
   "liquidations": 0,
   "realized_pnl_usd": -391.62,
-  "net_pnl_usd": -391.62
+  "net_pnl_usd": -399.09
  },
  "equity_curve": [
   {
@@ -482,6 +503,10 @@
   {
    "t": "2026-12-20 12:52",
    "equity": 9608.38
+  },
+  {
+   "t": "2026-12-20 13:18",
+   "equity": 9600.91
   }
  ],
  "backtest": {
