@@ -1,5 +1,5 @@
 {
- "as_of_vienna": "2026-12-21 19:06",
+ "as_of_vienna": "2026-12-21 21:21",
  "paper_only": true,
  "strategy": "trend",
  "strategy_name": "Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride [NO_CONFIRM blocked] (1% risk-to-stop, max 1x eq notional)",
@@ -17,26 +17,47 @@
   "note": "1% risk-to-stop sizing (max 1x equity notional, 0.4%-8% stop bounds) at 10x isolated. Kill switch: no new entries after a 3% day or 6% week loss (status: ok (stops new entries after a 3% daily or 6% weekly realized loss))."
  },
  "start_equity": 10000.0,
- "equity": 9338.67,
+ "equity": 9349.62,
  "cash": 9338.67,
  "coins": {
   "BTC": {
-   "price": 44869.7,
+   "price": 44737.2,
    "trend": "DOWN",
    "position": "flat"
   },
   "ETH": {
-   "price": 1480.19,
+   "price": 1474.78,
    "trend": "DOWN",
    "position": "flat"
   },
   "SOL": {
-   "price": 57.23,
+   "price": 57.1,
    "trend": "DOWN",
-   "position": "flat"
+   "position": "short"
   }
  },
- "positions": [],
+ "positions": [
+  {
+   "coin": "SOL",
+   "side": "short",
+   "kind": "multitier T3_scalp",
+   "tier": "T3_scalp",
+   "entry": 57.18,
+   "entry_time_vienna": "2026-12-21T21:00:00+01:00",
+   "mark": 57.1,
+   "leverage": 20,
+   "margin": 730.69,
+   "notional": 14613.82,
+   "liq_price": 59.753099999999996,
+   "sl_price": 57.545397598145634,
+   "tp_price": 56.63190360278155,
+   "sl_capped": null,
+   "sl_level": "swing stop",
+   "tp_level": "limit TP",
+   "upnl_usd": 10.95,
+   "upnl_pct_margin": 1.5
+  }
+ ],
  "closed": [
   {
    "coin": "SOL",
@@ -304,7 +325,7 @@
   "win_rate": 28.6,
   "liquidations": 0,
   "realized_pnl_usd": -661.33,
-  "net_pnl_usd": -661.33
+  "net_pnl_usd": -650.38
  },
  "equity_curve": [
   {
@@ -702,11 +723,15 @@
   {
    "t": "2026-12-21 19:06",
    "equity": 9338.67
+  },
+  {
+   "t": "2026-12-21 21:21",
+   "equity": 9349.62
   }
  ],
  "backtest": {
   "held_out": "2024-01-01 onward",
-  "generated_vienna": "2026-12-20 19:00",
+  "generated_vienna": "2026-12-21 19:06",
   "strategy": "Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride [NO_CONFIRM blocked] (1% risk-to-stop, max 1x eq notional)",
   "params": {
    "dir": "sma50",
