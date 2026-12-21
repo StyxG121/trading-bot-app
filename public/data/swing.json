@@ -1,5 +1,5 @@
 {
- "as_of_vienna": "2026-12-21 14:00",
+ "as_of_vienna": "2026-12-21 17:23",
  "paper_only": true,
  "strategy": "trend",
  "strategy_name": "Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride [NO_CONFIRM blocked] (1% risk-to-stop, max 1x eq notional)",
@@ -17,68 +17,103 @@
   "note": "1% risk-to-stop sizing (max 1x equity notional, 0.4%-8% stop bounds) at 10x isolated. Kill switch: no new entries after a 3% day or 6% week loss (status: ok (stops new entries after a 3% daily or 6% weekly realized loss))."
  },
  "start_equity": 10000.0,
- "equity": 9491.46,
- "cash": 9517.43,
+ "equity": 9338.67,
+ "cash": 9338.67,
  "coins": {
   "BTC": {
-   "price": 45097.1,
+   "price": 45188.9,
    "trend": "DOWN",
-   "position": "short"
+   "position": "flat"
   },
   "ETH": {
-   "price": 1488.31,
+   "price": 1481.16,
    "trend": "DOWN",
-   "position": "short"
+   "position": "flat"
   },
   "SOL": {
-   "price": 57.67,
+   "price": 57.75,
    "trend": "DOWN",
    "position": "flat"
   }
  },
- "positions": [
+ "positions": [],
+ "closed": [
+  {
+   "coin": "SOL",
+   "side": "short",
+   "strategy": "multitier (T3_scalp)",
+   "tier": "T3_scalp",
+   "entry_time_vienna": "2026-12-21T15:30:00+01:00",
+   "exit_time_vienna": "2026-12-21T15:45:00+01:00",
+   "entry": 57.63,
+   "exit": 57.63,
+   "leverage": 20,
+   "margin": 699.9716760797781,
+   "sl": 58.016073591737076,
+   "tp": null,
+   "pnl_usd": -18.19926357807423,
+   "ret_margin_pct": -2.5999999999999996,
+   "reason": "break-even/trail stop",
+   "ret_acct_pct": -0.18941034845119217,
+   "r_multiple": -0.194
+  },
   {
    "coin": "BTC",
    "side": "short",
-   "kind": "multitier T3_scalp",
+   "strategy": "multitier (T3_scalp)",
    "tier": "T3_scalp",
-   "entry": 45013.9,
-   "entry_time_vienna": "2026-12-21T13:15:00+01:00",
-   "mark": 45097.1,
+   "entry_time_vienna": "2026-12-21T15:30:00+01:00",
+   "exit_time_vienna": "2026-12-21T15:45:00+01:00",
+   "entry": 44998.6,
+   "exit": 44998.6,
    "leverage": 20,
-   "margin": 805.18,
-   "notional": 16103.67,
-   "liq_price": 47039.525499999996,
-   "sl_price": 45279.93657762404,
-   "tp_price": 44614.84513356395,
-   "sl_capped": null,
-   "sl_level": "swing stop",
-   "tp_level": "limit TP",
-   "upnl_usd": -40.23,
-   "upnl_pct_margin": -5.0
+   "margin": 830.5936460363916,
+   "sl": 45252.64598815297,
+   "tp": null,
+   "pnl_usd": -21.595434796946183,
+   "ret_margin_pct": -2.6,
+   "reason": "break-even/trail stop",
+   "ret_acct_pct": -0.22475628270874276,
+   "r_multiple": -0.23
+  },
+  {
+   "coin": "BTC",
+   "side": "short",
+   "strategy": "multitier (T3_scalp)",
+   "tier": "T3_scalp",
+   "entry_time_vienna": "2026-12-21T13:15:00+01:00",
+   "exit_time_vienna": "2026-12-21T15:00:00+01:00",
+   "entry": 45013.9,
+   "exit": 45279.93657762404,
+   "leverage": 20,
+   "margin": 805.1834495968731,
+   "sl": 45279.93657762404,
+   "tp": null,
+   "pnl_usd": -115.9077419044323,
+   "ret_margin_pct": -14.395196766955806,
+   "reason": "SL",
+   "ret_acct_pct": -1.2063194583740657,
+   "r_multiple": -1.218
   },
   {
    "coin": "ETH",
    "side": "short",
-   "kind": "multitier T3_scalp",
+   "strategy": "multitier (T3_scalp)",
    "tier": "T3_scalp",
-   "entry": 1490.47,
    "entry_time_vienna": "2026-12-21T13:45:00+01:00",
-   "mark": 1488.31,
+   "exit_time_vienna": "2026-12-21T14:45:00+01:00",
+   "entry": 1490.47,
+   "exit": 1490.47,
    "leverage": 20,
-   "margin": 891.88,
-   "notional": 17837.62,
-   "liq_price": 1557.54115,
-   "sl_price": 1498.4225412876287,
-   "tp_price": 1478.541188068557,
-   "sl_capped": null,
-   "sl_level": "swing stop",
-   "tp_level": "limit TP",
-   "upnl_usd": 14.26,
-   "upnl_pct_margin": 1.6
-  }
- ],
- "closed": [
+   "margin": 891.8808856853508,
+   "sl": 1498.4225412876287,
+   "tp": null,
+   "pnl_usd": -23.05024409028339,
+   "ret_margin_pct": -2.5844532,
+   "reason": "break-even/trail stop",
+   "ret_acct_pct": -0.23989733135606342,
+   "r_multiple": -0.242
+  },
   {
    "coin": "SOL",
    "side": "short",
@@ -265,11 +300,11 @@
   }
  ],
  "summary": {
-  "closed_trades": 10,
-  "win_rate": 40.0,
+  "closed_trades": 14,
+  "win_rate": 28.6,
   "liquidations": 0,
-  "realized_pnl_usd": -482.57,
-  "net_pnl_usd": -508.54
+  "realized_pnl_usd": -661.33,
+  "net_pnl_usd": -661.33
  },
  "equity_curve": [
   {
@@ -659,6 +694,10 @@
   {
    "t": "2026-12-21 14:00",
    "equity": 9491.46
+  },
+  {
+   "t": "2026-12-21 17:23",
+   "equity": 9338.67
   }
  ],
  "backtest": {
