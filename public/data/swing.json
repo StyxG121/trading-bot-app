@@ -1,5 +1,5 @@
 {
- "as_of_vienna": "2026-12-21 13:50",
+ "as_of_vienna": "2026-12-21 14:00",
  "paper_only": true,
  "strategy": "trend",
  "strategy_name": "Trend BTC only (sma50): confirmed 4h higher low / lower high + rejection, trend ride [NO_CONFIRM blocked] (1% risk-to-stop, max 1x eq notional)",
@@ -17,21 +17,21 @@
   "note": "1% risk-to-stop sizing (max 1x equity notional, 0.4%-8% stop bounds) at 10x isolated. Kill switch: no new entries after a 3% day or 6% week loss (status: ok (stops new entries after a 3% daily or 6% weekly realized loss))."
  },
  "start_equity": 10000.0,
- "equity": 9483.21,
+ "equity": 9491.46,
  "cash": 9517.43,
  "coins": {
   "BTC": {
-   "price": 45080.3,
+   "price": 45097.1,
    "trend": "DOWN",
    "position": "short"
   },
   "ETH": {
-   "price": 1489.64,
+   "price": 1488.31,
    "trend": "DOWN",
-   "position": "flat"
+   "position": "short"
   },
   "SOL": {
-   "price": 57.69,
+   "price": 57.67,
    "trend": "DOWN",
    "position": "flat"
   }
@@ -44,7 +44,7 @@
    "tier": "T3_scalp",
    "entry": 45013.9,
    "entry_time_vienna": "2026-12-21T13:15:00+01:00",
-   "mark": 45080.3,
+   "mark": 45097.1,
    "leverage": 20,
    "margin": 805.18,
    "notional": 16103.67,
@@ -54,8 +54,28 @@
    "sl_capped": null,
    "sl_level": "swing stop",
    "tp_level": "limit TP",
-   "upnl_usd": -34.22,
-   "upnl_pct_margin": -4.3
+   "upnl_usd": -40.23,
+   "upnl_pct_margin": -5.0
+  },
+  {
+   "coin": "ETH",
+   "side": "short",
+   "kind": "multitier T3_scalp",
+   "tier": "T3_scalp",
+   "entry": 1490.47,
+   "entry_time_vienna": "2026-12-21T13:45:00+01:00",
+   "mark": 1488.31,
+   "leverage": 20,
+   "margin": 891.88,
+   "notional": 17837.62,
+   "liq_price": 1557.54115,
+   "sl_price": 1498.4225412876287,
+   "tp_price": 1478.541188068557,
+   "sl_capped": null,
+   "sl_level": "swing stop",
+   "tp_level": "limit TP",
+   "upnl_usd": 14.26,
+   "upnl_pct_margin": 1.6
   }
  ],
  "closed": [
@@ -249,7 +269,7 @@
   "win_rate": 40.0,
   "liquidations": 0,
   "realized_pnl_usd": -482.57,
-  "net_pnl_usd": -516.79
+  "net_pnl_usd": -508.54
  },
  "equity_curve": [
   {
@@ -635,6 +655,10 @@
   {
    "t": "2026-12-21 13:50",
    "equity": 9483.21
+  },
+  {
+   "t": "2026-12-21 14:00",
+   "equity": 9491.46
   }
  ],
  "backtest": {
