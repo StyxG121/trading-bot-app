@@ -69,7 +69,7 @@ function shortTime(v: unknown): string {
   return `${Number(m[3])} ${months[Number(m[2]) - 1]} ${m[4]}:${m[5]}`
 }
 function tone(v: number | null): string {
-  return v == null || v === 0 ? 'text-[#f3f6f3]' : v < 0 ? 'text-[#ff5c6a]' : 'text-[#3dff7a]'
+  return v == null || v === 0 ? 'text-[#e8f4ff]' : v < 0 ? 'text-[#ff4d6d]' : 'text-[#3dff9a]'
 }
 function exitText(reason: string | null): string {
   switch (reason) {
@@ -113,15 +113,15 @@ export function AlertCoinsScreen() {
   const s = track?.summary ?? {}
   const pf = s.profit_factor
   return (
-    <div className="space-y-6 px-4 pt-2 pb-6">
+    <div className="hud-enter space-y-6 px-4 pt-2 pb-6 lg:px-6">
       <div>
-        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8e9890] uppercase">Alert coins</p>
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8aa0b8] uppercase">Alert coins</p>
         <p className="mt-1 text-3xl font-semibold">{track?.equity != null ? `${track.equity.toFixed(3)} SOL` : '—'}</p>
-        <p className="mt-1 text-xs text-[#8e9890]">
+        <p className="mt-1 text-xs text-[#8aa0b8]">
           Paper test track · separate from the main book{track?.asOf ? ` · ${track.asOf}` : ''}
         </p>
       </div>
-      <p className="rounded-2xl bg-[#221c10] px-3 py-2 text-xs leading-snug text-[#e7c27a]">
+      <p className="rounded-2xl bg-[#2a210c] px-3 py-2 text-xs leading-snug text-[#f0b429]">
         {track?.disclaimer ?? 'Paper test only. Alert coins are early-trend signals, never sure things.'}
       </p>
       {error ? (
@@ -129,13 +129,13 @@ export function AlertCoinsScreen() {
           {error}
         </p>
       ) : null}
-      {!track && !error ? <p className="text-sm text-[#8e9890]">Loading alert track…</p> : null}
+      {!track && !error ? <p className="text-sm text-[#8aa0b8]">Loading alert track…</p> : null}
 
       {track ? (
         <>
           <section>
             <h2 className="text-[15px] font-semibold">Summary (closed trades)</h2>
-            <dl className="mt-2 grid grid-cols-3 gap-x-2 gap-y-2 rounded-2xl bg-[#141716] px-3 py-2.5 ring-1 ring-white/6">
+            <dl className="mt-2 grid grid-cols-3 gap-x-2 gap-y-2 hud-panel rounded-2xl px-3 py-2.5 ring-1 ring-white/6">
               {(
                 [
                   ['Closed', num(s.n) == null ? '—' : String(s.n)],
@@ -150,22 +150,22 @@ export function AlertCoinsScreen() {
                 ] as [string, string][]
               ).map(([label, value]) => (
                 <div key={label}>
-                  <dt className="text-[10px] font-semibold tracking-wide text-[#8e9890] uppercase">{label}</dt>
-                  <dd className="mt-0.5 text-xs font-semibold tabular-nums text-[#f3f6f3]">{value}</dd>
+                  <dt className="text-[10px] font-semibold tracking-wide text-[#8aa0b8] uppercase">{label}</dt>
+                  <dd className="mt-0.5 text-xs font-semibold tabular-nums text-[#e8f4ff]">{value}</dd>
                 </div>
               ))}
             </dl>
             {Object.keys(track.bySignal).length > 0 ? (
               <ul className="mt-2 space-y-1">
                 {Object.entries(track.bySignal).map(([k, v]) => (
-                  <li key={k} className="text-[11px] text-[#8e9890]">
+                  <li key={k} className="text-[11px] text-[#8aa0b8]">
                     {k === 'alert' ? 'Alerts' : k === 'morning' ? 'Morning high-% picks' : k}: n {String(v.n ?? 0)} · win{' '}
                     {num(v.win_rate_pct) == null ? '—' : `${num(v.win_rate_pct)!.toFixed(0)}%`} · net {sol(num(v.net_sol))} SOL
                   </li>
                 ))}
               </ul>
             ) : null}
-            <p className="mt-2 text-[11px] leading-snug text-[#6f7872]">
+            <p className="mt-2 text-[11px] leading-snug text-[#6d8298]">
               {num(track.rules.size_pct) ?? 10}% of a {num(track.rules.bankroll_sol) ?? 10} SOL paper bankroll per entry · max{' '}
               {num(track.rules.max_open) ?? 6} open · costs {num(track.rules.cost_rt_pct) ?? 2.77}% round trip · same exits as the main bot
             </p>
@@ -173,9 +173,9 @@ export function AlertCoinsScreen() {
 
           <section>
             <h2 className="text-[15px] font-semibold">Open positions</h2>
-            <div className="mt-2 overflow-hidden rounded-2xl bg-[#141716] ring-1 ring-white/6">
+            <div className="mt-2 overflow-hidden hud-panel rounded-2xl ring-1 ring-white/6">
               {track.open.length === 0 ? (
-                <p className="px-3 py-6 text-center text-sm text-[#8e9890]">No open alert-coin positions</p>
+                <p className="px-3 py-6 text-center text-sm text-[#8aa0b8]">No open alert-coin positions</p>
               ) : (
                 <ul>
                   {track.open.map((p, i) => {
@@ -192,16 +192,16 @@ export function AlertCoinsScreen() {
                               (str(p.symbol) ?? '—')
                             )}
                           </p>
-                          <p className="mt-0.5 text-[11px] text-[#8e9890]">
+                          <p className="mt-0.5 text-[11px] text-[#8aa0b8]">
                             {shortTime(p.entry_vienna)} · mcap {mcap(num(p.entry_mcap))}
-                            <span className="text-[#6f7872]"> · </span>
-                            <span className="rounded-full bg-white/6 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#c5cdc6]">
+                            <span className="text-[#6d8298]"> · </span>
+                            <span className="rounded-full bg-white/6 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#c5d4e4]">
                               {(str(p.alert_types) ?? '—').replace('+', ' + ')}
                             </span>
-                            {p.backfilled ? <span className="ml-1 text-[10px] text-[#e7c27a]">· backfilled</span> : null}
-                            {p.path_missing ? <span className="ml-1 text-[10px] text-[#e7c27a]">· path data missing</span> : null}
-                            {p.tp0_done ? <span className="ml-1 text-[10px] text-[#3dff7a]">TP0 ✓</span> : null}
-                            {p.tp1_done ? <span className="ml-1 text-[10px] text-[#3dff7a]">TP1 ✓</span> : null}
+                            {p.backfilled ? <span className="ml-1 text-[10px] text-[#f0b429]">· backfilled</span> : null}
+                            {p.path_missing ? <span className="ml-1 text-[10px] text-[#f0b429]">· path data missing</span> : null}
+                            {p.tp0_done ? <span className="ml-1 text-[10px] text-[#3dff9a]">TP0 ✓</span> : null}
+                            {p.tp1_done ? <span className="ml-1 text-[10px] text-[#3dff9a]">TP1 ✓</span> : null}
                           </p>
                         </div>
                         <div className={`shrink-0 text-right tabular-nums ${tone(pl)}`}>
@@ -218,9 +218,9 @@ export function AlertCoinsScreen() {
 
           <section>
             <h2 className="text-[15px] font-semibold">Closed trades</h2>
-            <div className="mt-2 overflow-hidden rounded-2xl bg-[#141716] ring-1 ring-white/6">
+            <div className="mt-2 overflow-hidden hud-panel rounded-2xl ring-1 ring-white/6">
               {track.closed.length === 0 ? (
-                <p className="px-3 py-6 text-center text-sm text-[#8e9890]">No closed trades yet</p>
+                <p className="px-3 py-6 text-center text-sm text-[#8aa0b8]">No closed trades yet</p>
               ) : (
                 <ul>
                   {track.closed.map((t, i) => {
@@ -229,14 +229,14 @@ export function AlertCoinsScreen() {
                       <li key={str(t.id) ?? i} className="flex items-start justify-between gap-3 border-t border-white/5 px-3 py-2.5 first:border-t-0">
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold">{str(t.symbol) ?? '—'}</p>
-                          <p className="mt-0.5 text-[11px] text-[#8e9890]">
+                          <p className="mt-0.5 text-[11px] text-[#8aa0b8]">
                             {shortTime(t.entry_vienna)} → {shortTime(t.exit_vienna)}
-                            <span className="text-[#6f7872]"> · </span>
+                            <span className="text-[#6d8298]"> · </span>
                             {exitText(str(t.exit_reason))}
-                            <span className="text-[#6f7872]"> · </span>
+                            <span className="text-[#6d8298]"> · </span>
                             {(str(t.alert_types) ?? '—').replace('+', ' + ')}
-                            {t.backfilled ? <span className="ml-1 text-[10px] text-[#e7c27a]">· backfilled</span> : null}
-                            {t.path_missing ? <span className="ml-1 text-[10px] text-[#e7c27a]">· path data missing</span> : null}
+                            {t.backfilled ? <span className="ml-1 text-[10px] text-[#f0b429]">· backfilled</span> : null}
+                            {t.path_missing ? <span className="ml-1 text-[10px] text-[#f0b429]">· path data missing</span> : null}
                           </p>
                         </div>
                         <div className={`shrink-0 text-right tabular-nums ${tone(num(t.pnl_sol) ?? pl)}`}>
@@ -256,7 +256,7 @@ export function AlertCoinsScreen() {
               <h2 className="text-[15px] font-semibold">Not bought</h2>
               <ul className="mt-2 space-y-1">
                 {track.skipped.map((k, i) => (
-                  <li key={i} className="text-[11px] text-[#8e9890]">
+                  <li key={i} className="text-[11px] text-[#8aa0b8]">
                     {str(k.symbol) ?? '—'} · {shortTime(k.signal_vienna)} ·{' '}
                     {k.reason === 'SKIPPED_MAX_OPEN' ? 'max 6 open' : k.reason === 'MISSED_LATE' ? 'first price too late' : String(k.reason ?? '')}
                   </li>

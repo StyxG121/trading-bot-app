@@ -11,7 +11,7 @@ const TABS: { id: Tab; label: string; icon: typeof Bitcoin }[] = [
 
 export function BottomNav({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) => void }) {
   return (
-    <nav className="fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 border-t border-white/8 bg-[#050605]/95 backdrop-blur">
+    <nav className="fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2 border-t border-[#3de7ff]/15 bg-[#03070d]/88 backdrop-blur-xl lg:max-w-[1180px]">
       <div className="grid grid-cols-5 pb-[env(safe-area-inset-bottom)]">
         {TABS.map((item) => {
           const active = tab === item.id
@@ -22,7 +22,7 @@ export function BottomNav({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) =>
               type="button"
               aria-current={active ? 'page' : undefined}
               onClick={() => onChange(item.id)}
-              className={`flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium ${active ? 'text-[#3dff7a]' : 'text-[#8e9890]'}`}
+              className={`flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium tracking-wide ${active ? 'text-[#3de7ff]' : 'text-[#8aa0b8]'}`}
             >
               <Icon size={20} strokeWidth={active ? 2.4 : 1.8} aria-hidden />
               {item.label}

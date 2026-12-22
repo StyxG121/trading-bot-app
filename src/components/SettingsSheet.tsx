@@ -36,7 +36,7 @@ export function SettingsSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent title="Settings">
-        <label className="block text-xs font-medium text-[#8e9890]" htmlFor="data-url">
+        <label className="block text-xs font-medium text-[#8aa0b8]" htmlFor="data-url">
           Snapshot URL
         </label>
         <Input
@@ -48,7 +48,7 @@ export function SettingsSheet({
           onChange={(event) => setDraft(event.target.value)}
           placeholder="/data/snapshot.json"
         />
-        <p className="mt-1 text-[11px] break-all text-[#6f7872]">Using {url}</p>
+        <p className="mt-1 text-[11px] break-all text-[#6d8298]">Using {url}</p>
         <div className="mt-3 flex gap-2">
           <Button
             onClick={() => {
@@ -73,7 +73,7 @@ export function SettingsSheet({
         <div className="mt-5 flex items-center justify-between gap-3">
           <div>
             <p className="text-sm font-medium">Show USD</p>
-            <p className="text-[11px] text-[#8e9890]">SOL stays primary. USD comes from CoinGecko, then Jupiter.</p>
+            <p className="text-[11px] text-[#8aa0b8]">SOL stays primary. USD comes from CoinGecko, then Jupiter.</p>
           </div>
           <button
             type="button"
@@ -85,18 +85,18 @@ export function SettingsSheet({
               writeShowUsd(next)
               window.dispatchEvent(new Event('tb-usd-changed'))
             }}
-            className={`relative h-7 w-12 rounded-full ${showUsd ? 'bg-[#3dff7a]' : 'bg-white/15'}`}
+            className={`relative h-7 w-12 rounded-full ${showUsd ? 'bg-[#3dff9a]' : 'bg-white/15'}`}
           >
-            <span className={`absolute top-0.5 size-6 rounded-full bg-[#050605] transition-transform ${showUsd ? 'left-5' : 'left-0.5'}`} />
+            <span className={`absolute top-0.5 size-6 rounded-full bg-[#03070d] transition-transform ${showUsd ? 'left-5' : 'left-0.5'}`} />
           </button>
         </div>
 
         <div className="mt-5">
           <h3 className="text-sm font-semibold">Add to Home Screen</h3>
-          <p className="mt-1 text-xs leading-relaxed text-[#c5cdc6]">
+          <p className="mt-1 text-xs leading-relaxed text-[#c5d4e4]">
             iPhone: tap Share, then Add to Home Screen. The app opens full screen, without Safari’s toolbar.
           </p>
-          <p className="mt-2 text-xs leading-relaxed text-[#c5cdc6]">
+          <p className="mt-2 text-xs leading-relaxed text-[#c5d4e4]">
             Android: use the browser menu and choose Install app or Add to Home screen. It opens in standalone mode.
           </p>
           {install ? (

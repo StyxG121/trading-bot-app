@@ -14,17 +14,17 @@ export function TradeHistory({ trades, stats }: { trades: ClosedTradeView[]; sta
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-8 w-full items-center justify-between rounded-full bg-white/6 px-3 text-xs font-semibold text-[#f3f6f3] ring-1 ring-white/6"
+        className="flex h-8 w-full items-center justify-between rounded-full bg-white/6 px-3 text-xs font-semibold text-[#e8f4ff] ring-1 ring-white/6"
       >
         <span>Trade history</span>
-        <ChevronDown size={14} className={`text-[#9aa59b] transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown size={14} className={`text-[#8aa0b8] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open ? (
-        <div id={panelId} className="mt-2 overflow-hidden rounded-2xl bg-[#141716] ring-1 ring-white/6">
+        <div id={panelId} className="mt-2 overflow-hidden hud-panel rounded-2xl ring-1 ring-white/6">
           <StatsHeader stats={stats} />
-          <div className="max-h-64 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#3dff7a40_transparent]">
+          <div className="max-h-64 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#3dff9a40_transparent]">
             {trades.length === 0 ? (
-              <p className="px-3 py-6 text-center text-sm text-[#8e9890]">No closed trades yet</p>
+              <p className="px-3 py-6 text-center text-sm text-[#8aa0b8]">No closed trades yet</p>
             ) : (
               <ul>
                 {trades.map((trade) => (
@@ -52,8 +52,8 @@ function StatsHeader({ stats }: { stats: ClosedStatsView }) {
     <dl className="grid grid-cols-3 gap-x-2 gap-y-2 border-b border-white/6 px-3 py-2.5">
       {items.map(([label, value]) => (
         <div key={label}>
-          <dt className="text-[10px] font-semibold tracking-wide text-[#8e9890] uppercase">{label}</dt>
-          <dd className="mt-0.5 text-xs font-semibold tabular-nums text-[#f3f6f3]">{value}</dd>
+          <dt className="text-[10px] font-semibold tracking-wide text-[#8aa0b8] uppercase">{label}</dt>
+          <dd className="mt-0.5 text-xs font-semibold tabular-nums text-[#e8f4ff]">{value}</dd>
         </div>
       ))}
     </dl>
@@ -61,21 +61,21 @@ function StatsHeader({ stats }: { stats: ClosedStatsView }) {
 }
 
 function HistoryRow({ trade }: { trade: ClosedTradeView }) {
-  const tone = trade.netSol == null && trade.netPct == null ? 'text-[#f3f6f3]' : (trade.netSol ?? trade.netPct ?? 0) < 0 ? 'text-[#ff5c6a]' : 'text-[#3dff7a]'
+  const tone = trade.netSol == null && trade.netPct == null ? 'text-[#e8f4ff]' : (trade.netSol ?? trade.netPct ?? 0) < 0 ? 'text-[#ff4d6d]' : 'text-[#3dff9a]'
   const when = shortVienna(trade.exitLabel) ?? trade.exitLabel ?? '—'
   return (
-    <li className="flex items-start justify-between gap-3 border-t border-white/5 px-3 py-2.5 first:border-t-0">
+    <li className="hud-row flex items-start justify-between gap-3 border-t border-white/5 px-3 py-2.5 first:border-t-0">
       <div className="min-w-0">
         <p className="truncate text-sm font-semibold">{trade.token}</p>
-        <p className="mt-0.5 text-[11px] text-[#8e9890]">
+        <p className="mt-0.5 text-[11px] text-[#8aa0b8]">
           {when}
-          <span className="text-[#6f7872]"> · </span>
+          <span className="text-[#6d8298]"> · </span>
           <span>{exitLabel(trade.exitCode)}</span>
-          {trade.kind === 'partial' ? <span className="text-[#6f7872]"> · half</span> : null}
+          {trade.kind === 'partial' ? <span className="text-[#6d8298]"> · half</span> : null}
           {trade.rulesVersion ? (
             <>
-              <span className="text-[#6f7872]"> · </span>
-              <span className="rounded-full bg-white/6 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#c5cdc6] uppercase">
+              <span className="text-[#6d8298]"> · </span>
+              <span className="rounded-full bg-white/6 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#c5d4e4] uppercase">
                 {trade.rulesVersion}
               </span>
             </>

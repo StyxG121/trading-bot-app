@@ -2,6 +2,14 @@
 
 @theme {
   --font-sans: 'Geist Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-hud-bg: #03070d;
+  --color-hud-cyan: #3de7ff;
+  --color-hud-emerald: #3dff9a;
+  --color-hud-amber: #f0b429;
+  --color-hud-crimson: #ff4d6d;
+  --color-hud-text: #e8f4ff;
+  --color-hud-muted: #8aa0b8;
 }
 
 html,
@@ -11,14 +19,14 @@ body,
 }
 
 html {
-  background: #050605;
+  background: #03070d;
   color-scheme: dark;
 }
 
 body {
   margin: 0;
-  background: #050605;
-  color: #f3f6f3;
+  background: #03070d;
+  color: #e8f4ff;
   font-family: var(--font-sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -36,8 +44,8 @@ button {
 }
 
 ::selection {
-  background: #3dff7a;
-  color: #04140a;
+  background: #3de7ff;
+  color: #031018;
 }
 
 * {
@@ -46,6 +54,283 @@ button {
 
 #root {
   min-height: 100dvh;
+}
+
+.tabular-nums,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  background:
+    radial-gradient(1200px 520px at 50% -10%, rgba(61, 231, 255, 0.12), transparent 55%),
+    radial-gradient(800px 420px at 100% 20%, rgba(61, 255, 154, 0.05), transparent 50%),
+    radial-gradient(700px 380px at 0% 80%, rgba(255, 77, 109, 0.04), transparent 46%),
+    #03070d;
+}
+
+.hud-shell::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(61, 231, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 231, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 20%, #000 35%, transparent 82%);
+  opacity: 0.85;
+}
+
+.hud-shell::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgba(0, 0, 0, 0.11) 4px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+}
+
+.hud-scan {
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, rgba(61, 231, 255, 0.07), transparent);
+  animation: hud-scan 7.5s linear infinite;
+  will-change: transform;
+}
+
+.hud-layer {
+  position: relative;
+  z-index: 2;
+}
+
+.hud-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(10, 22, 38, 0.82), rgba(5, 12, 22, 0.78));
+  border: 1px solid rgba(61, 231, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 10px 32px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.hud-panel:hover {
+  border-color: rgba(61, 231, 255, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 24px rgba(61, 231, 255, 0.12),
+    0 12px 36px rgba(0, 0, 0, 0.32);
+}
+
+.hud-corner {
+  pointer-events: none;
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(61, 231, 255, 0.7);
+  border-style: solid;
+}
+
+.hud-corner-tl {
+  top: 6px;
+  left: 6px;
+  border-width: 1.5px 0 0 1.5px;
+}
+.hud-corner-tr {
+  top: 6px;
+  right: 6px;
+  border-width: 1.5px 1.5px 0 0;
+}
+.hud-corner-bl {
+  bottom: 6px;
+  left: 6px;
+  border-width: 0 0 1.5px 1.5px;
+}
+.hud-corner-br {
+  right: 6px;
+  bottom: 6px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.hud-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8aa0b8;
+}
+
+.hud-enter {
+  animation: hud-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.hud-row {
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.hud-row:hover {
+  background: rgba(61, 231, 255, 0.06);
+  box-shadow: inset 2px 0 0 #3de7ff;
+}
+
+.hud-beacon-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #3dff9a;
+  box-shadow: 0 0 10px #3dff9a;
+  animation: hud-pulse 1.8s ease-out infinite;
+}
+
+.hud-beacon-dot.is-alert {
+  background: #f0b429;
+  box-shadow: 0 0 10px #f0b429;
+  animation-name: hud-pulse-amber;
+}
+
+.hud-beacon-dot.is-idle {
+  background: #8aa0b8;
+  box-shadow: none;
+  animation: none;
+}
+
+.hud-gauge-fill {
+  transform-origin: left center;
+  animation: hud-gauge 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+.hud-chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hud-draw 1.15s ease forwards;
+}
+
+.hud-chart-area {
+  opacity: 0;
+  animation: hud-fade 0.8s ease 0.25s forwards;
+}
+
+@keyframes hud-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hud-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(61, 255, 154, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(61, 255, 154, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(61, 255, 154, 0);
+  }
+}
+
+@keyframes hud-pulse-amber {
+  0% {
+    box-shadow: 0 0 0 0 rgba(240, 180, 41, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(240, 180, 41, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(240, 180, 41, 0);
+  }
+}
+
+@keyframes hud-scan {
+  from {
+    transform: translate3d(0, -20vh, 0);
+  }
+  to {
+    transform: translate3d(0, 120vh, 0);
+  }
+}
+
+@keyframes hud-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hud-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hud-gauge {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-scan,
+  .hud-enter,
+  .hud-beacon-dot,
+  .hud-gauge-fill,
+  .hud-chart-line,
+  .hud-chart-area {
+    animation: none !important;
+  }
+
+  .hud-chart-line {
+    stroke-dashoffset: 0;
+  }
+
+  .hud-chart-area {
+    opacity: 1;
+  }
+
+  .hud-enter {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media (display-mode: standalone) {

@@ -25,7 +25,7 @@ export function AgentScroller({
     <section className="mt-5">
       <div className="mb-2 flex items-baseline justify-between px-4">
         <h2 className="text-[15px] font-semibold">Agents</h2>
-        <p className="text-xs text-[#8e9890]">{waiting ? 'Not live yet' : lastScan ? `Last scan ${lastScan}` : 'No scan yet'}</p>
+        <p className="text-xs text-[#8aa0b8]">{waiting ? 'Not live yet' : lastScan ? `Last scan ${lastScan}` : 'No scan yet'}</p>
       </div>
       <div className="flex gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] snap-x [&::-webkit-scrollbar]:hidden">
         {agents.map((agent) => (
@@ -40,27 +40,27 @@ export function AgentCard({ agent, waiting, wide = false }: { agent: AgentView; 
   const Icon = ICONS[agent.id]
   return (
     <article
-      className={`flex shrink-0 snap-start flex-col rounded-[18px] bg-[#141716] p-3 ring-1 ring-white/6 ${wide ? 'w-full' : 'w-[178px]'}`}
+      className={`flex shrink-0 snap-start flex-col hud-panel rounded-[18px] p-3 ring-1 ring-white/6 ${wide ? 'w-full' : 'w-[178px]'}`}
     >
       <div className="flex items-center gap-2">
-        <span className="grid size-8 place-items-center rounded-full bg-[#3dff7a]/10 text-[#3dff7a]">
+        <span className="grid size-8 place-items-center rounded-full bg-[#3dff9a]/10 text-[#3dff9a]">
           <Icon size={16} aria-hidden />
         </span>
         <div className="min-w-0">
           <h3 className="truncate text-sm font-semibold leading-tight">{agent.name}</h3>
-          {agent.pools ? <p className="text-[11px] text-[#8e9890]">{agent.pools} pools</p> : null}
+          {agent.pools ? <p className="text-[11px] text-[#8aa0b8]">{agent.pools} pools</p> : null}
         </div>
       </div>
       {agent.id === 'scanner' && agent.pools ? <ScannerBody agent={agent} /> : null}
       {agent.id === 'analyst' && agent.scoreLabel ? <AnalystBody agent={agent} /> : null}
-      {agent.id !== 'scanner' && agent.id !== 'analyst' ? <p className="mt-3 text-sm text-[#c5cdc6]">{fallback(agent, waiting)}</p> : null}
-      {agent.id === 'scanner' && !agent.pools ? <p className="mt-3 text-sm text-[#c5cdc6]">{fallback(agent, waiting)}</p> : null}
-      {agent.id === 'analyst' && !agent.scoreLabel ? <p className="mt-3 text-sm text-[#c5cdc6]">{fallback(agent, waiting)}</p> : null}
+      {agent.id !== 'scanner' && agent.id !== 'analyst' ? <p className="mt-3 text-sm text-[#c5d4e4]">{fallback(agent, waiting)}</p> : null}
+      {agent.id === 'scanner' && !agent.pools ? <p className="mt-3 text-sm text-[#c5d4e4]">{fallback(agent, waiting)}</p> : null}
+      {agent.id === 'analyst' && !agent.scoreLabel ? <p className="mt-3 text-sm text-[#c5d4e4]">{fallback(agent, waiting)}</p> : null}
       {wide && agent.log.length > 0 ? (
         <ul className="mt-3 space-y-2 border-t border-white/8 pt-3">
           {agent.log.map((line, index) => (
-            <li key={`${line.time ?? 't'}-${index}`} className="text-[11px] leading-snug text-[#b7c0b8]">
-              {line.time ? <span className="text-[#8e9890]">{line.time} · </span> : null}
+            <li key={`${line.time ?? 't'}-${index}`} className="text-[11px] leading-snug text-[#b7c6d6]">
+              {line.time ? <span className="text-[#8aa0b8]">{line.time} · </span> : null}
               {line.text}
             </li>
           ))}
@@ -73,7 +73,7 @@ export function AgentCard({ agent, waiting, wide = false }: { agent: AgentView; 
 function ScannerBody({ agent }: { agent: AgentView }) {
   return (
     <div className="mt-3">
-      {agent.verdictLabel ? <p className="text-[11px] text-[#c5cdc6]">{agent.verdictLabel}</p> : null}
+      {agent.verdictLabel ? <p className="text-[11px] text-[#c5d4e4]">{agent.verdictLabel}</p> : null}
       <ul className="mt-1.5 space-y-1">
         {agent.misses.slice(0, 3).map((miss) => (
           <li key={`${miss.token}-${miss.reason ?? ''}`} className="text-[11px] leading-snug text-[#ffb4ba]">
@@ -93,7 +93,7 @@ function AnalystBody({ agent }: { agent: AgentView }) {
       <ScoreRing score={agent.score} label={agent.scoreLabel} />
       <div className="min-w-0">
         <p className="truncate text-sm font-semibold">{agent.scoreToken}</p>
-        <p className="line-clamp-3 text-[11px] leading-snug text-[#c5cdc6]">{agent.scoreDetail ?? 'Last score'}</p>
+        <p className="line-clamp-3 text-[11px] leading-snug text-[#c5d4e4]">{agent.scoreDetail ?? 'Last score'}</p>
       </div>
     </div>
   )
@@ -104,10 +104,10 @@ function ScoreRing({ score, label }: { score: number | null; label: string | nul
   const circumference = 2 * Math.PI * radius
   const clamped = score == null ? 0 : Math.max(0, Math.min(100, score))
   const dash = (clamped / 100) * circumference
-  const color = clamped < 40 ? '#ff5c6a' : clamped < 70 ? '#f5c542' : '#3dff7a'
+  const color = clamped < 40 ? '#ff4d6d' : clamped < 70 ? '#f5c542' : '#3dff9a'
   return (
     <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden className="shrink-0">
-      <circle cx="29" cy="29" r={radius} stroke="#2a312c" strokeWidth="4.5" fill="none" />
+      <circle cx="29" cy="29" r={radius} stroke="#1a2a3c" strokeWidth="4.5" fill="none" />
       <circle
         cx="29"
         cy="29"
@@ -119,7 +119,7 @@ function ScoreRing({ score, label }: { score: number | null; label: string | nul
         strokeDasharray={`${dash} ${circumference - dash}`}
         transform="rotate(-90 29 29)"
       />
-      <text x="29" y="33" textAnchor="middle" fontSize="11" fontWeight="700" fill="#f3f6f3">
+      <text x="29" y="33" textAnchor="middle" fontSize="11" fontWeight="700" fill="#e8f4ff">
         {label ?? '—'}
       </text>
     </svg>

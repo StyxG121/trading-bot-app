@@ -9,10 +9,10 @@ export function ActivityScreen({ book }: { book: BookView }) {
   const [filter, setFilter] = useState<Filter>('all')
   const items = book.feed.filter((item) => match(filter, item))
   return (
-    <div className="pt-2">
+    <div className="hud-enter pt-2 lg:px-2">
       <div className="flex items-center justify-between px-4">
         <h2 className="text-lg font-semibold">Activity</h2>
-        {!book.live ? <p className="text-xs text-[#8e9890]">Not live yet</p> : null}
+        {!book.live ? <p className="text-xs text-[#8aa0b8]">Not live yet</p> : null}
       </div>
       <div className="mt-3 flex gap-1 px-4" role="tablist" aria-label="Activity filter">
         {(['all', 'trades', 'scans'] as const).map((item) => (
@@ -24,8 +24,8 @@ export function ActivityScreen({ book }: { book: BookView }) {
             onClick={() => setFilter(item)}
             className={
               filter === item
-                ? 'rounded-full bg-[#3dff7a] px-3 py-1 text-xs font-bold text-[#04140a] capitalize'
-                : 'rounded-full px-3 py-1 text-xs font-semibold text-[#8e9890] capitalize'
+                ? 'rounded-full bg-[#3dff9a] px-3 py-1 text-xs font-bold text-[#031018] capitalize'
+                : 'rounded-full px-3 py-1 text-xs font-semibold text-[#8aa0b8] capitalize'
             }
           >
             {item}

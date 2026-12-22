@@ -24,10 +24,10 @@ export function SheetContent({ title, children }: { title: string; children: Rea
       <Dialog.Overlay className="fixed inset-0 z-40 bg-black/70" />
       <Dialog.Content
         className={cn(
-          'fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[86dvh] w-full max-w-[480px] overflow-y-auto rounded-t-3xl bg-[#121513] px-4 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl ring-1 ring-white/10',
+          'fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[86dvh] w-full max-w-[480px] overflow-y-auto rounded-t-3xl bg-[#07111c] px-4 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-2xl ring-1 ring-[#3de7ff]/20 lg:max-w-[560px]',
         )}
       >
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/15" />
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#3de7ff]/30" />
         <Dialog.Title className="text-base font-semibold">{title}</Dialog.Title>
         <Dialog.Description className="sr-only">Settings for the Trading Bot dashboard.</Dialog.Description>
         <div className="mt-4">{children}</div>

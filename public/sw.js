@@ -1,4 +1,4 @@
-const CACHE = 'trading-bot-v2'
+const CACHE = 'trading-bot-v3'
 const BASE = new URL('./', self.location).pathname
 const SHELL = [
   BASE,

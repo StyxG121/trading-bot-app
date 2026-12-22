@@ -37,12 +37,12 @@ export function CalendarScreen({ days, asOfMs }: { days: DailyPnlDay[]; asOfMs: 
   }
 
   return (
-    <div className="px-4 pt-2 pb-6">
+    <div className="hud-enter px-4 pt-2 pb-6 lg:px-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8e9890] uppercase">P&L Calendar</p>
+          <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8aa0b8] uppercase">P&L Calendar</p>
           <p className="mt-1 text-3xl font-semibold tabular-nums">{view === 'year' ? year : monthKey(year, month)}</p>
-          {asOfMs != null ? <p className="mt-1 text-[11px] text-[#6f7872]">prices as of {formatViennaClock(asOfMs)}</p> : null}
+          {asOfMs != null ? <p className="mt-1 text-[11px] text-[#6d8298]">prices as of {formatViennaClock(asOfMs)}</p> : null}
         </div>
         <div className="flex rounded-full bg-white/6 p-0.5 text-xs font-semibold">
           {(['month', 'year'] as const).map((item) => (
@@ -51,7 +51,7 @@ export function CalendarScreen({ days, asOfMs }: { days: DailyPnlDay[]; asOfMs: 
               type="button"
               aria-pressed={view === item}
               onClick={() => setView(item)}
-              className={`rounded-full px-2.5 py-1 capitalize ${view === item ? 'bg-[#3dff7a] text-[#04140a]' : 'text-[#9aa59b]'}`}
+              className={`rounded-full px-2.5 py-1 capitalize ${view === item ? 'bg-[#3dff9a] text-[#031018]' : 'text-[#8aa0b8]'}`}
             >
               {item}
             </button>
@@ -60,11 +60,11 @@ export function CalendarScreen({ days, asOfMs }: { days: DailyPnlDay[]; asOfMs: 
       </div>
 
       <div className="mt-3 flex items-center justify-between">
-        <button type="button" aria-label={view === 'year' ? 'Previous year' : 'Previous month'} onClick={() => go(-1)} className="rounded-full p-1.5 text-[#c5cdc6] hover:bg-white/6">
+        <button type="button" aria-label={view === 'year' ? 'Previous year' : 'Previous month'} onClick={() => go(-1)} className="rounded-full p-1.5 text-[#c5d4e4] hover:bg-white/6">
           <ChevronLeft size={18} />
         </button>
-        <p className="text-sm font-semibold tabular-nums text-[#f3f6f3]">{view === 'year' ? year : monthKey(year, month)}</p>
-        <button type="button" aria-label={view === 'year' ? 'Next year' : 'Next month'} onClick={() => go(1)} className="rounded-full p-1.5 text-[#c5cdc6] hover:bg-white/6">
+        <p className="text-sm font-semibold tabular-nums text-[#e8f4ff]">{view === 'year' ? year : monthKey(year, month)}</p>
+        <button type="button" aria-label={view === 'year' ? 'Next year' : 'Next month'} onClick={() => go(1)} className="rounded-full p-1.5 text-[#c5d4e4] hover:bg-white/6">
           <ChevronRight size={18} />
         </button>
       </div>
@@ -90,10 +90,10 @@ export function CalendarScreen({ days, asOfMs }: { days: DailyPnlDay[]; asOfMs: 
                     setMonth(cell.month)
                     setView('month')
                   }}
-                  className={`rounded-2xl px-2.5 py-3 text-left ring-1 ${has ? tone.ring : 'bg-[#141716] ring-white/6'}`}
+                  className={`rounded-2xl px-2.5 py-3 text-left ring-1 ${has ? tone.ring : 'hud-panel ring-white/6'}`}
                 >
-                  <p className="text-xs font-semibold text-[#c5cdc6]">{cell.label}</p>
-                  <p className={`mt-1 text-sm font-semibold tabular-nums ${has ? tone.text : 'text-[#6f7872]'}`}>
+                  <p className="text-xs font-semibold text-[#c5d4e4]">{cell.label}</p>
+                  <p className={`mt-1 text-sm font-semibold tabular-nums ${has ? tone.text : 'text-[#6d8298]'}`}>
                     {has ? formatSignedSol(cell.summary.netSol) : '—'}
                   </p>
                   {has ? <p className={`text-[10px] tabular-nums ${tone.text}`}>{formatPct(cell.summary.netPct)}</p> : null}
@@ -110,15 +110,15 @@ export function CalendarScreen({ days, asOfMs }: { days: DailyPnlDay[]; asOfMs: 
 function Summary({ summary }: { summary: { netSol: number | null; netPct: number | null; winDays: number; lossDays: number; tradeDays: number } }) {
   const tone = toneOf(summary.netSol)
   return (
-    <div className="mt-3 rounded-2xl bg-[#141716] px-3 py-2.5 ring-1 ring-white/6">
+    <div className="mt-3 hud-panel rounded-2xl px-3 py-2.5 ring-1 ring-white/6">
       <p className={`text-lg font-semibold tabular-nums ${tone.text}`}>
         {summary.netSol == null ? '—' : `${formatSignedSol(summary.netSol)} SOL`}
         {summary.netPct != null ? <span className="ml-2 text-sm font-medium">{formatPct(summary.netPct)}</span> : null}
       </p>
-      <p className="mt-0.5 text-[11px] text-[#8e9890]">
-        <span className="text-[#3dff7a]">{summary.winDays} win {summary.winDays === 1 ? 'day' : 'days'}</span>
-        <span className="text-[#6f7872]"> · </span>
-        <span className="text-[#ff5c6a]">{summary.lossDays} loss {summary.lossDays === 1 ? 'day' : 'days'}</span>
+      <p className="mt-0.5 text-[11px] text-[#8aa0b8]">
+        <span className="text-[#3dff9a]">{summary.winDays} win {summary.winDays === 1 ? 'day' : 'days'}</span>
+        <span className="text-[#6d8298]"> · </span>
+        <span className="text-[#ff4d6d]">{summary.lossDays} loss {summary.lossDays === 1 ? 'day' : 'days'}</span>
         {summary.tradeDays === 0 ? <span> · no closes this period</span> : null}
       </p>
     </div>
@@ -139,7 +139,7 @@ function MonthGrid({
     <div className="mt-3">
       <div className="grid grid-cols-7 gap-1">
         {labels.map((label) => (
-          <p key={label} className="pb-1 text-center text-[10px] font-semibold tracking-wide text-[#8e9890] uppercase">
+          <p key={label} className="pb-1 text-center text-[10px] font-semibold tracking-wide text-[#8aa0b8] uppercase">
             {label}
           </p>
         ))}
@@ -153,12 +153,12 @@ function MonthGrid({
               type="button"
               onClick={() => onSelect(cell.date)}
               className={`min-h-[72px] rounded-xl px-1 py-1.5 text-left transition-colors ${
-                has ? tone.fill : 'bg-[#141716]/80'
+                has ? tone.fill : 'bg-[#0a1624]/80'
               } ${cell.inMonth ? '' : 'opacity-40'} ${
-                cell.isToday ? 'ring-2 ring-[#3dff7a]' : selectedDay ? 'ring-1 ring-white/40' : 'ring-1 ring-white/6'
+                cell.isToday ? 'ring-2 ring-[#3dff9a]' : selectedDay ? 'ring-1 ring-white/40' : 'ring-1 ring-white/6'
               }`}
             >
-              <p className={`text-[10px] font-semibold ${cell.isToday ? 'text-[#3dff7a]' : 'text-[#c5cdc6]'}`}>
+              <p className={`text-[10px] font-semibold ${cell.isToday ? 'text-[#3dff9a]' : 'text-[#c5d4e4]'}`}>
                 {cell.isToday ? 'Today' : cell.day}
               </p>
               {has ? (
@@ -177,11 +177,11 @@ function MonthGrid({
 function DayTrades({ day, date }: { day: DailyPnlDay | null; date: string }) {
   const label = formatDayLabel(date)
   if (!day || day.items.length === 0) {
-    return <p className="mt-4 text-center text-sm text-[#8e9890]">No closed trades on {label}</p>
+    return <p className="mt-4 text-center text-sm text-[#8aa0b8]">No closed trades on {label}</p>
   }
   return (
-    <div className="mt-4 overflow-hidden rounded-2xl bg-[#141716] ring-1 ring-white/6">
-      <p className="border-b border-white/6 px-3 py-2 text-[11px] font-semibold tracking-wide text-[#8e9890] uppercase">
+    <div className="mt-4 overflow-hidden hud-panel rounded-2xl ring-1 ring-white/6">
+      <p className="border-b border-white/6 px-3 py-2 text-[11px] font-semibold tracking-wide text-[#8aa0b8] uppercase">
         {label} · {day.trades} {day.trades === 1 ? 'close' : 'closes'}
       </p>
       <ul>
@@ -195,21 +195,21 @@ function DayTrades({ day, date }: { day: DailyPnlDay | null; date: string }) {
 
 function TradeRow({ trade }: { trade: DailyPnlTrade }) {
   const value = trade.netSol ?? trade.netPct
-  const tone = value == null ? 'text-[#f3f6f3]' : value < 0 ? 'text-[#ff5c6a]' : 'text-[#3dff7a]'
+  const tone = value == null ? 'text-[#e8f4ff]' : value < 0 ? 'text-[#ff4d6d]' : 'text-[#3dff9a]'
   const when = shortVienna(trade.exitLabel) ?? trade.exitLabel ?? '—'
   return (
     <li className="flex items-start justify-between gap-3 border-t border-white/5 px-3 py-2.5 first:border-t-0">
       <div className="min-w-0">
         <p className="truncate text-sm font-semibold">{trade.token}</p>
-        <p className="mt-0.5 text-[11px] text-[#8e9890]">
+        <p className="mt-0.5 text-[11px] text-[#8aa0b8]">
           {when}
-          <span className="text-[#6f7872]"> · </span>
+          <span className="text-[#6d8298]"> · </span>
           <span>{trade.exitCode}</span>
-          {trade.kind === 'partial' ? <span className="text-[#6f7872]"> · half</span> : null}
+          {trade.kind === 'partial' ? <span className="text-[#6d8298]"> · half</span> : null}
           {trade.rulesVersion ? (
             <>
-              <span className="text-[#6f7872]"> · </span>
-              <span className="rounded-full bg-white/6 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#c5cdc6] uppercase">
+              <span className="text-[#6d8298]"> · </span>
+              <span className="rounded-full bg-white/6 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#c5d4e4] uppercase">
                 {trade.rulesVersion}
               </span>
             </>
@@ -226,10 +226,10 @@ function TradeRow({ trade }: { trade: DailyPnlTrade }) {
 
 function toneOf(value: number | null): { text: string; fill: string; ring: string } {
   if (value == null || !Number.isFinite(value) || value === 0) {
-    return { text: 'text-[#f3f6f3]', fill: 'bg-[#141716]', ring: 'bg-[#141716] ring-white/6' }
+    return { text: 'text-[#e8f4ff]', fill: 'bg-[#0a1624]', ring: 'hud-panel ring-white/6' }
   }
-  if (value > 0) return { text: 'text-[#3dff7a]', fill: 'bg-[#3dff7a]/18', ring: 'bg-[#3dff7a]/15 ring-[#3dff7a]/30' }
-  return { text: 'text-[#ff5c6a]', fill: 'bg-[#ff5c6a]/20', ring: 'bg-[#ff5c6a]/15 ring-[#ff5c6a]/30' }
+  if (value > 0) return { text: 'text-[#3dff9a]', fill: 'bg-[#3dff9a]/18', ring: 'bg-[#3dff9a]/15 ring-[#3dff9a]/30' }
+  return { text: 'text-[#ff4d6d]', fill: 'bg-[#ff4d6d]/20', ring: 'bg-[#ff4d6d]/15 ring-[#ff4d6d]/30' }
 }
 
 function compactSol(value: number): number {
