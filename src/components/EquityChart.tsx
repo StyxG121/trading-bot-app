@@ -22,14 +22,14 @@ export function EquityChart({
   const [range, setRange] = useState<RangeKey>(() => defaultRange(points, anchor))
   const visible = pointsInRange(points, range, anchor)
   const up = visible.length >= 2 ? visible[visible.length - 1].value >= visible[0].value : true
-  const stroke = up ? '#3dff7a' : '#ff5c6a'
+  const stroke = up ? '#3dff9a' : '#ff4d6d'
   const gradientId = useId().replace(/:/g, '')
 
   return (
     <section className="mt-3" aria-label="Equity">
       <div className="relative h-[132px] px-3">
         {visible.length === 0 ? (
-          <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-white/10 text-sm text-[#8e9890]">
+          <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-white/10 text-sm text-[#8aa0b8]">
             {emptyLabel ?? 'No points in this range'}
           </div>
         ) : (
@@ -37,7 +37,7 @@ export function EquityChart({
         )}
       </div>
       {visible.length > 0 && visible.length <= 4 ? (
-        <div className="mt-1 flex justify-between gap-3 px-4 text-[10px] text-[#8e9890]">
+        <div className="mt-1 flex justify-between gap-3 px-4 text-[10px] text-[#8aa0b8]">
           <span className="truncate">{visible[0]?.label}</span>
           {visible.length > 1 ? <span className="truncate text-right">{visible[visible.length - 1]?.label}</span> : null}
         </div>
@@ -54,8 +54,8 @@ export function EquityChart({
               onClick={() => setRange(item.id)}
               className={
                 active
-                  ? 'rounded-full bg-[#3dff7a] px-3 py-1 text-xs font-bold text-[#04140a]'
-                  : 'rounded-full px-2.5 py-1 text-xs font-semibold text-[#8e9890]'
+                  ? 'rounded-full bg-[#3dff9a] px-3 py-1 text-xs font-bold text-[#031018]'
+                  : 'rounded-full px-2.5 py-1 text-xs font-semibold text-[#8aa0b8]'
               }
             >
               {item.label}
@@ -100,8 +100,8 @@ function ChartSvg({ points, stroke, gradientId }: { points: EquityPoint[]; strok
       <line x1="16" x2={width - 16} y1={height - 18} y2={height - 18} stroke="rgba(255,255,255,0.08)" strokeDasharray="3 4" />
       {points.length >= 2 ? (
         <>
-          <path d={area} fill={`url(#${gradientId})`} />
-          <path d={line} fill="none" stroke={stroke} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
+          <path d={area} fill={`url(#${gradientId})`} className="hud-chart-area" />
+          <path d={line} fill="none" stroke={stroke} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" pathLength={1} className="hud-chart-line" />
         </>
       ) : null}
       {coords.map((coord, index) => (
